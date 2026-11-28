@@ -37,17 +37,20 @@ final class WatchFaceLibraryStore: ObservableObject {
         case missingFile
         case checksumMismatch
         case metadataMismatch
+        case indexUnavailable
 
         var errorDescription: String? {
             switch self {
             case .invalidStoredFilename:
-                return "The saved watch-face file reference is invalid."
+                return String(localized: "The saved watch-face file reference is invalid.")
             case .missingFile:
-                return "The saved watch-face BIN file is missing."
+                return String(localized: "The saved watch-face BIN file is missing.")
             case .checksumMismatch:
-                return "The saved watch-face BIN does not match its SHA-256 checksum."
+                return String(localized: "The saved watch-face BIN does not match its SHA-256 checksum.")
             case .metadataMismatch:
-                return "The saved BIN no longer matches its library metadata."
+                return String(localized: "The saved BIN no longer matches its library metadata.")
+            case .indexUnavailable:
+                return String(localized: "The watch-face library index could not be read. No new files were imported.")
             }
         }
     }
@@ -92,6 +95,7 @@ final class WatchFaceLibraryStore: ObservableObject {
             entries = decoded.entries.sorted { $0.importedAt > $1.importedAt }
             loadError = nil
         } catch {
+            entries = []
             loadError = error.localizedDescription
         }
     }
@@ -108,6 +112,7 @@ final class WatchFaceLibraryStore: ObservableObject {
         previewWidth: Int?,
         previewHeight: Int?
     ) throws -> ImportResult {
+        guard loadError == nil else { throw Failure.indexUnavailable }
         guard !data.isEmpty else { throw CocoaError(.fileReadCorruptFile) }
         try fileManager.createDirectory(at: directoryURL, withIntermediateDirectories: true)
 
@@ -161,6 +166,7 @@ final class WatchFaceLibraryStore: ObservableObject {
 
     /// Returns only verified original bytes. Install code must use this path, not a rewritten copy.
     func data(for entry: WatchFaceLibraryEntry) throws -> Data {
+        guard entry.modelProfile == profileIdentifier else { throw Failure.metadataMismatch }
         guard isSafeStoredFilename(entry.storedFilename) else {
             throw Failure.invalidStoredFilename
         }

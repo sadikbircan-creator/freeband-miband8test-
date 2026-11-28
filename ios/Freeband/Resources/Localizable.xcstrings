@@ -7608,6 +7608,56 @@
           }
         }
       }
+    },
+    "The saved watch-face file reference is invalid.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı kadran dosyası başvurusu geçersiz."
+          }
+        }
+      }
+    },
+    "The saved watch-face BIN file is missing.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı kadran BIN dosyası bulunamadı."
+          }
+        }
+      }
+    },
+    "The saved watch-face BIN does not match its SHA-256 checksum.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı kadran BIN dosyasının SHA-256 özeti eşleşmiyor."
+          }
+        }
+      }
+    },
+    "The saved BIN no longer matches its library metadata.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı BIN dosyası artık kütüphane üst verileriyle eşleşmiyor."
+          }
+        }
+      }
+    },
+    "The watch-face library index could not be read. No new files were imported.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadran kütüphanesi dizini okunamadı. Yeni dosya içe aktarılmadı."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

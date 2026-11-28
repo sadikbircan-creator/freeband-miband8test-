@@ -79,6 +79,34 @@ struct WatchFaceLibraryTests {
 
         try reloaded.delete(added)
         precondition(reloaded.entries.isEmpty, "Explicit library deletion did not remove the entry")
-        print("PASS watch-face library: persistence, immutable bytes, SHA-256 duplicate, ID collision, explicit deletion")
+
+        let corruptRoot = FileManager.default.temporaryDirectory
+            .appendingPathComponent("WatchFaceLibraryCorrupt-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: corruptRoot) }
+        try FileManager.default.createDirectory(at: corruptRoot, withIntermediateDirectories: true)
+        let corruptIndex = corruptRoot.appendingPathComponent("library.json")
+        let corruptBytes = Data("{not-json".utf8)
+        try corruptBytes.write(to: corruptIndex, options: .atomic)
+        let corruptStore = WatchFaceLibraryStore(directoryURL: corruptRoot)
+        precondition(corruptStore.loadError != nil, "A corrupt index should be reported")
+        do {
+            _ = try corruptStore.importFace(
+                originalID: "999",
+                name: "Must not overwrite index",
+                data: original,
+                faceCount: 2,
+                sourceFilename: "do-not-import.bin",
+                previewOffset: nil,
+                previewWidth: nil,
+                previewHeight: nil
+            )
+            fatalError("A corrupt index must block imports")
+        } catch WatchFaceLibraryStore.Failure.indexUnavailable {
+            // Expected: do not overwrite a damaged metadata index.
+        }
+        let preservedIndex = try Data(contentsOf: corruptIndex)
+        precondition(preservedIndex == corruptBytes, "A corrupt index was overwritten")
+
+        print("PASS watch-face library: persistence, immutable bytes, SHA-256 duplicate, ID collision, checksum protection, corrupt-index protection, explicit deletion")
     }
 }
