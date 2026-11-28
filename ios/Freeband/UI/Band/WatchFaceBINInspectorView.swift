@@ -15,10 +15,15 @@ struct WatchFaceBINInspectorView: View {
 
     private var normalPreview: MiWatchFacePreview? { MiWatchFacePreview.decode(data) }
     private var aodPreviewResult: WatchFaceCompatibilityAnalyzer.AODPreviewResult? {
-        WatchFaceCompatibilityAnalyzer.composeAODPreview(
+        let normalSize = normalPreview.map { WatchFacePreviewSize(width: $0.width, height: $0.height) }
+        let canvasSize = WatchFaceCompatibilityAnalyzer.aodCanvasSize(
+            for: inspection,
+            normalPreviewSize: normalSize
+        )
+        return WatchFaceCompatibilityAnalyzer.composeAODPreview(
             data,
             inspection: inspection,
-            canvasSize: normalPreview.map { WatchFacePreviewSize(width: $0.width, height: $0.height) }
+            canvasSize: canvasSize
         )
     }
 
