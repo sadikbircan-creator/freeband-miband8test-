@@ -389,3 +389,27 @@ The UI distinguishes device mutations from reads and local file work:
 
 The separate activation-timeout reconciliation described above remains a narrowly scoped read-only check used to decide whether an activation whose reply was lost actually took effect. It does not repeat the activation command.
 
+
+
+## Local BIN library — immutable source archive
+
+**[CODE]** Freeband's local watch-face library stores imported Band 8 BIN files in the app's Application Support directory. A JSON index records the library UUID, Band 8 profile identifier, original BIN ID/name, original source filename, byte count, SHA-256, face/style count, preview offset/dimensions and import date. Each binary is stored under a library-generated UUID filename; the original BIN bytes are not rewritten.
+
+**Import matching rules**
+- **[CODE]** Same SHA-256: exact duplicate; select the existing library record and do not create another copy.
+- **[CODE]** Same original BIN ID with a different SHA-256: ID collision; keep the existing record and reject the new import. Do not replace the original and do not keep a second entry with the same on-watch ID.
+- **[CODE]** A library UUID is separate from the BIN's original on-watch ID. The SHA-256 is used for byte-for-byte identity; file size and parsed metadata remain visible for quick comparison.
+- **[CODE]** Before installation, Freeband reads the stored file, verifies its byte count and SHA-256, parses it again with the Band 8 profile and checks that the parsed ID still matches the library metadata. The upload uses those original bytes.
+- **[CODE]** Deleting a library entry removes only the local copy after explicit confirmation. It does not send a delete command to the band.
+
+**ID rewriting is intentionally unavailable**
+
+**[NOT TESTED]** A random replacement ID is not written into an install copy. The currently documented BIN parser reads the decimal face ID from the header region, but there is no proof that this is the only ID-bearing field or that the band accepts a rewritten package. The library therefore preserves the original BIN and blocks collision imports rather than offering an unsafe rewrite.
+
+**Persistence and recovery**
+- **[CODE]** Binary files are written atomically; the JSON index is then atomically replaced. SHA-256 and byte count are checked after writing and again before installation.
+- **[CODE]** If the index cannot be read, the error is surfaced and the store does not silently overwrite it. Missing or checksum-mismatched files are not installed.
+- **[CODE]** There is no automatic orphan-file cleanup. A stale unindexed binary can only be inspected/removed by a future explicit maintenance action.
+- **[NOT TESTED]** App reinstall/restore behavior and storage recovery across device backups have not been physically validated.
+
+

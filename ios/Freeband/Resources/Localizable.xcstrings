@@ -7054,7 +7054,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Önizleme kullanılamıyor"
+            "value": "Önizleme yok"
           }
         }
       }
@@ -7475,6 +7475,126 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kadranları yönetmeden önce Mi Fitness'ı kapatın. Yalnızca bilekliğin silinebilir olarak işaretlediği etkin olmayan kadranlar silinebilir."
+          }
+        }
+      }
+    },
+    "Watch-face library": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadran kütüphanesi"
+          }
+        }
+      }
+    },
+    "No saved watch faces yet.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz kaydedilmiş kadran yok."
+          }
+        }
+      }
+    },
+    "BIN files are stored on this iPhone. Original file bytes are preserved; the library does not read face images back from the band.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BIN dosyaları bu iPhone'da saklanır. Orijinal dosya baytları değiştirilmez; kütüphane kadran görsellerini bileklikten geri okuyamaz."
+          }
+        }
+      }
+    },
+    "Use this face": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kadranı seç"
+          }
+        }
+      }
+    },
+    "Delete saved file": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedilmiş dosyayı sil"
+          }
+        }
+      }
+    },
+    "Saved to the watch-face library. The original BIN is unchanged.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadran kütüphanesine kaydedildi. Orijinal BIN değiştirilmedi."
+          }
+        }
+      }
+    },
+    "This exact BIN is already in the library; its saved copy is selected.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu BIN dosyası zaten kütüphanede. Kayıtlı kopyası seçildi."
+          }
+        }
+      }
+    },
+    "A different BIN with ID %@ is already saved. The existing library file was kept and this file was not imported. Assigning a new ID is disabled until a safe BIN rewrite is verified.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kimliğine sahip farklı bir BIN zaten kayıtlı. Mevcut kütüphane dosyası korundu ve yeni dosya içe aktarılmadı. Güvenli BIN yeniden yazımı doğrulanana kadar yeni kimlik atama kapalıdır."
+          }
+        }
+      }
+    },
+    "Saved original BIN will be installed unchanged. The watch will be checked again before installation; any matching face must be deleted manually first.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedilmiş orijinal BIN değiştirilmeden yüklenecek. Yükleme öncesinde bileklik yeniden kontrol edilir; aynı kimlikteki kadranı önce elle silmelisiniz."
+          }
+        }
+      }
+    },
+    "The saved original BIN will be installed unchanged. The watch will be checked again before installation; any matching face must be deleted manually first.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedilmiş orijinal BIN değiştirilmeden yüklenecek. Yükleme öncesinde bileklik yeniden kontrol edilir; aynı kimlikteki kadranı önce elle silmelisiniz."
+          }
+        }
+      }
+    },
+    "Delete this saved watch-face file?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kayıtlı kadran dosyası silinsin mi?"
+          }
+        }
+      }
+    },
+    "This removes the saved BIN from this iPhone only. It does not delete a face from the band.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu işlem yalnızca BIN dosyasını bu iPhone'daki kütüphaneden siler. Bileklik üzerindeki kadranı silmez."
           }
         }
       }

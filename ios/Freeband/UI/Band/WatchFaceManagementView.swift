@@ -9,6 +9,12 @@ struct WatchFaceManagementView: View {
 
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var link: BandLink
+    @StateObject private var libraryStore = WatchFaceLibraryStore()
+    @State private var selectedLibraryRecordID: UUID?
+    @State private var libraryDeleteCandidate: WatchFaceLibraryEntry?
+    @State private var showingLibraryDeleteConfirmation = false
+    @State private var libraryThumbnails: [UUID: UIImage] = [:]
+    @State private var importNotice: String?
     @State private var deleteCandidate: WatchFace?
     @State private var showingDeleteConfirmation = false
     @State private var didAutoLoad = false
@@ -85,6 +91,87 @@ struct WatchFaceManagementView: View {
                 Text(String(localized: "Close Mi Fitness before managing watch faces. Only faces the band marks as deletable can be deleted, and active faces cannot be deleted."))
             }
 
+            Section {
+                if libraryStore.entries.isEmpty {
+                    Text(String(localized: "No saved watch faces yet."))
+                        .foregroundStyle(.secondary)
+                } else {
+                    ForEach(libraryStore.entries) { entry in
+                        HStack(alignment: .top, spacing: 12) {
+                            if let thumbnail = libraryThumbnails[entry.recordID] {
+                                Image(uiImage: thumbnail)
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(width: 54, height: 112)
+                                    .clipShape(RoundedRectangle(cornerRadius: 7))
+                            } else {
+                                RoundedRectangle(cornerRadius: 7)
+                                    .fill(Color.secondary.opacity(0.10))
+                                    .frame(width: 54, height: 112)
+                                    .overlay {
+                                        Image(systemName: "watchface.applewatch.case")
+                                            .foregroundStyle(.secondary)
+                                    }
+                            }
+                            VStack(alignment: .leading, spacing: 5) {
+                                Text(entry.originalName)
+                                    .font(.body.weight(.medium))
+                                Text("ID: (entry.originalID)")
+                                    .font(.caption.monospaced())
+                                    .foregroundStyle(.secondary)
+                                Text("(entry.byteCount) bytes · (entry.faceCount) styles")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                Text("SHA-256: (entry.sha256.prefix(12))…")
+                                    .font(.caption2.monospaced())
+                                    .foregroundStyle(.tertiary)
+                                if let width = entry.previewWidth, let height = entry.previewHeight {
+                                    Text("Preview: (width) × (height)")
+                                        .font(.caption2)
+                                        .foregroundStyle(.secondary)
+                                } else {
+                                    Text(String(localized: "Preview unavailable"))
+                                        .font(.caption2)
+                                        .foregroundStyle(.secondary)
+                                }
+                                Text(entry.importedAt, style: .date)
+                                    .font(.caption2)
+                                    .foregroundStyle(.tertiary)
+                                HStack {
+                                    Button(String(localized: "Use this face")) {
+                                        openLibraryEntry(entry)
+                                    }
+                                    .buttonStyle(.bordered)
+                                    if selectedLibraryRecordID == entry.recordID {
+                                        Image(systemName: "checkmark.circle.fill")
+                                            .foregroundStyle(.green)
+                                    }
+                                    Spacer()
+                                    Button(role: .destructive) {
+                                        libraryDeleteCandidate = entry
+                                        showingLibraryDeleteConfirmation = true
+                                    } label: {
+                                        Image(systemName: "trash")
+                                    }
+                                    .buttonStyle(.bordered)
+                                    .accessibilityLabel(Text(String(localized: "Delete saved file")))
+                                }
+                            }
+                        }
+                        .padding(.vertical, 4)
+                    }
+                }
+                if let loadError = libraryStore.loadError {
+                    Text(loadError)
+                        .font(.footnote)
+                        .foregroundStyle(.red)
+                }
+            } header: {
+                Text(String(localized: "Watch-face library"))
+            } footer: {
+                Text(String(localized: "BIN files are stored on this iPhone. Original file bytes are preserved; the library does not read face images back from the band."))
+            }
+
             if case .failed = link.phase, link.purpose.isWatchFaceOperation {
                 Section {
                     Text(link.phase.label)
@@ -112,6 +199,12 @@ struct WatchFaceManagementView: View {
                     Label(String(localized: "Choose .bin watch-face file"), systemImage: "square.and.arrow.down")
                 }
                 .disabled(isBusy)
+
+                if let importNotice {
+                    Text(importNotice)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
 
                 if let importedFace {
                     VStack(alignment: .leading, spacing: 10) {
@@ -181,7 +274,7 @@ struct WatchFaceManagementView: View {
                         .buttonStyle(.borderedProminent)
                         .tint(Color(red: 0.08, green: 0.29, blue: 0.58))
                         .foregroundStyle(.white)
-                        .disabled(isBusy || matchingInstalledFace != nil)
+                        .disabled(isBusy || matchingInstalledFace != nil || selectedLibraryRecordID == nil)
                     }
                     .padding(.vertical, 4)
                 }
@@ -213,6 +306,9 @@ struct WatchFaceManagementView: View {
                     .disabled(isBusy)
                 }
             }
+        }
+        .task {
+            loadLibraryThumbnails()
         }
         .task {
             guard watchFaceProfile != nil, !didAutoLoad else { return }
@@ -263,12 +359,50 @@ struct WatchFaceManagementView: View {
                 let accessed = url.startAccessingSecurityScopedResource()
                 defer { if accessed { url.stopAccessingSecurityScopedResource() } }
                 let data = try Data(contentsOf: url)
-                let profile = watchFaceProfile
-                importedFace = try profile?.parseFile(data)
-                compatibilityReport = importedFace.flatMap { profile?.analyze($0) }
+                guard let profile = watchFaceProfile else {
+                    throw WatchFaceLibraryStore.Failure.metadataMismatch
+                }
+                let face = try profile.parseFile(data)
+                let report = profile.analyze(face)
+                let preview = MiWatchFacePreview.inspect(data)
+                let previewOffset = readPreviewOffset(data)
+                let filename = url.lastPathComponent
+                let saved = try libraryStore.importFace(
+                    originalID: face.id,
+                    name: face.name,
+                    data: data,
+                    faceCount: face.faceCount,
+                    sourceFilename: filename,
+                    previewOffset: previewOffset,
+                    previewWidth: preview?.width,
+                    previewHeight: preview?.height
+                )
+                switch saved {
+                case .added(let entry):
+                    importedFace = face
+                    compatibilityReport = report
+                    selectedLibraryRecordID = entry.recordID
+                    importNotice = String(localized: "Saved to the watch-face library. The original BIN is unchanged.")
+                case .duplicate(let entry):
+                    importedFace = face
+                    compatibilityReport = report
+                    selectedLibraryRecordID = entry.recordID
+                    importNotice = String(localized: "This exact BIN is already in the library; its saved copy is selected.")
+                case .idConflict(let existing):
+                    importedFace = nil
+                    compatibilityReport = nil
+                    selectedLibraryRecordID = nil
+                    importNotice = nil
+                    importError = String.localizedStringWithFormat(
+                        String(localized: "A different BIN with ID %@ is already saved. The existing library file was kept and this file was not imported. Assigning a new ID is disabled until a safe BIN rewrite is verified."),
+                        existing.originalID
+                    )
+                }
             } catch {
                 importedFace = nil
                 compatibilityReport = nil
+                selectedLibraryRecordID = nil
+                importNotice = nil
                 importError = error.localizedDescription
             }
         }
@@ -278,12 +412,23 @@ struct WatchFaceManagementView: View {
             titleVisibility: .visible
         ) {
             Button(String(localized: "Install"), role: .destructive) {
-                guard let face = importedFace else { return }
-                model.start(band, .watchFaceInstall(id: face.id, name: face.name, data: face.data))
+                guard let recordID = selectedLibraryRecordID,
+                      let entry = libraryStore.entries.first(where: { $0.recordID == recordID }),
+                      let profile = watchFaceProfile else { return }
+                do {
+                    let originalData = try libraryStore.data(for: entry)
+                    let face = try profile.parseFile(originalData)
+                    guard face.id == entry.originalID else {
+                        throw WatchFaceLibraryStore.Failure.metadataMismatch
+                    }
+                    model.start(band, .watchFaceInstall(id: face.id, name: face.name, data: originalData))
+                } catch {
+                    importError = error.localizedDescription
+                }
             }
             Button(String(localized: "Cancel"), role: .cancel) {}
         } message: {
-            Text(String(localized: "The watch will be checked again before installation. Any matching face must be deleted manually first."))
+            Text(String(localized: "The saved original BIN will be installed unchanged. The watch will be checked again before installation; any matching face must be deleted manually first."))
         }
         .alert(activeAlert?.title ?? "", isPresented: Binding(
             get: { activeAlert != nil },
@@ -295,6 +440,32 @@ struct WatchFaceManagementView: View {
             }
         } message: {
             Text(activeAlert?.message ?? "")
+        }
+        .confirmationDialog(
+            String(localized: "Delete this saved watch-face file?"),
+            isPresented: $showingLibraryDeleteConfirmation,
+            titleVisibility: .visible
+        ) {
+            Button(String(localized: "Delete saved file"), role: .destructive) {
+                guard let entry = libraryDeleteCandidate else { return }
+                do {
+                    try libraryStore.delete(entry)
+                    libraryThumbnails.removeValue(forKey: entry.recordID)
+                    if selectedLibraryRecordID == entry.recordID {
+                        selectedLibraryRecordID = nil
+                        importedFace = nil
+                        compatibilityReport = nil
+                    }
+                } catch {
+                    importError = error.localizedDescription
+                }
+                libraryDeleteCandidate = nil
+            }
+            Button(String(localized: "Cancel"), role: .cancel) {
+                libraryDeleteCandidate = nil
+            }
+        } message: {
+            Text(String(localized: "This removes the saved BIN from this iPhone only. It does not delete a face from the band."))
         }
         .confirmationDialog(
             String(localized: "Delete this watch face?"),
@@ -358,6 +529,46 @@ struct WatchFaceManagementView: View {
             }
         }
         .padding(.vertical, 4)
+    }
+
+    private func openLibraryEntry(_ entry: WatchFaceLibraryEntry) {
+        do {
+            guard let profile = watchFaceProfile else {
+                throw WatchFaceLibraryStore.Failure.metadataMismatch
+            }
+            let data = try libraryStore.data(for: entry)
+            let face = try profile.parseFile(data)
+            guard face.id == entry.originalID else {
+                throw WatchFaceLibraryStore.Failure.metadataMismatch
+            }
+            importedFace = face
+            compatibilityReport = profile.analyze(face)
+            selectedLibraryRecordID = entry.recordID
+            importError = nil
+            importNotice = nil
+        } catch {
+            importError = error.localizedDescription
+            importedFace = nil
+            compatibilityReport = nil
+            selectedLibraryRecordID = nil
+        }
+    }
+
+    private func loadLibraryThumbnails() {
+        for entry in libraryStore.entries where libraryThumbnails[entry.recordID] == nil {
+            guard let data = try? libraryStore.data(for: entry),
+                  let preview = MiWatchFacePreview.decode(data),
+                  let image = makePreviewImage(preview) else { continue }
+            libraryThumbnails[entry.recordID] = image
+        }
+    }
+
+    private func readPreviewOffset(_ data: Data) -> Int? {
+        guard data.count >= 0x24 else { return nil }
+        let bytes = [UInt8](data)
+        let value = UInt64(bytes[0x20]) | (UInt64(bytes[0x21]) << 8) |
+            (UInt64(bytes[0x22]) << 16) | (UInt64(bytes[0x23]) << 24)
+        return value <= UInt64(Int.max) ? Int(value) : nil
     }
 
     private func makePreviewImage(_ preview: MiWatchFacePreview) -> UIImage? {
