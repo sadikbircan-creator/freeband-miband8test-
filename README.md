@@ -66,6 +66,7 @@ The full write-up, with source references:
 - [`docs/BLE-V1.md`](docs/BLE-V1.md): the older BLE V1 channel, and what the Watch S1 Active showed.
 - [`docs/WATCH-FACES.md`](docs/WATCH-FACES.md): watch-face protocol sources, Band 8 profile boundaries, compatibility analysis and physical-device validation.
 - [`docs/STAY-CONNECTED.md`](docs/STAY-CONNECTED.md): Stay connected (the held session) and Find Phone.
+- [`docs/XIAOMI-BAND8-11-RESEARCH-2026-11-29.md`](docs/XIAOMI-BAND8-11-RESEARCH-2026-11-29.md): sourced research synthesis for Bands 8–11, health/activity data, raw sensors, watch-face formats and iOS BLE limits.
 
 The docs are in Turkish, except `docs/BLE-V1.md`, `docs/STAY-CONNECTED.md` and `docs/WATCH-FACES.md`.
 
