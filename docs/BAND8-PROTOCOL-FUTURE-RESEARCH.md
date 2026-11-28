@@ -105,3 +105,23 @@ Target device evidence currently recorded in this fork: Xiaomi Smart Band 8, mod
 - Do not copy or translate AGPL Gadgetbridge implementation code into Freeband. Record protocol facts and source links, then implement independently.
 - Do not add Band 10/10 Pro behavior to the Band 8 profile, and do not let unsupported device families fall back to Band 8 commands.
 - No physical Band 8 test of the new library storage path has been performed by this change. The library operates locally; install still uses the already-tested Band 8 watch-face path.
+
+
+## 7. 2026-11-29 çapraz model araştırması
+
+Güncel model karşılaştırması, Band 8 protokol notlarından ayrı tutulmalıdır. Ayrıntılı kaynaklı sentez: [XIAOMI-BAND8-11-RESEARCH-2026-11-29.md](XIAOMI-BAND8-11-RESEARCH-2026-11-29.md).
+
+- [CODE] Gadgetbridge Band 8'i yüksek destekli; Band 9 ve Band 10'u büyük ölçüde destekli; Band 11'i ise deneysel olarak listeliyor. Bu destek sınıfları Freeband uyumluluk beyanı değildir.
+- [CODE] Band 11 için toplulukta görülen 4.100.139 firmware kaydı ile Xiaomi'nin resmi SSS sayfasındaki fabrika sürümü 4.200.055 aynı değildir. Fark, cihaz/region/firmware varyantı incelenmeden tek bir protokol profiline indirgenmemelidir.
+- [OFFICIAL] Band 11 donanımında optik nabız/SpO₂, ivmeölçer, jiroskop, pusula ve BLE 5.4 listelenir; resmi SSS REM uyku, solunum hızı ve uyku HRV özelliklerini de açıklar. Bunlar donanım/ürün özellikleridir, üçüncü taraf BLE erişim kanıtı değildir.
+- [CODE] Gadgetbridge'nin genel Xiaomi protobuf notları geçmiş aktivite senkronunda nabız, SpO₂, stres ve uyku evresi gibi alanları listeler; aynı belgeler deneysel/cihazdan cihaza değişen kapsamı ve Band 8 yürüyüş kaydındaki ayrıntı eksiklerini de belirtir.
+- [CODE] Geçmiş dosya senkronu ile canlı nabız/ham sensör erişimi farklı yeteneklerdir. Genel Gadgetbridge notları üçüncü taraf istemciler için gerçek zamanlı nabız erişimini desteklenmeyen bir alan olarak tanımlar; Band 8 için ayrıca fiziksel yakalama gerekir.
+- [COMMUNITY] Band 10 kadran toolkit'i AOD ve kaynak blokları dahil farklı bir dosya yapısını araştırır. Bu format Band 8 parser'ına eklenmemeli.
+- [CODE] Mi Fitness iOS sandbox export projesi elle dosya dışa aktarması gerektirir; kullanıcının hedeflediği otomatik ve düzenli HealthKit aktarımının yerine geçmez.
+
+### Geliştirme kararı
+
+- Band 8'de 8/53 raw sensor batch komutunu gönderen runtime kodu ekleme. Önce pasif trafik, alan şeması ve Band 8 firmware kanıtı toplanmalı; sonra yalnız kullanıcı onayıyla kısa, ön planda test yapılmalı.
+- Band 9/10/11 için Band 8 profiline fallback ekleme.
+- Mi Fitness bulut/Android araştırmasını iOS yerel BLE API'si gibi sunma.
+- Sağlık/aktivite dosyası ACK/clear davranışını araştırma bulguları nedeniyle değiştirme.
