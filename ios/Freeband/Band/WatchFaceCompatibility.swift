@@ -141,7 +141,11 @@ enum WatchFaceCompatibilityAnalyzer {
             warnings.append(.previewDecodeFailed)
         }
 
-        let aodResult = inspection.flatMap { composeAODPreview(face.data, inspection: $0, canvasSize: preview.map { WatchFacePreviewSize(width: $0.width, height: $0.height) }) }
+        let normalCanvasSize = preview.map { WatchFacePreviewSize(width: $0.width, height: $0.height) }
+        let aodResult = inspection.flatMap { value in
+            let canvasSize = aodCanvasSize(for: value, normalPreviewSize: normalCanvasSize)
+            return composeAODPreview(face.data, inspection: value, canvasSize: canvasSize)
+        }
 
         return WatchFaceCompatibilityReport(
             previewSize: size,
@@ -152,6 +156,24 @@ enum WatchFaceCompatibilityAnalyzer {
             inspection: inspection
         )
     }
+    /// Returns the canvas used by the AOD coordinate system.
+    /// Band 8's embedded 122×310 image is only its reduced preview asset; AOD
+    /// element coordinates use the native 192×490 display coordinate space.
+    /// The paired dimensions and RLE-like resources are a conservative file-format
+    /// heuristic, not a general device identity check.
+    static func aodCanvasSize(
+        for inspection: WatchFaceBINInspection,
+        normalPreviewSize: WatchFacePreviewSize?
+    ) -> WatchFacePreviewSize? {
+        guard let normalPreviewSize else { return nil }
+        let band8Preview = normalPreviewSize == WatchFacePreviewSize(width: 122, height: 310)
+        let band8Resources = inspection.resourceEncodingSummary.localizedCaseInsensitiveContains("RLE")
+        if band8Preview && band8Resources {
+            return WatchFacePreviewSize(width: 192, height: 490)
+        }
+        return normalPreviewSize
+    }
+
     struct AODPreviewResult {
         let preview: MiWatchFacePreview
         let note: String
