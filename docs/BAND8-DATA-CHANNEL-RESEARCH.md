@@ -233,3 +233,16 @@ Arka plan çalışma ve state restoration: https://developer.apple.com/library/a
 - Apple CoreBluetooth: https://developer.apple.com/documentation/corebluetooth
 
 Sonuç: Freeband için uzun vadeli en değerli temel, önce kalıcı ve çakışma denetimli BIN kütüphanesi; ardından cihaz/firmware farklarını ayıran veri envanteri; sonrasında sağlık dosyaları ve ham sensör erişimidir. Protokol ailesinde çok sayıda komut bulunması, bunların tümünün Band 8'de çalıştığını kanıtlamaz. Her yeni veri türü gerçek Band 8 yanıtı veya dosyasıyla doğrulanmalıdır.
+
+
+## 10. 2026-11-29 araştırma güncellemesi: geçmiş veri ile canlı sensör ayrımı
+
+Gadgetbridge'nin güncel genel Xiaomi protobuf notları; geçmiş aktivite senkronunda nabız, SpO₂, stres, vitality/PAI, uyku evreleri ve bazı antrenman metriklerinin bulunduğunu bildiriyor. Ancak bu senkron deneysel ve cihaz/firmware'e göre eksik. Özellikle uyku evreleri tüm cihazlarda çalışmıyor; Band 8 yürüyüş antrenmanında per-record ölçümler yerine yalnız GPS/GPX verisi bulunabiliyor.
+
+**Geçmiş dosya verisi canlı sensör akışı değildir.** Aynı kaynak üçüncü taraf istemciler için gerçek zamanlı nabız erişimini desteklenmeyen bir alan olarak tanımlıyor. Bu, Band 8'de mevcut Freeband kodunun canlı nabız davranışını kanıtlamaz; Band 8 M2239B1 / 2.3.14 üzerinde gerçek cihaz yakalaması gereklidir.
+
+Mi Fitness iOS sandbox export aracı JSON/CSV üretse de Dosyalar uygulamasından elle arşiv dışa aktarma gerektirir; otomatik ve düzenli HealthKit senkronu değildir: https://github.com/artyomxx/xiaomi-band-ios-export
+
+Band 10 bulut tersine mühendislik notları yerel Band 8 BLE protokolü değildir ve iOS'ta kullanılabilir, kararlı bir API kanıtı sayılmaz: https://habr.com/en/articles/1057044/
+
+Detaylı çapraz model karşılaştırması ve kaynak listesi: [XIAOMI-BAND8-11-RESEARCH-2026-11-29.md](XIAOMI-BAND8-11-RESEARCH-2026-11-29.md).
