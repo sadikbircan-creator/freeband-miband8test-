@@ -478,6 +478,28 @@ precondition(
         normalPreviewSize: WatchFacePreviewSize(width: 212, height: 520)
     ) == WatchFacePreviewSize(width: 212, height: 520)
 )
+let band8CanvasSize = WatchFaceCompatibilityAnalyzer.aodCanvasSize(
+    for: band8AODInspection,
+    normalPreviewSize: WatchFacePreviewSize(width: 122, height: 310)
+)!
+let band8LowerElement = WatchFaceBINInspection.Element(
+    id: "aod-element-lower", reference: 4, referenceType: 2, x: 150, y: 400,
+    widgetType: nil, dataSource: nil, raw: Data()
+)
+let band8LowerFace = WatchFaceBINInspection.Face(
+    id: 1, headerOffset: 0x100, name: nil, role: "AOD",
+    tables: [], elements: [band8LowerElement], images: [aodResource], rawHeader: Data()
+)
+let band8LowerInspection = WatchFaceBINInspection(
+    header: aodInspection.header, faces: [normalFace, band8LowerFace],
+    unknownBlocks: [], issues: [],
+    resourceEncodingSummary: "RLE-compressed image resources (Band 8 reference-like)."
+)
+let band8LowerPreview = WatchFaceCompatibilityAnalyzer.composeAODPreview(
+    aodSource, inspection: band8LowerInspection, canvasSize: band8CanvasSize
+)!
+let lowerPixel = (400 * 192 + 150) * 4
+precondition(Array(band8LowerPreview.preview.rgba[lowerPixel..<lowerPixel + 4]) == [255, 0, 0, 255])
 
 // AOD numeric widgets resolve their digit image-list and render sample hour digits at X/Y.
 var numberAODSource = Data(repeating: 0, count: 0x80)
