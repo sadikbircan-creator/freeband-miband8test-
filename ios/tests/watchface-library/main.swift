@@ -24,7 +24,8 @@ struct WatchFaceLibraryTests {
         guard case .added(let added) = result else {
             fatalError("Expected the first BIN to be added")
         }
-        precondition(try store.data(for: added) == original, "Original bytes changed after saving")
+        let firstRead = try store.data(for: added)
+        precondition(firstRead == original, "Original bytes changed after saving")
         precondition(added.byteCount == original.count)
         precondition(added.sha256 == WatchFaceLibraryStore.sha256(original))
         precondition(added.modelProfile == "xiaomi-smart-band-8")
@@ -64,7 +65,17 @@ struct WatchFaceLibraryTests {
 
         let reloaded = WatchFaceLibraryStore(directoryURL: root)
         precondition(reloaded.entries.count == 1, "The JSON index did not persist")
-        precondition(try reloaded.data(for: added) == original, "Reload did not preserve the original BIN")
+        let reloadedBytes = try reloaded.data(for: added)
+        precondition(reloadedBytes == original, "Reload did not preserve the original BIN")
+
+        let storedURL = root.appendingPathComponent(added.storedFilename)
+        try Data([0xFF]).write(to: storedURL, options: .atomic)
+        do {
+            _ = try reloaded.data(for: added)
+            fatalError("Expected checksum verification to reject modified bytes")
+        } catch WatchFaceLibraryStore.Failure.checksumMismatch {
+            // Expected: a modified local file must never be installed.
+        }
 
         try reloaded.delete(added)
         precondition(reloaded.entries.isEmpty, "Explicit library deletion did not remove the entry")

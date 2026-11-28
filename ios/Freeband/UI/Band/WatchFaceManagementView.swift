@@ -119,7 +119,10 @@ struct WatchFaceManagementView: View {
                                 Text("ID: (entry.originalID)")
                                     .font(.caption.monospaced())
                                     .foregroundStyle(.secondary)
-                                Text("(entry.byteCount) bytes · (entry.faceCount) styles")
+                                Text(String.localizedStringWithFormat(
+                                    String(localized: "%lld bytes · %lld styles"),
+                                    Int64(entry.byteCount), Int64(entry.faceCount)
+                                ))
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                                 Text("SHA-256: (entry.sha256.prefix(12))…")
@@ -354,6 +357,7 @@ struct WatchFaceManagementView: View {
         ) { result in
             do {
                 importError = nil
+                importNotice = nil
                 let urls = try result.get()
                 guard let url = urls.first else { return }
                 let accessed = url.startAccessingSecurityScopedResource()
@@ -382,11 +386,17 @@ struct WatchFaceManagementView: View {
                     importedFace = face
                     compatibilityReport = report
                     selectedLibraryRecordID = entry.recordID
+                    if let preview = report.preview {
+                        libraryThumbnails[entry.recordID] = makePreviewImage(preview)
+                    }
                     importNotice = String(localized: "Saved to the watch-face library. The original BIN is unchanged.")
                 case .duplicate(let entry):
                     importedFace = face
                     compatibilityReport = report
                     selectedLibraryRecordID = entry.recordID
+                    if let preview = report.preview {
+                        libraryThumbnails[entry.recordID] = makePreviewImage(preview)
+                    }
                     importNotice = String(localized: "This exact BIN is already in the library; its saved copy is selected.")
                 case .idConflict(let existing):
                     importedFace = nil

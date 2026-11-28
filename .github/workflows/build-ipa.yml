@@ -55,6 +55,10 @@ jobs:
           swiftc "${SOURCES[@]}" main.swift -o /tmp/mitest
           TZ=UTC /tmp/mitest | /tmp/freeband-test-venv/bin/python check_vectors.py
 
+      - name: Verify local watch-face library
+        working-directory: ios/tests/watchface-library
+        run: swiftc ../../Freeband/Band/WatchFaceLibrary.swift main.swift -o /tmp/wflib && /tmp/wflib
+
       - name: Build unsigned IPA
         working-directory: ios
         run: sh tools/build-ipa.sh

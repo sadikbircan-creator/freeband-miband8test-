@@ -7598,6 +7598,16 @@
           }
         }
       }
+    },
+    "%lld bytes · %lld styles": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld bayt · %2$lld stil"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
