@@ -116,7 +116,10 @@ struct WatchFaceManagementView: View {
                             VStack(alignment: .leading, spacing: 5) {
                                 Text(entry.originalName)
                                     .font(.body.weight(.medium))
-                                Text("ID: (entry.originalID)")
+                                Text(entry.sourceFilename)
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
+                                Text("ID: \(entry.originalID)")
                                     .font(.caption.monospaced())
                                     .foregroundStyle(.secondary)
                                 Text(String.localizedStringWithFormat(
@@ -125,11 +128,11 @@ struct WatchFaceManagementView: View {
                                 ))
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
-                                Text("SHA-256: (entry.sha256.prefix(12))…")
+                                Text("SHA-256: \(entry.sha256.prefix(12))…")
                                     .font(.caption2.monospaced())
                                     .foregroundStyle(.tertiary)
                                 if let width = entry.previewWidth, let height = entry.previewHeight {
-                                    Text("Preview: (width) × (height)")
+                                    Text("Preview: \(width) × \(height)")
                                         .font(.caption2)
                                         .foregroundStyle(.secondary)
                                 } else {
