@@ -458,6 +458,27 @@ precondition(Array(aodResult!.preview.rgba[(1 * 3 + 1) * 4..<(1 * 3 + 1) * 4 + 4
 
 precondition(Array(aodResult!.preview.rgba[0..<4]) == [0, 0, 0, 255])
 
+// Band 8's embedded preview is a reduced 122×310 asset; its AOD elements use
+// the native 192×490 display coordinate space. Band 10's RAW preview retains
+// its own native-sized canvas.
+let band8AODInspection = WatchFaceBINInspection(
+    header: aodInspection.header, faces: aodInspection.faces,
+    unknownBlocks: [], issues: [],
+    resourceEncodingSummary: "RLE-compressed image resources (Band 8 reference-like)."
+)
+precondition(
+    WatchFaceCompatibilityAnalyzer.aodCanvasSize(
+        for: band8AODInspection,
+        normalPreviewSize: WatchFacePreviewSize(width: 122, height: 310)
+    ) == WatchFacePreviewSize(width: 192, height: 490)
+)
+precondition(
+    WatchFaceCompatibilityAnalyzer.aodCanvasSize(
+        for: aodInspection,
+        normalPreviewSize: WatchFacePreviewSize(width: 212, height: 520)
+    ) == WatchFacePreviewSize(width: 212, height: 520)
+)
+
 // AOD numeric widgets resolve their digit image-list and render sample hour digits at X/Y.
 var numberAODSource = Data(repeating: 0, count: 0x80)
 numberAODSource.replaceSubrange(0x40..<0x4C, with: Data([0x08, 0x11, 2, 0x11, 0, 0, 0, 0, 9, 0, 0, 0]))
