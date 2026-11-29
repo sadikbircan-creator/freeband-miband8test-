@@ -27,7 +27,8 @@ struct WatchFaceLibraryTests {
         )
         guard case .added(let added) = first else { fatalError("Expected first BIN to be added") }
         precondition(added.installID == "123456")
-        precondition(try store.data(for: added) == original)
+        let firstRead = try store.data(for: added)
+        precondition(firstRead == original)
         precondition(added.byteCount == original.count)
         precondition(added.sha256 == WatchFaceLibraryStore.sha256(original))
         precondition(added.modelProfile == "xiaomi-smart-band-8")
@@ -59,7 +60,8 @@ struct WatchFaceLibraryTests {
         let installedIDBytes = installBytes.subdata(in: 0x28..<0x28 + collisionEntry.installID.utf8.count)
         precondition(String(data: installedIDBytes, encoding: .ascii) == collisionEntry.installID)
         precondition(installBytes[0xA7] == changed[0xA7], "Only the ID header may change in the install copy")
-        precondition(try store.data(for: collisionEntry) == changed, "Creating an install copy must not mutate the saved original")
+        let sourceAfterInstallCopy = try store.data(for: collisionEntry)
+        precondition(sourceAfterInstallCopy == changed, "Creating an install copy must not mutate the saved original")
 
         // A collision with the watch's current inventory is also resolved.
         let third = makeBIN(id: "777", marker: 0x32)
@@ -74,8 +76,10 @@ struct WatchFaceLibraryTests {
 
         let reloaded = WatchFaceLibraryStore(directoryURL: root)
         precondition(reloaded.entries.count == 3, "The JSON index did not persist all entries")
-        precondition(try reloaded.data(for: added) == original)
-        precondition(try reloaded.data(for: collisionEntry) == changed)
+        let reloadedFirst = try reloaded.data(for: added)
+        let reloadedCollision = try reloaded.data(for: collisionEntry)
+        precondition(reloadedFirst == original)
+        precondition(reloadedCollision == changed)
 
         let storedURL = root.appendingPathComponent(added.storedFilename)
         try Data([0xFF]).write(to: storedURL, options: .atomic)
@@ -107,7 +111,8 @@ struct WatchFaceLibraryTests {
         } catch WatchFaceLibraryStore.Failure.indexUnavailable {
             // Expected: do not overwrite a damaged metadata index.
         }
-        precondition(try Data(contentsOf: corruptIndex) == corruptBytes)
+        let preservedIndex = try Data(contentsOf: corruptIndex)
+        precondition(preservedIndex == corruptBytes)
         print("PASS watch-face library: persistence, exact duplicate, library/device ID collision remapping, immutable source BIN, install-copy ID patch, checksum and corrupt-index protection")
     }
 }
