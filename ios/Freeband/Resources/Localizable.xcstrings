@@ -811,6 +811,16 @@
         }
       }
     },
+    "A face with this ID already exists on the band or in the library. Freeband will generate a random unique ID and write it into the BIN before saving.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kimliğe sahip bir kadran bileklikte veya kütüphanede zaten bulunuyor. Freeband kaydetmeden önce rastgele ve benzersiz yeni bir kimlik oluşturup BIN dosyasına yazacak."
+          }
+        }
+      }
+    },
     "A fair night": {
       "localizations": {
         "tr": {
@@ -867,6 +877,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saatte bu kimliğe sahip bir kadran zaten yüklü."
+          }
+        }
+      }
+    },
+    "A watch face with this ID is already present on the band. Freeband will assign a random unique ID and write it into the library BIN before installation.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kimliğe sahip bir kadran bileklikte zaten yüklü. Freeband yüklemeden önce kütüphanedeki BIN dosyasına rastgele ve benzersiz yeni bir kimlik atayacak."
           }
         }
       }
@@ -1289,6 +1309,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yeni kimlik atayıp yükle"
+          }
+        }
+      }
+    },
+    "Assign new ID": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni kimlik ata"
           }
         }
       }
@@ -1724,6 +1754,16 @@
         }
       }
     },
+    "Cancel upload": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüklemeyi iptal et"
+          }
+        }
+      }
+    },
     "Cards hold rows, charts and context. Nothing sits on the canvas without one.": {
       "localizations": {
         "tr": {
@@ -1874,6 +1914,16 @@
         }
       }
     },
+    "Compatibility warnings were found:": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyumluluk uyarıları bulundu:"
+          }
+        }
+      }
+    },
     "Connect": {
       "localizations": {
         "tr": {
@@ -1940,6 +1990,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Devam"
+          }
+        }
+      }
+    },
+    "Continue import": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İçe aktarmaya devam et"
           }
         }
       }
@@ -3268,6 +3328,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kimlik %@"
+          }
+        }
+      }
+    },
+    "ID collision detected": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kimlik çakışması tespit edildi"
+          }
+        }
+      }
+    },
+    "ID collision detected. A new unique ID (%@) was assigned to this BIN.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kimlik çakışması tespit edildi. Bu BIN dosyasına yeni ve benzersiz bir kimlik (%@) atandı."
           }
         }
       }
@@ -5453,6 +5533,16 @@
         }
       }
     },
+    "Review watch-face file": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadran dosyasını inceleyin"
+          }
+        }
+      }
+    },
     "Rowing": {
       "localizations": {
         "tr": {
@@ -6891,6 +6981,16 @@
         }
       }
     },
+    "These warnings do not prevent import, but some elements may look different or may not display correctly on the band.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu uyarılar içe aktarmayı engellemez; ancak bazı öğeler bileklikte farklı görünebilir veya doğru görüntülenmeyebilir."
+          }
+        }
+      }
+    },
     "This band doesn't offer the Bluetooth channel Freeband uses.": {
       "localizations": {
         "tr": {
@@ -7314,6 +7414,16 @@
         }
       }
     },
+    "Upload cancelled": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yükleme iptal edildi"
+          }
+        }
+      }
+    },
     "Use this face": {
       "localizations": {
         "tr": {
@@ -7500,6 +7610,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kadran işlemi başarısız oldu."
+          }
+        }
+      }
+    },
+    "Watch-face upload cancelled. The band may have received only part of the file; the next attempt will start from the beginning.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadran yüklemesi iptal edildi. Bileklik dosyanın yalnızca bir bölümünü almış olabilir; sonraki deneme en baştan başlayacak."
           }
         }
       }
