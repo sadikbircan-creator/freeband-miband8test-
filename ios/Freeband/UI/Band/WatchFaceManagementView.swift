@@ -39,6 +39,11 @@ struct WatchFaceManagementView: View {
     private struct WatchFaceAlert {
         let title: String
         let message: String
+        var confirmTitle: String? = nil
+        var onConfirm: (() -> Void)? = nil
+        var dismissTitle: String? = nil
+        var onDismiss: (() -> Void)? = nil
+        var refreshAfterDismiss = true
     }
 
     private var isBusy: Bool { link.phase.isBusy }
@@ -285,32 +290,39 @@ struct WatchFaceManagementView: View {
                 let preview = MiWatchFacePreview.inspect(data)
                 let previewOffset = readPreviewOffset(data)
                 let filename = url.lastPathComponent
-                let saved = try libraryStore.importFace(
-                    originalID: face.id,
-                    name: face.name,
-                    data: data,
-                    faceCount: face.faceCount,
-                    sourceFilename: filename,
-                    previewOffset: previewOffset,
-                    previewWidth: preview?.width,
-                    previewHeight: preview?.height,
-                    occupiedIDs: Set(currentBandFaces.map(\.id))
-                )
-                switch saved {
-                case .added(let entry):
-                    selectedLibraryRecordID = entry.recordID
-                    openLibraryEntry(entry)
-                    loadLibraryThumbnails()
-                    importNotice = entry.assignedID == nil
-                        ? String(localized: "Added to the library.")
-                        : String(localized: "ID collision resolved. The library BIN was saved with its new ID.")
-                case .duplicate(let entry):
-                    selectedLibraryRecordID = entry.recordID
-                    openLibraryEntry(entry)
-                    loadLibraryThumbnails()
-                    importNotice = String(localized: "This BIN content is already in the library; the existing item was selected.")
-                case .idConflict:
-                    throw WatchFaceLibraryStore.Failure.invalidAssignedID
+                let occupiedIDs = Set(currentBandFaces.map(\.id))
+                let report = profile.analyze(face)
+                let hasIDCollision = libraryStore.hasIDCollision(for: face, occupiedIDs: occupiedIDs)
+
+                if report.hasWarnings || hasIDCollision {
+                    let message = watchFaceImportReviewMessage(
+                        report: report,
+                        hasIDCollision: hasIDCollision
+                    )
+                    activeAlert = WatchFaceAlert(
+                        title: String(localized: "Review watch-face file"),
+                        message: message,
+                        confirmTitle: String(localized: "Continue import"),
+                        onConfirm: {
+                            saveImportedFace(
+                                face,
+                                sourceFilename: filename,
+                                previewOffset: previewOffset,
+                                previewWidth: preview?.width,
+                                previewHeight: preview?.height
+                            )
+                        },
+                        dismissTitle: String(localized: "Cancel"),
+                        refreshAfterDismiss: false
+                    )
+                } else {
+                    saveImportedFace(
+                        face,
+                        sourceFilename: filename,
+                        previewOffset: previewOffset,
+                        previewWidth: preview?.width,
+                        previewHeight: preview?.height
+                    )
                 }
             } catch {
                 importedFace = nil
@@ -348,9 +360,21 @@ struct WatchFaceManagementView: View {
             get: { activeAlert != nil },
             set: { if !$0 { activeAlert = nil } }
         )) {
-            Button(String(localized: "OK"), role: .cancel) {
+            if let alert = activeAlert,
+               let confirmTitle = alert.confirmTitle,
+               let onConfirm = alert.onConfirm {
+                Button(confirmTitle) {
+                    activeAlert = nil
+                    onConfirm()
+                }
+            }
+            Button(activeAlert?.dismissTitle ?? String(localized: "OK"), role: .cancel) {
+                let alert = activeAlert
                 activeAlert = nil
-                refresh()
+                alert?.onDismiss?()
+                if alert?.refreshAfterDismiss ?? true {
+                    refresh()
+                }
             }
         } message: {
             Text(activeAlert?.message ?? "")
@@ -504,6 +528,22 @@ struct WatchFaceManagementView: View {
     ) -> some View {
         if let progress = link.watchFaceUploadProgress,
            progress.id == entry.installID,
+           progress.stage == .cancelled {
+            VStack(alignment: .leading, spacing: 6) {
+                Label(progress.label, systemImage: "xmark.circle.fill")
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(.secondary)
+                Button {
+                    selectedLibraryRecordID = entry.recordID
+                    showingInstallConfirmation = true
+                } label: {
+                    Label(String(localized: "Try again"), systemImage: "arrow.clockwise")
+                }
+                .buttonStyle(.bordered)
+                .disabled(isBusy)
+            }
+        } else if let progress = link.watchFaceUploadProgress,
+           progress.id == entry.installID,
            progress.stage == .failed {
             VStack(alignment: .leading, spacing: 6) {
                 Label(progress.label, systemImage: "xmark.octagon.fill")
@@ -529,6 +569,15 @@ struct WatchFaceManagementView: View {
                         Text("\(Int(fraction * 100))%")
                             .font(.caption.monospacedDigit())
                             .foregroundStyle(.secondary)
+                        Button(role: .destructive) {
+                            link.cancelWatchFaceUpload()
+                        } label: {
+                            Image(systemName: "xmark.circle.fill")
+                                .font(.title3)
+                                .foregroundStyle(.red)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(Text(String(localized: "Cancel upload")))
                     } else {
                         ProgressView().controlSize(.small)
                         Text(progress.label).font(.caption.weight(.medium))
@@ -672,7 +721,88 @@ struct WatchFaceManagementView: View {
         }
     }
 
+    private func watchFaceImportReviewMessage(
+        report: WatchFaceCompatibilityReport,
+        hasIDCollision: Bool
+    ) -> String {
+        var sections: [String] = []
+        if report.hasWarnings {
+            sections.append(String(localized: "Compatibility warnings were found:"))
+            sections.append(report.warnings.map(\.message).joined(separator: "\n\n"))
+            sections.append(String(localized: "These warnings do not prevent import, but some elements may look different or may not display correctly on the band."))
+        }
+        if hasIDCollision {
+            sections.append(String(localized: "ID collision detected"))
+            sections.append(String(localized: "A face with this ID already exists on the band or in the library. Freeband will generate a random unique ID and write it into the BIN before saving."))
+        }
+        return sections.joined(separator: "\n\n")
+    }
+
+    private func saveImportedFace(
+        _ face: ImportedWatchFace,
+        sourceFilename: String,
+        previewOffset: Int?,
+        previewWidth: Int?,
+        previewHeight: Int?
+    ) {
+        do {
+            let occupiedIDs = Set(currentBandFaces.map(\.id))
+            let saved = try libraryStore.importFace(
+                originalID: face.id,
+                name: face.name,
+                data: face.data,
+                faceCount: face.faceCount,
+                sourceFilename: sourceFilename,
+                previewOffset: previewOffset,
+                previewWidth: previewWidth,
+                previewHeight: previewHeight,
+                occupiedIDs: occupiedIDs
+            )
+            switch saved {
+            case .added(let entry):
+                selectedLibraryRecordID = entry.recordID
+                openLibraryEntry(entry)
+                loadLibraryThumbnails()
+                if let assignedID = entry.assignedID {
+                    importNotice = String.localizedStringWithFormat(
+                        String(localized: "ID collision detected. A new unique ID (%@) was assigned to this BIN."),
+                        assignedID
+                    )
+                } else {
+                    importNotice = String(localized: "Added to the library.")
+                }
+            case .duplicate(let entry):
+                selectedLibraryRecordID = entry.recordID
+                openLibraryEntry(entry)
+                loadLibraryThumbnails()
+                importNotice = String(localized: "This BIN content is already in the library; the existing item was selected.")
+            case .idConflict:
+                throw WatchFaceLibraryStore.Failure.invalidAssignedID
+            }
+            importError = nil
+        } catch {
+            importedFace = nil
+            compatibilityReport = nil
+            selectedLibraryRecordID = nil
+            importNotice = nil
+            importError = error.localizedDescription
+        }
+    }
+
     private func assignNewIDAndPrepareInstall(_ entry: WatchFaceLibraryEntry) {
+        activeAlert = WatchFaceAlert(
+            title: String(localized: "ID collision detected"),
+            message: String(localized: "A watch face with this ID is already present on the band. Freeband will assign a random unique ID and write it into the library BIN before installation."),
+            confirmTitle: String(localized: "Assign new ID"),
+            onConfirm: {
+                performAssignNewIDAndPrepareInstall(entry)
+            },
+            dismissTitle: String(localized: "Cancel"),
+            refreshAfterDismiss: false
+        )
+    }
+
+    private func performAssignNewIDAndPrepareInstall(_ entry: WatchFaceLibraryEntry) {
         do {
             let updated = try libraryStore.assignUniqueInstallID(
                 for: entry,
@@ -681,6 +811,10 @@ struct WatchFaceManagementView: View {
             linkedLibraryRecords = linkedLibraryRecords.filter { $0.value != updated.recordID }
             selectedLibraryRecordID = updated.recordID
             openLibraryEntry(updated)
+            importNotice = String.localizedStringWithFormat(
+                String(localized: "ID collision detected. A new unique ID (%@) was assigned to this BIN."),
+                updated.installID
+            )
             showingInstallConfirmation = true
             importError = nil
         } catch {
