@@ -102,16 +102,37 @@ final class WatchFaceLibraryStore: ObservableObject {
                 guard fileManager.fileExists(atPath: url.path) else { throw Failure.missingFile }
                 let stored = try Data(contentsOf: url)
                 let storedID = Self.readHeaderID(stored)
+                let storedDigest = Self.sha256(stored)
                 if storedID == migrated[index].originalID {
+                    // Verify the old source bytes before changing the file ID.
+                    guard stored.count == migrated[index].byteCount,
+                          storedDigest == migrated[index].sha256 else {
+                        throw Failure.checksumMismatch
+                    }
                     let rewritten = try Self.replacingID(in: stored, with: assignedID)
                     try rewritten.write(to: url, options: .atomic)
                     migrated[index].byteCount = rewritten.count
                     migrated[index].sha256 = Self.sha256(rewritten)
                     didMigrate = true
                 } else if storedID == assignedID {
-                    // Already migrated. Refresh stale metadata only after the header is verified.
+                    // Normal new-format file: retain strict checksum validation. If the old app
+                    // crashed after patching the BIN but before persisting its index, recover only
+                    // when reversing that ID patch recreates the exact old SHA-256.
+                    if stored.count == migrated[index].byteCount,
+                       storedDigest == migrated[index].sha256 {
+                        continue
+                    }
+                    let reconstructedSource = try Self.replacingID(
+                        in: stored,
+                        with: migrated[index].originalID
+                    )
+                    guard reconstructedSource.count == migrated[index].byteCount,
+                          Self.sha256(reconstructedSource) == migrated[index].sha256 else {
+                        throw Failure.checksumMismatch
+                    }
                     migrated[index].byteCount = stored.count
-                    migrated[index].sha256 = Self.sha256(stored)
+                    migrated[index].sha256 = storedDigest
+                    didMigrate = true
                 } else {
                     throw Failure.metadataMismatch
                 }
