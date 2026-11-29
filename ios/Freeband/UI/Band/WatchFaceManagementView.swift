@@ -647,17 +647,14 @@ struct WatchFaceManagementView: View {
         guard let outcome = link.lastOutcome,
               case .failed(let error) = outcome else { return false }
         switch error {
-        case .watchFaceResumeUnsupported,
-             .watchFaceInstallResultMalformed,
-             .watchFaceInstallVerificationFailed,
-             .watchFaceInstallFailed,
-             .watchFaceAlreadyInstalled,
-             .watchFaceInstallUnknownStatus:
-            return false
-        default:
+        case .bandHeldByMiFitness, .bluetoothOff, .unauthorized, .bluetoothUnsupported,
+             .bluetoothNotReady, .wrongKey, .notFound, .timeout, .disconnected,
+             .connectFailed, .channelUnavailable, .channelRefused:
             // A failed transport/session is a new identity boundary. Do not carry old links
             // forward even when the next inventory happens to report the same face IDs.
             return true
+        default:
+            return false
         }
     }
 
