@@ -119,9 +119,14 @@ struct WatchFaceManagementView: View {
                                 Text(entry.sourceFilename)
                                     .font(.caption2)
                                     .foregroundStyle(.secondary)
-                                Text("ID: \(entry.originalID)")
+                                Text("Band ID: \(entry.installID)")
                                     .font(.caption.monospaced())
                                     .foregroundStyle(.secondary)
+                                if entry.installID != entry.originalID {
+                                    Text("Source ID: \(entry.originalID) · unique ID assigned")
+                                        .font(.caption2)
+                                        .foregroundStyle(.secondary)
+                                }
                                 Text(String.localizedStringWithFormat(
                                     String(localized: "%lld bytes · %lld styles"),
                                     Int64(entry.byteCount), Int64(entry.faceCount)
@@ -144,15 +149,28 @@ struct WatchFaceManagementView: View {
                                     .font(.caption2)
                                     .foregroundStyle(.tertiary)
                                 HStack {
-                                    Button(String(localized: "Use this face")) {
-                                        openLibraryEntry(entry)
-                                    }
-                                    .buttonStyle(.bordered)
-                                    if selectedLibraryRecordID == entry.recordID {
-                                        Image(systemName: "checkmark.circle.fill")
-                                            .foregroundStyle(.green)
+                                    if link.watchFaces.contains(where: { $0.id == entry.installID }) {
+                                        Label(String(localized: "Installed"), systemImage: "checkmark.circle.fill")
+                                            .font(.subheadline.weight(.medium))
+                                            .foregroundStyle(.secondary)
+                                    } else {
+                                        Button {
+                                            selectedLibraryRecordID = entry.recordID
+                                            showingInstallConfirmation = true
+                                        } label: {
+                                            Label(String(localized: "Install on band"), systemImage: "arrow.down.to.line")
+                                        }
+                                        .buttonStyle(.borderedProminent)
+                                        .disabled(isBusy)
                                     }
                                     Spacer()
+                                    Button {
+                                        openLibraryEntry(entry)
+                                    } label: {
+                                        Image(systemName: "eye")
+                                    }
+                                    .buttonStyle(.bordered)
+                                    .accessibilityLabel(Text(String(localized: "Preview watch face")))
                                     Button(role: .destructive) {
                                         libraryDeleteCandidate = entry
                                         showingLibraryDeleteConfirmation = true
@@ -172,10 +190,26 @@ struct WatchFaceManagementView: View {
                         .font(.footnote)
                         .foregroundStyle(.red)
                 }
+                if let importNotice {
+                    Text(importNotice)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
             } header: {
-                Text(String(localized: "Watch-face library"))
+                HStack {
+                    Text(String(localized: "Watch-face library"))
+                    Spacer()
+                    Button {
+                        showingImporter = true
+                    } label: {
+                        Image(systemName: "plus.circle.fill")
+                            .font(.title3)
+                    }
+                    .disabled(isBusy)
+                    .accessibilityLabel(Text(String(localized: "Add BIN to watch-face library")))
+                }
             } footer: {
-                Text(String(localized: "BIN files are stored on this iPhone. Original file bytes are preserved; the library does not read face images back from the band."))
+                Text(String(localized: "BIN files are stored on this iPhone. Original files are preserved; ID collisions are assigned a unique ID for installation."))
             }
 
             if case .failed = link.phase, link.purpose.isWatchFaceOperation {
@@ -198,96 +232,39 @@ struct WatchFaceManagementView: View {
                 }
             }
 
-            Section {
-                Button {
-                    showingImporter = true
-                } label: {
-                    Label(String(localized: "Choose .bin watch-face file"), systemImage: "square.and.arrow.down")
-                }
-                .disabled(isBusy)
-
-                if let importNotice {
-                    Text(importNotice)
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-
-                if let importedFace {
+            if let importedFace {
+                Section {
                     VStack(alignment: .leading, spacing: 10) {
                         WatchFacePreviewPairView(
                             normalPreview: compatibilityReport?.preview,
                             aodPreview: compatibilityReport?.aodPreview,
                             aodNote: compatibilityReport?.aodPreviewNote
                         )
-                        Text(importedFace.name)
-                            .font(.headline)
-                        Text("ID: \(importedFace.id)")
-                            .font(.caption.monospaced())
-                            .foregroundStyle(.secondary)
-                        Text("\(String(localized: "Xiaomi watch-face file")) · \(importedFace.data.count) \(String(localized: "bytes"))")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
+                        Text(importedFace.name).font(.headline)
+                        Text("ID: \(importedFace.id)").font(.caption.monospaced()).foregroundStyle(.secondary)
                         if let previewSummary = compatibilityReport?.previewSummary {
-                            Text(previewSummary)
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                        if compatibilityReport != nil {
-                            Text(String(localized: "The inspector reads face tables, element coordinates, widget references and image-resource metadata. It cannot guarantee how the band firmware will render every element or data source."))
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                            if compatibilityReport?.inspection != nil {
-                                Button {
-                                    showingInspector = true
-                                } label: {
-                                    Label(String(localized: "Inspect BIN structure"), systemImage: "doc.text.magnifyingglass")
-                                }
-                                .buttonStyle(.bordered)
-                            }
+                            Text(previewSummary).font(.caption).foregroundStyle(.secondary)
                         }
                         if let report = compatibilityReport, report.hasWarnings {
-                            VStack(alignment: .leading, spacing: 6) {
-                                Label(String(localized: "Potential compatibility issue"),
-                                      systemImage: "exclamationmark.triangle.fill")
-                                    .font(.subheadline.weight(.semibold))
-                                    .foregroundStyle(.orange)
-                                ForEach(report.warnings) { warning in
-                                    Text(warning.message)
-                                        .font(.footnote)
-                                        .foregroundStyle(.secondary)
-                                }
-                                Text(String(localized: "This check is advisory only. You can still continue with installation."))
-                                    .font(.footnote)
-                                    .foregroundStyle(.secondary)
+                            ForEach(report.warnings) { warning in
+                                Label(warning.message, systemImage: "exclamationmark.triangle")
+                                    .font(.footnote).foregroundStyle(.orange)
                             }
-                            .padding(10)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(Color.orange.opacity(0.08), in: RoundedRectangle(cornerRadius: 10))
                         }
-                        if matchingInstalledFace != nil {
-                            Label(String(localized: "A watch face with this ID is already installed"), systemImage: "exclamationmark.triangle.fill")
-                                .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(.orange)
-                            Text(String(localized: "Delete the matching watch face from the band before installing this file. If it is active, activate another face first. Freeband will not delete it automatically."))
-                                .font(.footnote)
-                                .foregroundStyle(.secondary)
+                        if compatibilityReport?.inspection != nil {
+                            Button {
+                                showingInspector = true
+                            } label: {
+                                Label(String(localized: "Inspect BIN structure"), systemImage: "doc.text.magnifyingglass")
+                            }
+                            .buttonStyle(.bordered)
                         }
-                        Button(matchingInstalledFace == nil
-                               ? String(localized: "Install and activate")
-                               : String(localized: "Delete matching face to continue")) {
-                            showingInstallConfirmation = true
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .tint(Color(red: 0.08, green: 0.29, blue: 0.58))
-                        .foregroundStyle(.white)
-                        .disabled(isBusy || matchingInstalledFace != nil || selectedLibraryRecordID == nil)
                     }
-                    .padding(.vertical, 4)
+                } header: {
+                    Text(String(localized: "Selected watch-face preview"))
                 }
-            } header: {
-                Text(String(localized: "Import a watch face"))
-            } footer: {
-                Text(String(localized: "Files with a recognized Xiaomi watch-face signature and ID can be imported. Compatibility warnings are advisory and do not block installation. Keep the band charged and close Mi Fitness during installation."))
+            }
+
             }
             }
         }
@@ -382,7 +359,8 @@ struct WatchFaceManagementView: View {
                     sourceFilename: filename,
                     previewOffset: previewOffset,
                     previewWidth: preview?.width,
-                    previewHeight: preview?.height
+                    previewHeight: preview?.height,
+                    occupiedIDs: Set(link.watchFaces.map(\.id))
                 )
                 switch saved {
                 case .added(let entry):
@@ -392,7 +370,9 @@ struct WatchFaceManagementView: View {
                     if let preview = report.preview {
                         libraryThumbnails[entry.recordID] = makePreviewImage(preview)
                     }
-                    importNotice = String(localized: "Saved to the watch-face library. The original BIN is unchanged.")
+                    importNotice = entry.installID == entry.originalID
+                        ? String(localized: "Added to the watch-face library.")
+                        : String(localized: "ID collision detected. A unique installation ID was assigned; the original BIN remains unchanged.")
                 case .duplicate(let entry):
                     importedFace = face
                     compatibilityReport = report
@@ -400,16 +380,9 @@ struct WatchFaceManagementView: View {
                     if let preview = report.preview {
                         libraryThumbnails[entry.recordID] = makePreviewImage(preview)
                     }
-                    importNotice = String(localized: "This exact BIN is already in the library; its saved copy is selected.")
-                case .idConflict(let existing):
-                    importedFace = nil
-                    compatibilityReport = nil
-                    selectedLibraryRecordID = nil
-                    importNotice = nil
-                    importError = String.localizedStringWithFormat(
-                        String(localized: "A different BIN with ID %@ is already saved. The existing library file was kept and this file was not imported. Assigning a new ID is disabled until a safe BIN rewrite is verified."),
-                        existing.originalID
-                    )
+                    importNotice = String(localized: "This exact BIN is already in the library; its saved entry is selected.")
+                case .idConflict:
+                    throw WatchFaceLibraryStore.Failure.invalidAssignedID
                 }
             } catch {
                 importedFace = nil
@@ -429,19 +402,19 @@ struct WatchFaceManagementView: View {
                       let entry = libraryStore.entries.first(where: { $0.recordID == recordID }),
                       let profile = watchFaceProfile else { return }
                 do {
-                    let originalData = try libraryStore.data(for: entry)
-                    let face = try profile.parseFile(originalData)
-                    guard face.id == entry.originalID else {
+                    let installData = try libraryStore.installData(for: entry)
+                    let face = try profile.parseFile(installData)
+                    guard face.id == entry.installID else {
                         throw WatchFaceLibraryStore.Failure.metadataMismatch
                     }
-                    model.start(band, .watchFaceInstall(id: face.id, name: face.name, data: originalData))
+                    model.start(band, .watchFaceInstall(id: face.id, name: face.name, data: installData))
                 } catch {
                     importError = error.localizedDescription
                 }
             }
             Button(String(localized: "Cancel"), role: .cancel) {}
         } message: {
-            Text(String(localized: "The saved original BIN will be installed unchanged. The watch will be checked again before installation; any matching face must be deleted manually first."))
+            Text(String(localized: "The library keeps the original BIN unchanged. If its ID collided, Freeband installs a temporary copy with the unique ID shown in the library. The watch is checked again before installation."))
         }
         .alert(activeAlert?.title ?? "", isPresented: Binding(
             get: { activeAlert != nil },
