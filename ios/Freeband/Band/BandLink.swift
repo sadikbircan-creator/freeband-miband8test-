@@ -4,7 +4,7 @@ import Foundation
 /// Row-level state for one watch-face installation.
 struct WatchFaceUploadProgress: Equatable {
     enum Stage: Equatable {
-        case checking, preparing, uploading, verifying, activating, completed, failed
+        case checking, preparing, uploading, verifying, activating, completed, failed, cancelled
     }
 
     let id: String
@@ -26,6 +26,7 @@ struct WatchFaceUploadProgress: Equatable {
         case .activating: return String(localized: "Activating watch face…")
         case .completed: return String(localized: "Installed")
         case .failed: return String(localized: "Installation failed")
+        case .cancelled: return String(localized: "Upload cancelled")
         }
     }
 }
@@ -547,6 +548,38 @@ final class BandLink: NSObject, ObservableObject {
         default:
             fail(.bluetooth(central.state))
         }
+    }
+
+    /// Cancels an in-flight watch-face data upload by stopping further BLE writes and releasing
+    /// the V1 upload channel. The band may have received a partial file; resume is not supported.
+    func cancelWatchFaceUpload() {
+        guard active, isInstallingWatchFace,
+              var progress = watchFaceUploadProgress,
+              progress.stage == .uploading else { return }
+
+        let id = progress.id
+        let completed = progress.completedParts
+        let total = progress.totalParts
+        let reason = String(localized: "Watch-face upload cancelled. The band may have received only part of the file; the next attempt will start from the beginning.")
+
+        // Invalidate every timer/callback belonging to this transfer before releasing the link.
+        run += 1
+        watchFaceUploadTimerToken += 1
+        watchFaceUploadParts.removeAll(keepingCapacity: false)
+        watchFaceUploadIndex = 0
+        watchFacePreflightPending = false
+        watchFaceListRefreshPending = false
+        watchFaceActivationPending = false
+        watchFaceActivationReconciliationPending = false
+        progress.stage = .cancelled
+        watchFaceUploadProgress = progress
+        note("watch-face upload cancelled by user after \(completed)/\(total) part(s)")
+
+        release()
+        stage = .partial(reason)
+        lastOutcome = .partial(reason)
+        if let id = target?.id { onFinish?(id, .partial(reason)) }
+        resumeHold()
     }
 
     /// Ends live or sync early; what was read so far is kept. A held session stays.
