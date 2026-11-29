@@ -256,11 +256,11 @@ final class WatchFaceLibraryStore: ObservableObject {
         guard let currentIndex = entries.firstIndex(where: { $0.recordID == entry.recordID }) else {
             throw Failure.metadataMismatch
         }
+        let current = entries[currentIndex]
         let otherLibraryIDs = Set(entries.enumerated().filter { $0.offset != currentIndex }.map { $0.element.installID })
         let usedIDs = otherLibraryIDs.union(occupiedIDs).union([current.originalID, current.installID])
         guard let newID = Self.uniqueNumericID(excluding: usedIDs) else { throw Failure.invalidAssignedID }
 
-        let current = entries[currentIndex]
         let source = try data(for: current)
         let rewritten = try Self.replacingID(in: source, with: newID)
         let url = directoryURL.appendingPathComponent(current.storedFilename, isDirectory: false)
