@@ -169,7 +169,6 @@ struct WatchFaceManagementView: View {
 
 
             }
-            }
         }
         .listStyle(.insetGrouped)
         .sheet(isPresented: $showingInspector) {
