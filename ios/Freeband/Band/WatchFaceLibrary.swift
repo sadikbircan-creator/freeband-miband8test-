@@ -231,6 +231,30 @@ final class WatchFaceLibraryStore: ObservableObject {
         return savedFingerprint == Self.contentFingerprint(source)
     }
 
+    /// Assigns another safe ID to an existing library entry when an older record collides
+    /// with a face already on the band. The stored BIN bytes and original ID stay unchanged.
+    @discardableResult
+    func assignUniqueInstallID(
+        for entry: WatchFaceLibraryEntry,
+        excluding occupiedIDs: Set<String>
+    ) throws -> WatchFaceLibraryEntry {
+        guard let index = entries.firstIndex(where: { $0.recordID == entry.recordID }) else {
+            throw Failure.metadataMismatch
+        }
+        let usedByLibrary = Set(entries.flatMap { [$0.originalID, $0.installID] })
+        guard let newID = Self.uniqueNumericID(excluding: usedByLibrary.union(occupiedIDs)) else {
+            throw Failure.invalidAssignedID
+        }
+        var updated = entries
+        updated[index].assignedID = newID
+        updated[index].confirmedInstalledID = nil
+        updated[index].confirmedInstalledFingerprint = nil
+        updated[index].confirmedInstalledAt = nil
+        try persist(updated)
+        entries = updated
+        return updated[index]
+    }
+
     /// Normalizes only the fixed-width decimal face-ID header before hashing. All face resources,
     /// image data, layouts and metadata remain part of the fingerprint.
     static func contentFingerprint(_ data: Data) -> String {
