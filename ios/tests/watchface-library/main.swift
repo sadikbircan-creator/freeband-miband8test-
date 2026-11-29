@@ -14,6 +14,13 @@ struct WatchFaceLibraryTests {
         return data
     }
 
+    static func headerID(_ data: Data) -> String {
+        let field = data.subdata(in: 0x28..<0x68)
+        let bytes = [UInt8](field)
+        let end = bytes.firstIndex(of: 0) ?? bytes.count
+        return String(decoding: bytes[..<end], as: UTF8.self)
+    }
+
     static func main() throws {
         let root = FileManager.default.temporaryDirectory
             .appendingPathComponent("WatchFaceLibraryTests-\(UUID().uuidString)", isDirectory: true)
@@ -21,30 +28,32 @@ struct WatchFaceLibraryTests {
 
         let original = makeBIN(id: "123456", marker: 0x30)
         let store = WatchFaceLibraryStore(directoryURL: root)
+
+        // A free source ID is retained in the BIN and in the library entry.
         let first = try store.importFace(
             originalID: "123456", name: "Example", data: original, faceCount: 2,
             sourceFilename: "example.bin", previewOffset: nil, previewWidth: nil, previewHeight: nil
         )
         guard case .added(let added) = first else { fatalError("Expected first BIN to be added") }
+        let firstBytes = try store.data(for: added)
         precondition(added.installID == "123456")
-        let firstRead = try store.data(for: added)
-        precondition(firstRead == original)
+        precondition(headerID(firstBytes) == added.installID)
+        precondition(firstBytes == original)
         precondition(added.byteCount == original.count)
-        precondition(added.sha256 == WatchFaceLibraryStore.sha256(original))
+        precondition(added.sha256 == WatchFaceLibraryStore.sha256(firstBytes))
         precondition(added.modelProfile == "xiaomi-smart-band-8")
-        try store.markInstalled(added, installedID: added.installID)
-        precondition(store.isConfirmedInstalled(added, installedID: added.installID))
 
+        // Re-importing identical face content does not create another library item.
         let duplicate = try store.importFace(
-            originalID: "123456", name: "Example", data: original, faceCount: 2,
+            originalID: "123456", name: "Example copy", data: original, faceCount: 2,
             sourceFilename: "example-copy.bin", previewOffset: nil, previewWidth: nil, previewHeight: nil
         )
         guard case .duplicate(let duplicateEntry) = duplicate else { fatalError("Expected exact duplicate") }
         precondition(duplicateEntry.recordID == added.recordID)
         precondition(store.entries.count == 1)
 
-        // A different BIN with an ID already used in the library is retained as a second entry
-        // and receives a unique decimal ID for installation.
+        // Different content with the same source ID receives a unique ID at import time.
+        // The file on disk already contains that ID; installData is byte-identical.
         let changed = makeBIN(id: "123456", marker: 0x31)
         let collision = try store.importFace(
             originalID: "123456", name: "Different face", data: changed, faceCount: 2,
@@ -56,64 +65,67 @@ struct WatchFaceLibraryTests {
         precondition(collisionEntry.installID.allSatisfy(\.isNumber))
         precondition(collisionEntry.installID != added.installID)
 
-        let sourceBytes = try store.data(for: collisionEntry)
-        precondition(sourceBytes == changed, "The original source BIN must remain byte-for-byte unchanged")
-        let installBytes = try store.installData(for: collisionEntry)
-        let installedIDBytes = installBytes.subdata(in: 0x28..<0x28 + collisionEntry.installID.utf8.count)
-        precondition(String(data: installedIDBytes, encoding: .ascii) == collisionEntry.installID)
-        precondition(installBytes[0xA7] == changed[0xA7], "Only the ID header may change in the install copy")
-        let sourceAfterInstallCopy = try store.data(for: collisionEntry)
-        precondition(sourceAfterInstallCopy == changed, "Creating an install copy must not mutate the saved original")
+        let storedCollision = try store.data(for: collisionEntry)
+        precondition(headerID(storedCollision) == collisionEntry.installID)
+        precondition(storedCollision[0xA7] == changed[0xA7])
+        precondition(try store.installData(for: collisionEntry) == storedCollision)
 
-        // After Freeband confirms installation, a BIN with the same face content and the assigned
-        // on-band ID must resolve to the existing library record, not create another random ID.
-        try store.markInstalled(collisionEntry, installedID: collisionEntry.installID)
-        let sameFaceWithInstalledID = makeBIN(id: collisionEntry.installID, marker: 0x31)
-        precondition(
-            WatchFaceLibraryStore.contentFingerprint(sameFaceWithInstalledID) ==
-                WatchFaceLibraryStore.contentFingerprint(changed),
-            "The content fingerprint must ignore the fixed-width ID field only"
-        )
-        let knownInstalled = try store.importFace(
-            originalID: collisionEntry.installID, name: "Different file name",
-            data: sameFaceWithInstalledID, faceCount: 2,
+        // Same content under its assigned ID resolves to the existing library file.
+        let sameFaceWithAssignedID = makeBIN(id: collisionEntry.installID, marker: 0x31)
+        let knownContent = try store.importFace(
+            originalID: collisionEntry.installID, name: "Same face with new filename",
+            data: sameFaceWithAssignedID, faceCount: 2,
             sourceFilename: "same-content-new-id.bin", previewOffset: nil, previewWidth: nil,
             previewHeight: nil, occupiedIDs: [collisionEntry.installID]
         )
-        guard case .duplicate(let knownEntry) = knownInstalled else {
-            fatalError("A known identical installed face should reuse its library record")
+        guard case .duplicate(let knownEntry) = knownContent else {
+            fatalError("Same face content with a different ID should reuse the library record")
         }
         precondition(knownEntry.recordID == collisionEntry.recordID)
-        precondition(store.isConfirmedInstalled(knownEntry, installedID: collisionEntry.installID))
 
-        // A collision with the watch's current inventory is also resolved.
+        // A collision with a face already on the band is also rewritten before it is saved.
         let third = makeBIN(id: "777", marker: 0x32)
         let withInstalledCollision = try store.importFace(
             originalID: "777", name: "Installed ID collision", data: third, faceCount: 2,
             sourceFilename: "installed-collision.bin", previewOffset: nil, previewWidth: nil,
             previewHeight: nil, occupiedIDs: ["777"]
         )
-        guard case .added(let thirdEntry) = withInstalledCollision else { fatalError("Installed ID collision should be added") }
+        guard case .added(let thirdEntry) = withInstalledCollision else {
+            fatalError("Installed ID collision should be added")
+        }
+        let storedThird = try store.data(for: thirdEntry)
         precondition(thirdEntry.installID != "777")
+        precondition(headerID(storedThird) == thirdEntry.installID)
         precondition(thirdEntry.installID != collisionEntry.installID)
+
+        // Reassigning an older library item also rewrites its persistent BIN before upload.
+        let reassigned = try store.assignUniqueInstallID(
+            for: added,
+            excluding: [collisionEntry.installID, thirdEntry.installID]
+        )
+        let reassignedData = try store.data(for: reassigned)
+        precondition(headerID(reassignedData) == reassigned.installID)
+        precondition(reassigned.installID != "123456")
 
         let reloaded = WatchFaceLibraryStore(directoryURL: root)
         precondition(reloaded.entries.count == 3, "The JSON index did not persist all entries")
-        let reloadedFirst = try reloaded.data(for: added)
-        let reloadedCollision = try reloaded.data(for: collisionEntry)
-        precondition(reloadedFirst == original)
-        precondition(reloadedCollision == changed)
+        let reloadAssigned = try reloaded.data(for: reassigned)
+        let reloadCollision = try reloaded.data(for: collisionEntry)
+        let reloadThird = try reloaded.data(for: thirdEntry)
+        precondition(headerID(reloadAssigned) == reassigned.installID)
+        precondition(headerID(reloadCollision) == collisionEntry.installID)
+        precondition(headerID(reloadThird) == thirdEntry.installID)
 
-        let storedURL = root.appendingPathComponent(added.storedFilename)
+        let storedURL = root.appendingPathComponent(reassigned.storedFilename)
         try Data([0xFF]).write(to: storedURL, options: .atomic)
         do {
-            _ = try reloaded.data(for: added)
+            _ = try reloaded.data(for: reassigned)
             fatalError("Expected checksum verification to reject modified bytes")
         } catch WatchFaceLibraryStore.Failure.checksumMismatch {
             // Expected: a modified local file must never be installed.
         }
 
-        try reloaded.delete(added)
+        try reloaded.delete(reassigned)
         precondition(reloaded.entries.count == 2)
 
         let corruptRoot = FileManager.default.temporaryDirectory
@@ -127,8 +139,9 @@ struct WatchFaceLibraryTests {
         precondition(corruptStore.loadError != nil)
         do {
             _ = try corruptStore.importFace(
-                originalID: "999", name: "Must not overwrite index", data: original, faceCount: 2,
-                sourceFilename: "do-not-import.bin", previewOffset: nil, previewWidth: nil, previewHeight: nil
+                originalID: "999", name: "Must not overwrite index", data: makeBIN(id: "999", marker: 0x33),
+                faceCount: 2, sourceFilename: "do-not-import.bin", previewOffset: nil,
+                previewWidth: nil, previewHeight: nil
             )
             fatalError("A corrupt index must block imports")
         } catch WatchFaceLibraryStore.Failure.indexUnavailable {
@@ -136,6 +149,6 @@ struct WatchFaceLibraryTests {
         }
         let preservedIndex = try Data(contentsOf: corruptIndex)
         precondition(preservedIndex == corruptBytes)
-        print("PASS watch-face library: persistence, exact duplicate, library/device ID collision remapping, immutable source BIN, install-copy ID patch, checksum and corrupt-index protection")
+        print("PASS watch-face library: stored-ID rewriting, one-ID invariant, content de-duplication, band/library collision handling, reassign-on-disk, persistence, checksum and corrupt-index protection")
     }
 }
