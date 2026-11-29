@@ -42,6 +42,7 @@ extension AppModel {
     /// Removes the band with everything stored for it: samples, raw files, derived rows, scores.
     func remove(_ band: Band) {
         let id = band.id
+        try? WatchFaceAssociationStore.shared.removeBand(bandID: id)
         Vault.removeBandKey(id)
         try? context.delete(model: Sample.self, where: #Predicate { $0.bandID == id })
         try? context.delete(model: ActivityBlob.self, where: #Predicate { $0.bandID == id })

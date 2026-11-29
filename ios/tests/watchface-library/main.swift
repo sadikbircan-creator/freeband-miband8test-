@@ -158,6 +158,68 @@ struct WatchFaceLibraryTests {
         }
         let preservedIndex = try Data(contentsOf: corruptIndex)
         precondition(preservedIndex == corruptBytes)
-        print("PASS watch-face library: stored-ID rewriting, one-ID invariant, content de-duplication, band/library collision handling, reassign-on-disk, persistence, checksum and corrupt-index protection")
+        // A successful install association survives a new store instance (app relaunch).
+        let associationRoot = root.appendingPathComponent("associations", isDirectory: true)
+        let firstBandID = UUID()
+        let mergedBandID = UUID()
+        let associationStore = WatchFaceAssociationStore(directoryURL: associationRoot)
+        try associationStore.associate(bandID: firstBandID, faceID: "123456", recordID: added.recordID)
+
+        let relaunchedAssociationStore = WatchFaceAssociationStore(directoryURL: associationRoot)
+        precondition(
+            relaunchedAssociationStore.records(for: firstBandID)["123456"] == added.recordID,
+            "A saved watch-face association was lost when the store was recreated"
+        )
+
+        // Only a successful inventory reconciliation prunes a face that is no longer on the band.
+        try relaunchedAssociationStore.reconcile(bandID: firstBandID, installedFaceIDs: ["123456"])
+        precondition(relaunchedAssociationStore.records(for: firstBandID)["123456"] == added.recordID)
+        try relaunchedAssociationStore.reconcile(bandID: firstBandID, installedFaceIDs: [])
+        precondition(relaunchedAssociationStore.records(for: firstBandID).isEmpty)
+
+        // Associations from a duplicate saved-band record move to the surviving band UUID.
+        try relaunchedAssociationStore.associate(
+            bandID: firstBandID, faceID: "123456", recordID: added.recordID
+        )
+        try relaunchedAssociationStore.associate(
+            bandID: mergedBandID, faceID: collisionEntry.installID, recordID: collisionEntry.recordID
+        )
+        try relaunchedAssociationStore.moveAssociations(from: mergedBandID, to: firstBandID)
+        let mergedRecords = relaunchedAssociationStore.records(for: firstBandID)
+        precondition(mergedRecords["123456"] == added.recordID)
+        precondition(mergedRecords[collisionEntry.installID] == collisionEntry.recordID)
+        precondition(relaunchedAssociationStore.records(for: mergedBandID).isEmpty)
+
+        // Removing a library file removes its links from every saved band.
+        try relaunchedAssociationStore.removeLibraryRecord(recordID: collisionEntry.recordID)
+        precondition(relaunchedAssociationStore.records(for: firstBandID)[collisionEntry.installID] == nil)
+
+        // Explicitly removing a watch from Freeband clears the remaining saved associations.
+        try relaunchedAssociationStore.removeBand(bandID: firstBandID)
+        precondition(relaunchedAssociationStore.records(for: firstBandID).isEmpty)
+
+        let corruptAssociationRoot = root.appendingPathComponent("corrupt-associations", isDirectory: true)
+        try FileManager.default.createDirectory(at: corruptAssociationRoot, withIntermediateDirectories: true)
+        let corruptAssociationBytes = Data("{not-json".utf8)
+        try corruptAssociationBytes.write(
+            to: corruptAssociationRoot.appendingPathComponent("associations.json"),
+            options: .atomic
+        )
+        let corruptAssociationStore = WatchFaceAssociationStore(directoryURL: corruptAssociationRoot)
+        precondition(corruptAssociationStore.loadError != nil)
+        do {
+            try corruptAssociationStore.associate(
+                bandID: firstBandID, faceID: "123456", recordID: added.recordID
+            )
+            fatalError("A corrupt association index must not be overwritten")
+        } catch WatchFaceAssociationStore.Failure.indexUnavailable {
+            // Expected: preserve the existing on-disk data.
+        }
+        let preservedAssociations = try Data(
+            contentsOf: corruptAssociationRoot.appendingPathComponent("associations.json")
+        )
+        precondition(preservedAssociations == corruptAssociationBytes)
+
+        print("PASS watch-face library: BIN ID integrity, de-duplication, collision/reassignment, checksum and index safety; association persistence, inventory pruning, library/band deletion and duplicate-band migration")
     }
 }

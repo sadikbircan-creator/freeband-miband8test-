@@ -367,3 +367,166 @@ final class WatchFaceLibraryStore: ObservableObject {
         try encoder.encode(Index(version: 1, entries: updated)).write(to: indexURL, options: .atomic)
     }
 }
+
+
+/// A verified relationship between one library record and one face ID on a saved band.
+struct WatchFaceLibraryAssociation: Codable, Equatable, Identifiable {
+    let bandID: UUID
+    let faceID: String
+    let recordID: UUID
+
+    var id: String { "\(bandID.uuidString):\(faceID)" }
+}
+
+/// Persists verified watch-face links independently from the BIN library index.
+@MainActor
+final class WatchFaceAssociationStore: ObservableObject {
+    static let shared = WatchFaceAssociationStore()
+
+    enum Failure: Error, LocalizedError {
+        case indexUnavailable
+
+        var errorDescription: String? {
+            String(localized: "Saved watch-face links could not be read. Existing links were left untouched.")
+        }
+    }
+
+    @Published private(set) var associations: [WatchFaceLibraryAssociation] = []
+    @Published private(set) var loadError: String?
+
+    private struct Index: Codable {
+        var version: Int
+        var associations: [WatchFaceLibraryAssociation]
+    }
+
+    private let directoryURL: URL
+    private let indexURL: URL
+    private let fileManager = FileManager.default
+
+    init(directoryURL: URL? = nil) {
+        let support = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+            ?? fileManager.temporaryDirectory
+        self.directoryURL = directoryURL
+            ?? support.appendingPathComponent("WatchFaceLibrary", isDirectory: true)
+        self.indexURL = self.directoryURL.appendingPathComponent("associations.json", isDirectory: false)
+        reload()
+    }
+
+    func reload() {
+        do {
+            try fileManager.createDirectory(at: directoryURL, withIntermediateDirectories: true)
+            guard fileManager.fileExists(atPath: indexURL.path) else {
+                associations = []
+                loadError = nil
+                return
+            }
+            let decoded = try JSONDecoder().decode(Index.self, from: Data(contentsOf: indexURL))
+            guard decoded.version == 1 else { throw CocoaError(.fileReadCorruptFile) }
+            associations = Self.sorted(decoded.associations)
+            loadError = nil
+        } catch {
+            associations = []
+            loadError = error.localizedDescription
+        }
+    }
+
+    /// Returns the saved face-ID to library-record mapping for one app-managed band.
+    func records(for bandID: UUID) -> [String: UUID] {
+        var result: [String: UUID] = [:]
+        for association in associations where association.bandID == bandID {
+            result[association.faceID] = association.recordID
+        }
+        return result
+    }
+
+    /// A link is recorded only after a successful install and a confirmed inventory result.
+    func associate(bandID: UUID, faceID: String, recordID: UUID) throws {
+        var updated = associations.filter {
+            !($0.bandID == bandID && $0.faceID == faceID)
+        }
+        updated.append(WatchFaceLibraryAssociation(
+            bandID: bandID,
+            faceID: faceID,
+            recordID: recordID
+        ))
+        try persist(updated)
+    }
+
+    /// A successful fresh inventory is authoritative; failed reads never call this method.
+    func reconcile(bandID: UUID, installedFaceIDs: Set<String>) throws {
+        let updated = associations.filter {
+            $0.bandID != bandID || installedFaceIDs.contains($0.faceID)
+        }
+        guard updated.count != associations.count else { return }
+        try persist(updated)
+    }
+
+    func removeAssociation(bandID: UUID, faceID: String) throws {
+        let updated = associations.filter {
+            !($0.bandID == bandID && $0.faceID == faceID)
+        }
+        guard updated.count != associations.count else { return }
+        try persist(updated)
+    }
+
+    /// Removing a BIN from the local library invalidates its links on every saved band.
+    func removeLibraryRecord(recordID: UUID) throws {
+        let updated = associations.filter { $0.recordID != recordID }
+        guard updated.count != associations.count else { return }
+        try persist(updated)
+    }
+
+    /// Removing a saved band from Freeband invalidates all links owned by that band record.
+    func removeBand(bandID: UUID) throws {
+        let updated = associations.filter { $0.bandID != bandID }
+        guard updated.count != associations.count else { return }
+        try persist(updated)
+    }
+
+    /// Preserve relationships when Freeband folds duplicate saved-band records together.
+    func moveAssociations(from sourceBandID: UUID, to destinationBandID: UUID) throws {
+        guard sourceBandID != destinationBandID else { return }
+        let moving = associations.filter { $0.bandID == sourceBandID }
+        guard !moving.isEmpty else { return }
+
+        var byFaceID: [String: WatchFaceLibraryAssociation] = [:]
+        for association in associations where association.bandID == destinationBandID {
+            byFaceID[association.faceID] = association
+        }
+        for association in moving where byFaceID[association.faceID] == nil {
+            byFaceID[association.faceID] = WatchFaceLibraryAssociation(
+                bandID: destinationBandID,
+                faceID: association.faceID,
+                recordID: association.recordID
+            )
+        }
+
+        var updated = associations.filter {
+            $0.bandID != sourceBandID && $0.bandID != destinationBandID
+        }
+        updated.append(contentsOf: byFaceID.values)
+        try persist(updated)
+    }
+
+    private func persist(_ updated: [WatchFaceLibraryAssociation]) throws {
+        guard loadError == nil else { throw Failure.indexUnavailable }
+        try fileManager.createDirectory(at: directoryURL, withIntermediateDirectories: true)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        try encoder.encode(Index(version: 1, associations: Self.sorted(updated)))
+            .write(to: indexURL, options: .atomic)
+        associations = Self.sorted(updated)
+        loadError = nil
+    }
+
+    private static func sorted(
+        _ items: [WatchFaceLibraryAssociation]
+    ) -> [WatchFaceLibraryAssociation] {
+        items.sorted {
+            if $0.bandID.uuidString != $1.bandID.uuidString {
+                return $0.bandID.uuidString < $1.bandID.uuidString
+            }
+            return $0.faceID < $1.faceID
+        }
+    }
+}

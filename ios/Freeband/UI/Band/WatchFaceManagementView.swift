@@ -17,6 +17,7 @@ struct WatchFaceManagementView: View {
     @EnvironmentObject private var link: BandLink
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var libraryStore = WatchFaceLibraryStore()
+    @StateObject private var associationStore = WatchFaceAssociationStore.shared
     @State private var selectedLibraryRecordID: UUID?
     @State private var libraryDeleteCandidate: WatchFaceLibraryEntry?
     @State private var showingLibraryDeleteConfirmation = false
@@ -32,9 +33,10 @@ struct WatchFaceManagementView: View {
     @State private var showingInstallConfirmation = false
     @State private var activeAlert: WatchFaceAlert?
     @State private var importError: String?
-    /// Ephemeral proof that this app installed a specific library record and saw it in the
-    /// resulting inventory. It is deliberately not persisted across app/connection resets.
-    @State private var linkedLibraryRecords: [String: UUID] = [:]
+    /// The persisted links for this saved Band record.
+    private var linkedLibraryRecords: [String: UUID] {
+        associationStore.records(for: band.id)
+    }
 
     private struct WatchFaceAlert {
         let title: String
@@ -59,7 +61,7 @@ struct WatchFaceManagementView: View {
     }
 
     /// One combined list: linked library rows first, then every band-only/unknown face.
-    /// Matching requires the in-memory association created after a successful Freeband install;
+    /// Matching requires a persisted association created after a successful Freeband install;
     /// equal IDs alone never create a relationship.
     private var combinedFaceRows: [WatchFaceListItem] {
         let facesByID = Dictionary(
@@ -132,6 +134,9 @@ struct WatchFaceManagementView: View {
                 if let loadError = libraryStore.loadError {
                     Text(loadError).font(.footnote).foregroundStyle(.red)
                 }
+                if let associationError = associationStore.loadError {
+                    Text(associationError).font(.footnote).foregroundStyle(.red)
+                }
                 if let importNotice {
                     Text(importNotice).font(.footnote).foregroundStyle(.secondary)
                 }
@@ -149,7 +154,7 @@ struct WatchFaceManagementView: View {
                     .accessibilityLabel(Text(String(localized: "Add BIN to watch-face library")))
                 }
             } footer: {
-                Text(String(localized: "Library faces show a preview. Band-only faces are unknown and have no preview. A face is linked only after Freeband installs that exact library item in the current app session; equal IDs alone do not count."))
+                Text(String(localized: "Library faces show a preview. A face remains linked to the watch after Freeband installs that exact library item, even after the app closes. The link is removed only when the face is deleted from the watch, its library file is removed, or the watch is removed from Freeband. Equal IDs alone do not count."))
             }
 
             if case .failed = link.phase, link.purpose.isWatchFaceOperation {
@@ -209,41 +214,43 @@ struct WatchFaceManagementView: View {
             didAutoLoad = true
             refresh()
         }
-        .onChange(of: link.bandID) { oldValue, newValue in
-            if let oldValue, oldValue != newValue {
-                linkedLibraryRecords.removeAll()
-            }
-            if let newValue, newValue != band.id {
-                linkedLibraryRecords.removeAll()
-            }
-        }
-        .onChange(of: band.id) { _, _ in
-            linkedLibraryRecords.removeAll()
-        }
-        .onChange(of: scenePhase) { _, phase in
-            if phase == .background {
-                linkedLibraryRecords.removeAll()
-            }
-        }
         .onChange(of: link.phase) { _, phase in
             if case .done = phase {
                 switch link.purpose {
                 case .watchFaceInstall(let installedID, _, _):
-                    if link.watchFaces.contains(where: { $0.id == installedID && $0.isActive }),
+                    if link.bandID == band.id,
+                       link.watchFaces.contains(where: { $0.id == installedID }),
                        let entry = libraryStore.entries.first(where: { $0.installID == installedID }) {
-                        linkedLibraryRecords[installedID] = entry.recordID
+                        do {
+                            try associationStore.associate(
+                                bandID: band.id,
+                                faceID: installedID,
+                                recordID: entry.recordID
+                            )
+                        } catch {
+                            importError = error.localizedDescription
+                        }
                     }
                 case .watchFaceDelete(let deletedID):
-                    linkedLibraryRecords.removeValue(forKey: deletedID)
+                    if link.bandID == band.id {
+                        do {
+                            try associationStore.removeAssociation(bandID: band.id, faceID: deletedID)
+                        } catch {
+                            importError = error.localizedDescription
+                        }
+                    }
                 case .watchFaces:
-                    let currentIDs = Set(currentBandFaces.map(\.id))
-                    linkedLibraryRecords = linkedLibraryRecords.filter { currentIDs.contains($0.key) }
+                    if link.bandID == band.id {
+                        let currentIDs = Set(currentBandFaces.map(\.id))
+                        do {
+                            try associationStore.reconcile(bandID: band.id, installedFaceIDs: currentIDs)
+                        } catch {
+                            importError = error.localizedDescription
+                        }
+                    }
                 default:
                     break
                 }
-            }
-            if case .failed = phase, didLoseWatchFaceConnection {
-                linkedLibraryRecords.removeAll()
             }
             if case .failed(let message) = phase {
                 // Only failed mutations that can change the installed inventory need a blocking
@@ -388,7 +395,7 @@ struct WatchFaceManagementView: View {
                 guard let entry = libraryDeleteCandidate else { return }
                 do {
                     try libraryStore.delete(entry)
-                    linkedLibraryRecords = linkedLibraryRecords.filter { $0.value != entry.recordID }
+                    try associationStore.removeLibraryRecord(recordID: entry.recordID)
                     libraryThumbnails.removeValue(forKey: entry.recordID)
                     if selectedLibraryRecordID == entry.recordID {
                         selectedLibraryRecordID = nil
@@ -706,21 +713,6 @@ struct WatchFaceManagementView: View {
         .padding(.vertical, 5)
     }
 
-    private var didLoseWatchFaceConnection: Bool {
-        guard let outcome = link.lastOutcome,
-              case .failed(let error) = outcome else { return false }
-        switch error {
-        case .bandHeldByMiFitness, .bluetoothOff, .unauthorized, .bluetoothUnsupported,
-             .bluetoothNotReady, .wrongKey, .notFound, .timeout, .disconnected,
-             .connectFailed, .channelUnavailable, .channelRefused:
-            // A failed transport/session is a new identity boundary. Do not carry old links
-            // forward even when the next inventory happens to report the same face IDs.
-            return true
-        default:
-            return false
-        }
-    }
-
     private func watchFaceImportReviewMessage(
         report: WatchFaceCompatibilityReport,
         hasIDCollision: Bool
@@ -808,7 +800,6 @@ struct WatchFaceManagementView: View {
                 for: entry,
                 excluding: Set(currentBandFaces.map(\.id))
             )
-            linkedLibraryRecords = linkedLibraryRecords.filter { $0.value != updated.recordID }
             selectedLibraryRecordID = updated.recordID
             openLibraryEntry(updated)
             importNotice = String.localizedStringWithFormat(

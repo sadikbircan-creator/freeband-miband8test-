@@ -403,6 +403,7 @@ final class AppModel: ObservableObject {
             }
             let from = band.id
             reassign(from: from, to: first.id)
+            try? WatchFaceAssociationStore.shared.moveAssociations(from: from, to: first.id)
             Vault.setBandKeys(Vault.bandKeys(first.id) + Vault.bandKeys(from), for: first.id)
             Vault.removeBandKey(from)
             if band.name.localizedCaseInsensitiveContains("pro"), !first.name.localizedCaseInsensitiveContains("pro") {

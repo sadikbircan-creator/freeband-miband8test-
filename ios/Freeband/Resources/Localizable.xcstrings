@@ -3832,16 +3832,6 @@
         }
       }
     },
-    "Library faces show a preview. Band-only faces are unknown and have no preview. A face is linked only after Freeband installs that exact library item in the current app session; equal IDs alone do not count.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kütüphanedeki kadranlar önizlemeleriyle gösterilir. Yalnızca bileklikte bulunan kadranlar bilinmeyen olarak listelenir ve önizlemeleri yoktur. Bir kadran, Freeband aynı kütüphane kaydını bu uygulama oturumunda yükledikten sonra eşleştirilir; kimliklerin aynı olması tek başına eşleşme kanıtı değildir."
-          }
-        }
-      }
-    },
     "Light": {
       "comment": "Sleep stage / Strain band word",
       "localizations": {
@@ -8035,6 +8025,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld. bölge"
+          }
+        }
+      }
+    },
+    "Library faces show a preview. A face remains linked to the watch after Freeband installs that exact library item, even after the app closes. The link is removed only when the face is deleted from the watch, its library file is removed, or the watch is removed from Freeband. Equal IDs alone do not count.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kütüphanedeki kadranlar önizlemeleriyle gösterilir. Freeband bir kütüphane kaydını bilekliğe yüklediğinde, uygulama kapatılıp açılsa da eşleşme korunur. Eşleşme yalnızca kadran bileklikten silindiğinde, kütüphane dosyası kaldırıldığında veya bileklik Freeband'den kaldırıldığında silinir. Kimliklerin aynı olması tek başına eşleşme kanıtı değildir."
+          }
+        }
+      }
+    },
+    "Saved watch-face links could not be read. Existing links were left untouched.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedilmiş kadran eşleşmeleri okunamadı. Mevcut eşleşme dosyasının üzerine yazılmadı."
           }
         }
       }

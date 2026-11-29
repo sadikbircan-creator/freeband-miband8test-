@@ -413,3 +413,15 @@ The separate activation-timeout reconciliation described above remains a narrowl
 - **[NOT TESTED]** App reinstall/restore behavior and storage recovery across device backups have not been physically validated.
 
 
+
+
+## Persistent library-to-band associations
+
+- **[CODE]** A library relationship is recorded only after a successful Freeband install completes and the resulting watch-face inventory contains that face ID. The association stores the exact local library record UUID, installed face ID and the stable SwiftData Band.id; it does not use a transient BLE peripheral/session identifier. See WatchFaceAssociationStore in ios/Freeband/Band/WatchFaceLibrary.swift and the Band model in ios/Freeband/Data/Models.swift.
+- **[CODE]** Associations are written atomically to Application Support/WatchFaceLibrary/associations.json and reloaded by the watch-face view from the shared store. Closing Freeband, entering the background, changing BLE sessions or experiencing a connection failure does not clear them.
+- **[CODE]** A successful fresh watch-face inventory is the only automatic reconciliation point: IDs no longer present on the watch are removed from that band's association map. A failed or interrupted inventory read does not prune anything.
+- **[CODE]** An explicit delete on the band removes that face's association. Removing a BIN from the local library removes all associations to that library record. Removing a saved band from Freeband removes its associations; when duplicate saved-band records are merged, their associations move to the surviving band record.
+- **[TESTED]** The ios/tests/watchface-library harness recreates the association store to simulate an app restart and checks persistence, inventory pruning, library-record deletion, saved-band removal, duplicate-band migration and corrupt-index protection.
+- **[NOT TESTED]** Reopening the new IPA and exercising these cleanup cases on a physical Mi Band 8 remains a device-level check. This change does not alter the BLE watch-face protocol or infer an association from matching IDs alone.
+
+Implementation points: [association store](../ios/Freeband/Band/WatchFaceLibrary.swift#L373), [successful-inventory reconciliation](../ios/Freeband/UI/Band/WatchFaceManagementView.swift#L246), [saved-band deletion](../ios/Freeband/App/AppModel+Keys.swift#L45), [duplicate-band migration](../ios/Freeband/App/AppModel.swift#L406), [persistence tests](../ios/tests/watchface-library/main.swift#L161).
