@@ -61,3 +61,54 @@ enum MiWatchFaceProtocol {
         return command.data
     }
 }
+
+
+/// Controls when a cancelled Band 8 watch-face upload may be retried.
+/// A retry waits for a disconnect/cooldown, a successful fresh inventory, or the bounded fallback.
+struct WatchFaceUploadRecoveryGate: Equatable {
+    private(set) var isPending = false
+    private(set) var disconnectConfirmed = true
+    private(set) var cooldownElapsed = false
+
+    mutating func begin(waitingForDisconnect: Bool) {
+        isPending = true
+        disconnectConfirmed = !waitingForDisconnect
+        cooldownElapsed = false
+    }
+
+    mutating func confirmDisconnect() {
+        guard isPending else { return }
+        disconnectConfirmed = true
+    }
+
+    mutating func markCooldownElapsed() {
+        guard isPending else { return }
+        cooldownElapsed = true
+    }
+
+    mutating func completeAfterInventoryRead() {
+        clear()
+    }
+
+    mutating func completeAfterFallback() {
+        clear()
+    }
+
+    var canRefreshInventory: Bool {
+        !isPending || disconnectConfirmed || cooldownElapsed
+    }
+
+    var canRetryUpload: Bool {
+        !isPending
+    }
+
+    var shouldCompleteAfterCooldown: Bool {
+        isPending && cooldownElapsed && disconnectConfirmed
+    }
+
+    private mutating func clear() {
+        isPending = false
+        disconnectConfirmed = true
+        cooldownElapsed = false
+    }
+}

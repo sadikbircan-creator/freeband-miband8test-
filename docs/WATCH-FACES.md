@@ -425,3 +425,12 @@ The separate activation-timeout reconciliation described above remains a narrowl
 - **[NOT TESTED]** Reopening the new IPA and exercising these cleanup cases on a physical Mi Band 8 remains a device-level check. This change does not alter the BLE watch-face protocol or infer an association from matching IDs alone.
 
 Implementation points: [association store](../ios/Freeband/Band/WatchFaceLibrary.swift#L373), [successful-inventory reconciliation](../ios/Freeband/UI/Band/WatchFaceManagementView.swift#L246), [saved-band deletion](../ios/Freeband/App/AppModel+Keys.swift#L45), [duplicate-band migration](../ios/Freeband/App/AppModel.swift#L406), [persistence tests](../ios/tests/watchface-library/main.swift#L161).
+
+
+## Cancel, delete and retry behavior
+
+- **[CODE]** While a library BIN is the source of an active watch-face install, its local delete control is disabled and the confirmation handler rechecks the same condition. The source file therefore remains available until that install attempt has completed, failed or been cancelled.
+- **[CODE]** Cancelling during 0055 upload invalidates the old part timers and queued callbacks, stops further writes and releases the current BLE session. It does not assume that CoreBluetooth has disconnected synchronously.
+- **[CODE]** A retry stays disabled during recovery. A confirmed disconnect plus a 3-second quiet period opens the retry gate. If the disconnect callback is late, a read-only face-list refresh becomes available after the 3-second cooldown and a 2-second fallback eventually unlocks a new explicit retry. A successful fresh inventory read unlocks the retry immediately. No partial transfer is resumed; the next attempt repeats preflight, prepare and upload negotiation from part 1.
+- **[TESTED]** The protocol harness exercises the recovery state machine: immediate retry blocked, inventory refresh permitted after disconnect/cooldown, successful inventory unlock, and fallback release.
+- **[NOT TESTED]** Physical timing and cancellation behavior on a Mi Band 8 still require a device test; the CI test covers the recovery state machine, not the radio or watch firmware.

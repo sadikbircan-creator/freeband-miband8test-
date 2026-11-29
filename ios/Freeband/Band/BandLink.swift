@@ -267,6 +267,10 @@ final class BandLink: NSObject, ObservableObject {
     static let logLimit = 600
     /// Waits before the held session opens again after a failure; the last one repeats.
     static let holdRetryDelays: [TimeInterval] = [10, 30, 60, 120, 300]
+    /// Minimum quiet period after cancelling a partial watch-face transfer.
+    static let watchFaceUploadRecoveryCooldown: TimeInterval = 3
+    /// Final escape hatch if CoreBluetooth omits the old peripheral's disconnect callback.
+    static let watchFaceUploadRecoveryFallback: TimeInterval = 2
 
     /// The state of the session the user started; a held session leaves it alone.
     @Published private(set) var phase: Phase = .idle
@@ -314,6 +318,9 @@ final class BandLink: NSObject, ObservableObject {
     @Published private(set) var watchFaces: [WatchFace] = []
     /// Progress tied to the ID of the library row currently being installed.
     @Published private(set) var watchFaceUploadProgress: WatchFaceUploadProgress?
+    /// Published recovery state drives the retry and inventory-refresh controls.
+    @Published private(set) var watchFaceUploadRecoveryPending = false
+    @Published private(set) var canRefreshWatchFaceList = true
 
     private var central: CBCentralManager!
     private var target: BandTarget?
@@ -395,6 +402,10 @@ final class BandLink: NSObject, ObservableObject {
     private var watchFaceDeletionPending = false
     /// Recheck the band's inventory immediately before upload to prevent duplicate IDs.
     private var watchFacePreflightPending = false
+    /// A cancelled upload releases BLE asynchronously; this gate prevents an immediate reconnect.
+    private var watchFaceUploadRecoveryGate = WatchFaceUploadRecoveryGate()
+    private var watchFaceUploadRecoveryToken: UInt64 = 0
+    private var watchFaceUploadRecoveryPeripheralID: UUID?
     /// The command being handled, so a reply nobody handles can be logged with its bytes.
     private var lastCommandBody = Data()
 
@@ -411,6 +422,16 @@ final class BandLink: NSObject, ObservableObject {
     /// Starts a session. A held session gives way (it comes back when this one ends).
     func start(_ target: BandTarget, purpose: Purpose) {
         guard !phase.isBusy, purpose != .hold else { return }
+        if watchFaceUploadRecoveryGate.isPending {
+            if case .watchFaceInstall = purpose {
+                note("watch-face install refused while the cancelled upload is recovering; refresh the face list or wait for recovery")
+                return
+            }
+            guard watchFaceUploadRecoveryGate.canRefreshInventory else {
+                note("BLE operation held until the cancelled watch-face upload releases its connection")
+                return
+            }
+        }
         if purpose.isWatchFaceOperation,
            WatchFaceProfile.resolve(
                isBand8: Band.family(name: target.name, model: target.model) == .band8
@@ -562,6 +583,9 @@ final class BandLink: NSObject, ObservableObject {
         let total = progress.totalParts
         let reason = String(localized: "Watch-face upload cancelled. The band may have received only part of the file; the next attempt will start from the beginning.")
 
+        // cancelPeripheralConnection is asynchronous. Track the old peripheral and block retry.
+        beginWatchFaceUploadRecovery()
+
         // Invalidate every timer/callback belonging to this transfer before releasing the link.
         run += 1
         watchFaceUploadTimerToken += 1
@@ -579,7 +603,73 @@ final class BandLink: NSObject, ObservableObject {
         stage = .partial(reason)
         lastOutcome = .partial(reason)
         if let id = target?.id { onFinish?(id, .partial(reason)) }
+        // A held session is resumed by the recovery gate once the BLE channel is safe again.
+    }
+
+    /// A cancelled partial upload may leave the watch's 0055 transfer state occupied. Allow an
+    /// early retry after a confirmed disconnect and successful fresh inventory, otherwise apply
+    /// a 3-second cooldown with a 2-second fallback if CoreBluetooth omits its disconnect callback.
+    private func beginWatchFaceUploadRecovery() {
+        let oldPeripheralID = peripheral?.identifier
+        watchFaceUploadRecoveryPeripheralID = oldPeripheralID
+        watchFaceUploadRecoveryGate.begin(waitingForDisconnect: oldPeripheralID != nil)
+        watchFaceUploadRecoveryToken &+= 1
+        let token = watchFaceUploadRecoveryToken
+        publishWatchFaceUploadRecoveryState()
+        note("watch-face upload recovery started; retry is blocked while BLE releases the cancelled transfer")
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.watchFaceUploadRecoveryCooldown) { [weak self] in
+            guard let self, self.watchFaceUploadRecoveryToken == token,
+                  self.watchFaceUploadRecoveryGate.isPending else { return }
+            self.watchFaceUploadRecoveryGate.markCooldownElapsed()
+            self.publishWatchFaceUploadRecoveryState()
+            if self.watchFaceUploadRecoveryGate.shouldCompleteAfterCooldown {
+                self.finishWatchFaceUploadRecovery(reason: "disconnect confirmed and cooldown elapsed")
+                return
+            }
+            self.note("watch-face upload cooldown elapsed; a fresh inventory read is now allowed while waiting for BLE disconnect")
+            DispatchQueue.main.asyncAfter(deadline: .now() + Self.watchFaceUploadRecoveryFallback) { [weak self] in
+                guard let self, self.watchFaceUploadRecoveryToken == token,
+                      self.watchFaceUploadRecoveryGate.isPending else { return }
+                self.finishWatchFaceUploadRecovery(reason: "recovery fallback elapsed")
+            }
+        }
+    }
+
+    private func confirmWatchFaceUploadRecoveryDisconnect(_ disconnected: CBPeripheral) {
+        guard watchFaceUploadRecoveryGate.isPending,
+              watchFaceUploadRecoveryPeripheralID == disconnected.identifier else { return }
+        watchFaceUploadRecoveryGate.confirmDisconnect()
+        watchFaceUploadRecoveryPeripheralID = nil
+        publishWatchFaceUploadRecoveryState()
+        note("cancelled watch-face upload BLE disconnect confirmed")
+        if watchFaceUploadRecoveryGate.shouldCompleteAfterCooldown {
+            finishWatchFaceUploadRecovery(reason: "disconnect confirmed and cooldown elapsed")
+        }
+    }
+
+    private func finishWatchFaceUploadRecovery(reason: String) {
+        guard watchFaceUploadRecoveryGate.isPending else { return }
+        watchFaceUploadRecoveryGate.completeAfterFallback()
+        watchFaceUploadRecoveryPeripheralID = nil
+        watchFaceUploadRecoveryToken &+= 1
+        publishWatchFaceUploadRecoveryState()
+        note("watch-face upload recovery complete: (reason); a fresh attempt may start")
         resumeHold()
+    }
+
+    private func finishWatchFaceUploadRecoveryAfterInventoryRead() {
+        guard watchFaceUploadRecoveryGate.isPending else { return }
+        watchFaceUploadRecoveryGate.completeAfterInventoryRead()
+        watchFaceUploadRecoveryPeripheralID = nil
+        watchFaceUploadRecoveryToken &+= 1
+        publishWatchFaceUploadRecoveryState()
+        note("watch-face upload recovery complete after a fresh inventory read")
+    }
+
+    private func publishWatchFaceUploadRecoveryState() {
+        watchFaceUploadRecoveryPending = watchFaceUploadRecoveryGate.isPending
+        canRefreshWatchFaceList = watchFaceUploadRecoveryGate.canRefreshInventory
     }
 
     /// Ends live or sync early; what was read so far is kept. A held session stays.
@@ -600,7 +690,7 @@ final class BandLink: NSObject, ObservableObject {
 
     /// After another session, or when Bluetooth comes back: open the held session again.
     private func resumeHold() {
-        guard holdTarget != nil, !active else { return }
+        guard !watchFaceUploadRecoveryGate.isPending, holdTarget != nil, !active else { return }
         holdState = .connecting
         scheduleHold(in: 2)
     }
@@ -1094,6 +1184,9 @@ final class BandLink: NSObject, ObservableObject {
             }
             watchFaces = faces
             note("← watch face list: \(faces.count) item(s)")
+            if purpose == .watchFaces && watchFaceUploadRecoveryGate.isPending {
+                finishWatchFaceUploadRecoveryAfterInventoryRead()
+            }
             if watchFaceActivationReconciliationPending {
                 watchFaceActivationReconciliationPending = false
                 let activeID = requestedWatchFaceActivationID
@@ -1943,6 +2036,9 @@ extension BandLink: CBCentralManagerDelegate {
     }
 
     func centralManager(_ central: CBCentralManager, didDisconnectPeripheral peripheral: CBPeripheral, error: Error?) {
+        // release() marks the operation inactive before CoreBluetooth delivers this callback;
+        // still consume it when it belongs to the cancelled upload's old connection.
+        confirmWatchFaceUploadRecoveryDisconnect(peripheral)
         guard active, isCurrentPeripheral(peripheral) else { return }
         fail(.disconnected)
     }

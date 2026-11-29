@@ -236,6 +236,40 @@ do {
 precondition(parsedMetadata.name == "Atatürk")
 precondition(parsedMetadata.faceCount == 2)
 
+// Cancellation blocks an immediate retry. A confirmed disconnect allows a fresh inventory read,
+// and that successful read unlocks the next explicit upload attempt.
+var recoveryAfterCancel = WatchFaceUploadRecoveryGate()
+precondition(recoveryAfterCancel.canRetryUpload && recoveryAfterCancel.canRefreshInventory)
+recoveryAfterCancel.begin(waitingForDisconnect: true)
+precondition(recoveryAfterCancel.isPending)
+precondition(!recoveryAfterCancel.canRefreshInventory)
+precondition(!recoveryAfterCancel.canRetryUpload)
+recoveryAfterCancel.confirmDisconnect()
+precondition(recoveryAfterCancel.canRefreshInventory)
+precondition(!recoveryAfterCancel.canRetryUpload)
+recoveryAfterCancel.completeAfterInventoryRead()
+precondition(!recoveryAfterCancel.isPending && recoveryAfterCancel.canRetryUpload)
+
+// When CoreBluetooth delays disconnect, the cooldown enables inventory refresh but not an upload.
+// The bounded fallback eventually unlocks a new attempt if the callback never arrives.
+var recoveryAfterCooldown = WatchFaceUploadRecoveryGate()
+recoveryAfterCooldown.begin(waitingForDisconnect: true)
+recoveryAfterCooldown.markCooldownElapsed()
+precondition(recoveryAfterCooldown.canRefreshInventory)
+precondition(!recoveryAfterCooldown.canRetryUpload)
+recoveryAfterCooldown.completeAfterFallback()
+precondition(!recoveryAfterCooldown.isPending && recoveryAfterCooldown.canRetryUpload)
+
+// No attached peripheral means only the quiet period is required.
+var recoveryWithoutPeripheral = WatchFaceUploadRecoveryGate()
+recoveryWithoutPeripheral.begin(waitingForDisconnect: false)
+precondition(recoveryWithoutPeripheral.canRefreshInventory)
+precondition(!recoveryWithoutPeripheral.canRetryUpload)
+recoveryWithoutPeripheral.markCooldownElapsed()
+precondition(recoveryWithoutPeripheral.shouldCompleteAfterCooldown)
+recoveryWithoutPeripheral.completeAfterFallback()
+precondition(recoveryWithoutPeripheral.canRetryUpload)
+
 var nonDecimalIDFile = metadataFile
 nonDecimalIDFile.replaceSubrange(0x28..<0x34, with: Data("56117064A123".utf8))
 do {

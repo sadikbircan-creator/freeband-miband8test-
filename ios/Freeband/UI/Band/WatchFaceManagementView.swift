@@ -198,7 +198,7 @@ struct WatchFaceManagementView: View {
                         Image(systemName: "arrow.clockwise")
                     }
                     .accessibilityLabel(Text(String(localized: "Refresh watch faces")))
-                    .disabled(isBusy)
+                    .disabled(isBusy || !link.canRefreshWatchFaceList)
                 }
             }
         }
@@ -393,6 +393,11 @@ struct WatchFaceManagementView: View {
         ) {
             Button(String(localized: "Delete saved file"), role: .destructive) {
                 guard let entry = libraryDeleteCandidate else { return }
+                guard !isLibraryEntryLockedDuringUpload(entry) else {
+                    importError = String(localized: "Cannot remove a BIN while it is being uploaded.")
+                    libraryDeleteCandidate = nil
+                    return
+                }
                 do {
                     try libraryStore.delete(entry)
                     try associationStore.removeLibraryRecord(recordID: entry.recordID)
@@ -522,7 +527,11 @@ struct WatchFaceManagementView: View {
                     Image(systemName: "trash")
                 }
                 .buttonStyle(.bordered)
+                .disabled(isLibraryEntryLockedDuringUpload(entry))
                 .accessibilityLabel(Text(String(localized: "Remove from library")))
+                .accessibilityHint(Text(isLibraryEntryLockedDuringUpload(entry)
+                    ? String(localized: "Cannot remove a BIN while it is being uploaded.")
+                    : ""))
             }
         }
         .padding(.vertical, 5)
@@ -540,6 +549,16 @@ struct WatchFaceManagementView: View {
                 Label(progress.label, systemImage: "xmark.circle.fill")
                     .font(.caption.weight(.medium))
                     .foregroundStyle(.secondary)
+                if link.watchFaceUploadRecoveryPending {
+                    Label(String(localized: "Waiting for the band to release Bluetooth…"), systemImage: "hourglass")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                    Text(link.canRefreshWatchFaceList
+                        ? String(localized: "Refresh the watch-face list to retry sooner, or wait a few seconds.")
+                        : String(localized: "Wait a few seconds for the Bluetooth connection to close."))
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
                 Button {
                     selectedLibraryRecordID = entry.recordID
                     showingInstallConfirmation = true
@@ -547,7 +566,7 @@ struct WatchFaceManagementView: View {
                     Label(String(localized: "Try again"), systemImage: "arrow.clockwise")
                 }
                 .buttonStyle(.bordered)
-                .disabled(isBusy)
+                .disabled(isBusy || link.watchFaceUploadRecoveryPending)
             }
         } else if let progress = link.watchFaceUploadProgress,
            progress.id == entry.installID,
@@ -868,6 +887,12 @@ struct WatchFaceManagementView: View {
                                   provider: provider, decode: nil,
                                   shouldInterpolate: true, intent: .defaultIntent) else { return nil }
         return UIImage(cgImage: image)
+    }
+
+    private func isLibraryEntryLockedDuringUpload(_ entry: WatchFaceLibraryEntry) -> Bool {
+        guard link.phase.isBusy,
+              case .watchFaceInstall(let uploadingID, _, _) = link.purpose else { return false }
+        return uploadingID == entry.installID
     }
 
     private func refresh() {

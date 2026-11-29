@@ -8048,6 +8048,46 @@
           }
         }
       }
+    },
+    "Cannot remove a BIN while it is being uploaded.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yükleme sürerken BIN dosyası silinemez."
+          }
+        }
+      }
+    },
+    "Waiting for the band to release Bluetooth…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilekliğin Bluetooth bağlantısını bırakması bekleniyor…"
+          }
+        }
+      }
+    },
+    "Refresh the watch-face list to retry sooner, or wait a few seconds.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha erken yeniden denemek için kadran listesini yenileyin veya birkaç saniye bekleyin."
+          }
+        }
+      }
+    },
+    "Wait a few seconds for the Bluetooth connection to close.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth bağlantısının kapanması için birkaç saniye bekleyin."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
