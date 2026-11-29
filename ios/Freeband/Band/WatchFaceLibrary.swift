@@ -148,6 +148,18 @@ final class WatchFaceLibraryStore: ObservableObject {
         }
     }
 
+    /// Reports an ID collision before import without changing the library. Exact content
+    /// duplicates are excluded because they reuse the existing record rather than creating a new ID.
+    func hasIDCollision(for face: ImportedWatchFace, occupiedIDs: Set<String> = []) -> Bool {
+        let fingerprint = Self.contentFingerprint(face.data)
+        let isDuplicate = entries.contains { entry in
+            guard let existing = try? data(for: entry) else { return false }
+            return Self.contentFingerprint(existing) == fingerprint
+        }
+        guard !isDuplicate else { return false }
+        return occupiedIDs.contains(face.id) || entries.contains { $0.installID == face.id }
+    }
+
     /// Exact content duplicates reuse the existing library item. Otherwise any ID occupied by
     /// either the current band inventory or another library entry is replaced in the stored BIN
     /// before it is written to disk. The ID on disk and the ID sent to the band are always equal.
