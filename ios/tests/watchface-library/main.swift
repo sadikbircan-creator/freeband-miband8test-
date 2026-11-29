@@ -68,7 +68,8 @@ struct WatchFaceLibraryTests {
         let storedCollision = try store.data(for: collisionEntry)
         precondition(headerID(storedCollision) == collisionEntry.installID)
         precondition(storedCollision[0xA7] == changed[0xA7])
-        precondition(try store.installData(for: collisionEntry) == storedCollision)
+        let installCopy = try store.installData(for: collisionEntry)
+        precondition(installCopy == storedCollision)
 
         // Same content under its assigned ID resolves to the existing library file.
         let sameFaceWithAssignedID = makeBIN(id: collisionEntry.installID, marker: 0x31)
