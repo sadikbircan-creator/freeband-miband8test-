@@ -45,6 +45,13 @@ The profile matcher is intentionally conservative: `Band.family(name:model:)` re
 8. Wait for `Command{4,5}`; validate the returned ID and result code. Only `INSTALL_SUCCESS = 2` permits activation. Codes 0 (verification failed), 1 (install failed), 3 (already installed/in use), malformed replies and timeouts are failures.
 9. After activation, require its acknowledgement and refresh the installed list before reporting completion. If the activation reply is missing, do not resend the state-changing activation command: issue one read-only inventory request and confirm that the requested ID is active. If that reconciliation cannot confirm the active ID, fail the operation.
 
+## Upload interruption policy
+
+- Once a watch-face installation starts, Freeband exposes no user action to cancel or stop it. The pre-install confirmation dialog can still be dismissed because no BLE mutation or file transfer has started at that point.
+- The shared user-stop entry point in `BandLink.stop()` explicitly refuses to end a `.watchFaceInstall` session. This protects the entire install lifecycle (preflight, preparation, transfer, install-result verification and activation), not just the individual data-part loop.
+- This restriction does not suppress safety/error handling. A BLE disconnect, Bluetooth shutdown, transport refusal, missing acknowledgement or watchdog timeout still fails and releases the session through the normal error path. Freeband does not resume or automatically retry a failed transfer.
+- This is an application-side interruption safeguard, not proof that the firmware cannot fail or that every transport-level interruption is harmless. Device-side behavior still requires real-device validation.
+
 Protocol sources:
 - [SOURCE] Gadgetbridge watch-face command handling and install-result flow: [XiaomiWatchfaceService.java](https://codeberg.org/Freeyourgadget/Gadgetbridge/src/commit/83b2efe915631b484f5c0b15b0cd1b52ebea3580/app/src/main/java/nodomain/freeyourgadget/gadgetbridge/service/devices/xiaomi/services/XiaomiWatchfaceService.java#L44-L262).
 - [SOURCE] Gadgetbridge upload negotiation explicitly fails the current transfer when `resumePosition` is nonzero, rather than continuing at an offset: [XiaomiDataUploadService.java, lines 61–68](https://github.com/Freeyourgadget/Gadgetbridge/blob/a0948ee1cbc2a870f91d313f8e37df5f524465f7/app/src/main/java/nodomain/gadgetbridge/service/devices/xiaomi/services/XiaomiDataUploadService.java#L61-L68). The upload request and part-transfer implementation are in [lines 94–174](https://github.com/Freeyourgadget/Gadgetbridge/blob/a0948ee1cbc2a870f91d313f8e37df5f524465f7/app/src/main/java/nodomain/gadgetbridge/service/devices/xiaomi/services/XiaomiDataUploadService.java#L94-L174).
