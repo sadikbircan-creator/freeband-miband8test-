@@ -292,7 +292,7 @@ struct WatchFaceManagementView: View {
                 let filename = url.lastPathComponent
                 let occupiedIDs = Set(currentBandFaces.map(\.id))
                 let report = profile.analyze(face)
-                let hasIDCollision = libraryStore.hasIDCollision(for: face, occupiedIDs: occupiedIDs)
+                let hasIDCollision = libraryStore.hasIDCollision(originalID: face.id, data: face.data, occupiedIDs: occupiedIDs)
 
                 if report.hasWarnings || hasIDCollision {
                     let message = watchFaceImportReviewMessage(
