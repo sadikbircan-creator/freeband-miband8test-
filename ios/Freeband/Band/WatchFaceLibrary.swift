@@ -2,13 +2,15 @@ import Combine
 import CryptoKit
 import Foundation
 
-/// One immutable BIN preserved in the on-device watch-face library.
+/// One immutable source BIN in the on-device watch-face library.
 struct WatchFaceLibraryEntry: Codable, Equatable, Identifiable {
     let recordID: UUID
     var id: UUID { recordID }
-
-    /// The ID read from the original BIN. It is never rewritten in the library.
     let originalID: String
+    /// A unique ID assigned only when the source ID collides with another library/watch entry.
+    /// The source BIN remains byte-for-byte unchanged; this ID is applied to an install copy.
+    var assignedID: String?
+    var installID: String { assignedID ?? originalID }
     let originalName: String
     let sourceFilename: String
     let storedFilename: String
@@ -22,13 +24,13 @@ struct WatchFaceLibraryEntry: Codable, Equatable, Identifiable {
     let importedAt: Date
 }
 
-/// Local persistence for original Band 8 BIN files. The JSON index contains metadata only;
-/// the exact source bytes live in UUID-named files under Application Support.
+/// Local persistence for original BIN files. The index stores metadata only.
 @MainActor
 final class WatchFaceLibraryStore: ObservableObject {
     enum ImportResult {
         case added(WatchFaceLibraryEntry)
         case duplicate(WatchFaceLibraryEntry)
+        /// Kept for source compatibility with older call sites; imports now resolve collisions.
         case idConflict(WatchFaceLibraryEntry)
     }
 
@@ -38,19 +40,16 @@ final class WatchFaceLibraryStore: ObservableObject {
         case checksumMismatch
         case metadataMismatch
         case indexUnavailable
+        case invalidAssignedID
 
         var errorDescription: String? {
             switch self {
-            case .invalidStoredFilename:
-                return String(localized: "The saved watch-face file reference is invalid.")
-            case .missingFile:
-                return String(localized: "The saved watch-face BIN file is missing.")
-            case .checksumMismatch:
-                return String(localized: "The saved watch-face BIN does not match its SHA-256 checksum.")
-            case .metadataMismatch:
-                return String(localized: "The saved BIN no longer matches its library metadata.")
-            case .indexUnavailable:
-                return String(localized: "The watch-face library index could not be read. No new files were imported.")
+            case .invalidStoredFilename: return String(localized: "The saved watch-face file reference is invalid.")
+            case .missingFile: return String(localized: "The saved watch-face BIN file is missing.")
+            case .checksumMismatch: return String(localized: "The saved watch-face BIN does not match its SHA-256 checksum.")
+            case .metadataMismatch: return String(localized: "The saved BIN no longer matches its library metadata.")
+            case .indexUnavailable: return String(localized: "The watch-face library index could not be read. No new files were imported.")
+            case .invalidAssignedID: return String(localized: "A safe replacement watch-face ID could not be created.")
             }
         }
     }
@@ -71,14 +70,11 @@ final class WatchFaceLibraryStore: ObservableObject {
     init(directoryURL: URL? = nil) {
         let support = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? fileManager.temporaryDirectory
-        self.directoryURL = directoryURL
-            ?? support.appendingPathComponent("WatchFaceLibrary", isDirectory: true)
+        self.directoryURL = directoryURL ?? support.appendingPathComponent("WatchFaceLibrary", isDirectory: true)
         self.indexURL = self.directoryURL.appendingPathComponent("library.json", isDirectory: false)
         reload()
     }
 
-    /// Reads the index without deleting missing entries or unindexed files.
-    /// Recovery is deliberately non-destructive: no automatic orphan cleanup is performed.
     func reload() {
         do {
             try fileManager.createDirectory(at: directoryURL, withIntermediateDirectories: true)
@@ -87,11 +83,8 @@ final class WatchFaceLibraryStore: ObservableObject {
                 loadError = nil
                 return
             }
-            let data = try Data(contentsOf: indexURL)
-            let decoded = try JSONDecoder().decode(Index.self, from: data)
-            guard decoded.version == 1 else {
-                throw CocoaError(.fileReadCorruptFile)
-            }
+            let decoded = try JSONDecoder().decode(Index.self, from: Data(contentsOf: indexURL))
+            guard decoded.version == 1 else { throw CocoaError(.fileReadCorruptFile) }
             entries = decoded.entries.sorted { $0.importedAt > $1.importedAt }
             loadError = nil
         } catch {
@@ -100,8 +93,8 @@ final class WatchFaceLibraryStore: ObservableObject {
         }
     }
 
-    /// Adds the exact source bytes. A repeated hash is a duplicate; a different file with an
-    /// already-used watch-face ID is a collision and is not added as a second library entry.
+    /// Exact byte duplicates reuse the existing record. ID collisions receive a fresh numeric
+    /// ID that is checked against both the local library and the currently installed inventory.
     func importFace(
         originalID: String,
         name: String,
@@ -110,18 +103,25 @@ final class WatchFaceLibraryStore: ObservableObject {
         sourceFilename: String,
         previewOffset: Int?,
         previewWidth: Int?,
-        previewHeight: Int?
+        previewHeight: Int?,
+        occupiedIDs: Set<String> = []
     ) throws -> ImportResult {
         guard loadError == nil else { throw Failure.indexUnavailable }
         guard !data.isEmpty else { throw CocoaError(.fileReadCorruptFile) }
         try fileManager.createDirectory(at: directoryURL, withIntermediateDirectories: true)
 
         let digest = Self.sha256(data)
-        if let duplicate = entries.first(where: { $0.sha256 == digest }) {
-            return .duplicate(duplicate)
-        }
-        if let collision = entries.first(where: { $0.originalID == originalID }) {
-            return .idConflict(collision)
+        if let duplicate = entries.first(where: { $0.sha256 == digest }) { return .duplicate(duplicate) }
+
+        let usedIDs = Set(entries.flatMap { [$0.originalID, $0.installID] }).union(occupiedIDs)
+        let assignedID: String?
+        if usedIDs.contains(originalID) {
+            guard let generated = Self.uniqueNumericID(excluding: usedIDs.union([originalID])) else {
+                throw Failure.invalidAssignedID
+            }
+            assignedID = generated
+        } else {
+            assignedID = nil
         }
 
         let recordID = UUID()
@@ -131,24 +131,13 @@ final class WatchFaceLibraryStore: ObservableObject {
 
         do {
             let savedData = try Data(contentsOf: fileURL)
-            guard savedData.count == data.count, Self.sha256(savedData) == digest else {
-                throw Failure.checksumMismatch
-            }
-
+            guard savedData.count == data.count, Self.sha256(savedData) == digest else { throw Failure.checksumMismatch }
             let entry = WatchFaceLibraryEntry(
-                recordID: recordID,
-                originalID: originalID,
-                originalName: name,
-                sourceFilename: sourceFilename,
-                storedFilename: storedFilename,
-                modelProfile: profileIdentifier,
-                byteCount: data.count,
-                sha256: digest,
-                faceCount: faceCount,
-                previewOffset: previewOffset,
-                previewWidth: previewWidth,
-                previewHeight: previewHeight,
-                importedAt: Date()
+                recordID: recordID, originalID: originalID, assignedID: assignedID,
+                originalName: name, sourceFilename: sourceFilename, storedFilename: storedFilename,
+                modelProfile: profileIdentifier, byteCount: data.count, sha256: digest,
+                faceCount: faceCount, previewOffset: previewOffset, previewWidth: previewWidth,
+                previewHeight: previewHeight, importedAt: Date()
             )
             var updated = entries
             updated.append(entry)
@@ -157,59 +146,70 @@ final class WatchFaceLibraryStore: ObservableObject {
             entries = updated
             return .added(entry)
         } catch {
-            // The source file was newly created by this import attempt. Remove only that file
-            // if indexing failed; never touch another library entry or the user's selected BIN.
             try? fileManager.removeItem(at: fileURL)
             throw error
         }
     }
 
-    /// Returns only verified original bytes. Install code must use this path, not a rewritten copy.
+    /// Returns the verified, byte-for-byte original source BIN.
     func data(for entry: WatchFaceLibraryEntry) throws -> Data {
         guard entry.modelProfile == profileIdentifier else { throw Failure.metadataMismatch }
-        guard isSafeStoredFilename(entry.storedFilename) else {
-            throw Failure.invalidStoredFilename
-        }
+        guard isSafeStoredFilename(entry.storedFilename) else { throw Failure.invalidStoredFilename }
         let url = directoryURL.appendingPathComponent(entry.storedFilename, isDirectory: false)
         guard fileManager.fileExists(atPath: url.path) else { throw Failure.missingFile }
         let data = try Data(contentsOf: url)
-        guard data.count == entry.byteCount, Self.sha256(data) == entry.sha256 else {
-            throw Failure.checksumMismatch
+        guard data.count == entry.byteCount, Self.sha256(data) == entry.sha256 else { throw Failure.checksumMismatch }
+        return data
+    }
+
+    /// Creates a temporary in-memory install copy when a collision-assigned ID is required.
+    /// Only the fixed-width ID header is changed; the library's original file is never rewritten.
+    func installData(for entry: WatchFaceLibraryEntry) throws -> Data {
+        var data = try data(for: entry)
+        guard entry.installID == entry.originalID else {
+            let idBytes = Array(entry.installID.utf8)
+            guard !idBytes.isEmpty, idBytes.count < 0x40, idBytes.allSatisfy({ $0 >= 48 && $0 <= 57 }),
+                  data.count >= 0x68,
+                  Array(data[0..<4]) == [0x5A, 0xA5, 0x34, 0x12] else {
+                throw Failure.invalidAssignedID
+            }
+            data.replaceSubrange(0x28..<0x68, with: idBytes + Array(repeating: 0, count: 0x40 - idBytes.count))
         }
         return data
     }
 
-    /// Removes one local library entry after explicit user confirmation. This does not mutate
-    /// the watch. The index is committed first; a failed file removal is surfaced to the caller.
     func delete(_ entry: WatchFaceLibraryEntry) throws {
         guard let index = entries.firstIndex(where: { $0.recordID == entry.recordID }) else { return }
         var updated = entries
         updated.remove(at: index)
         try persist(updated)
         entries = updated
-
-        guard isSafeStoredFilename(entry.storedFilename) else {
-            throw Failure.invalidStoredFilename
-        }
+        guard isSafeStoredFilename(entry.storedFilename) else { throw Failure.invalidStoredFilename }
         let url = directoryURL.appendingPathComponent(entry.storedFilename, isDirectory: false)
-        if fileManager.fileExists(atPath: url.path) {
-            try fileManager.removeItem(at: url)
-        }
+        if fileManager.fileExists(atPath: url.path) { try fileManager.removeItem(at: url) }
     }
 
     static func sha256(_ data: Data) -> String {
         SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
     }
 
+    private static func uniqueNumericID(excluding used: Set<String>) -> String? {
+        // Xiaomi's header accepts a decimal string; use a 10-digit value and check every
+        // candidate instead of assuming randomness alone prevents collisions.
+        for _ in 0..<256 {
+            let candidate = String(format: "%010u", UInt32.random(in: 1_000_000_000...4_294_967_295))
+            if !used.contains(candidate) { return candidate }
+        }
+        return nil
+    }
+
     private func isSafeStoredFilename(_ filename: String) -> Bool {
-        URL(fileURLWithPath: filename).lastPathComponent == filename &&
-            filename.hasSuffix(".bin")
+        URL(fileURLWithPath: filename).lastPathComponent == filename && filename.hasSuffix(".bin")
     }
 
     private func persist(_ updated: [WatchFaceLibraryEntry]) throws {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-        let data = try encoder.encode(Index(version: 1, entries: updated))
-        try data.write(to: indexURL, options: .atomic)
+        try encoder.encode(Index(version: 1, entries: updated)).write(to: indexURL, options: .atomic)
     }
 }
