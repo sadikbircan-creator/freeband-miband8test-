@@ -394,59 +394,112 @@ struct WatchFaceManagementView: View {
     }
 
     @ViewBuilder
-    private func faceRow(_ face: WatchFace) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 8) {
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(face.name)
+    private func combinedFaceRow(_ item: WatchFaceListItem) -> some View {
+        if let entry = item.libraryEntry {
+            libraryFaceRow(entry, installedFace: item.installedFace)
+        } else if let face = item.installedFace {
+            bandOnlyFaceRow(face)
+        }
+    }
+
+    private func libraryFaceRow(_ entry: WatchFaceLibraryEntry, installedFace: WatchFace?) -> some View {
+        VStack(alignment: .leading, spacing: 9) {
+            HStack(alignment: .top, spacing: 12) {
+                if let thumbnail = libraryThumbnails[entry.recordID] {
+                    Image(uiImage: thumbnail)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 58, height: 120)
+                        .clipShape(RoundedRectangle(cornerRadius: 8))
+                } else {
+                    RoundedRectangle(cornerRadius: 8)
+                        .fill(Color.secondary.opacity(0.10))
+                        .frame(width: 58, height: 120)
+                        .overlay {
+                            VStack(spacing: 5) {
+                                Image(systemName: "watchface.applewatch.case")
+                                Text(String(localized: "Preview unavailable"))
+                                    .font(.system(size: 8))
+                                    .multilineTextAlignment(.center)
+                            }
+                            .foregroundStyle(.secondary)
+                            .padding(3)
+                        }
+                }
+
+                VStack(alignment: .leading, spacing: 5) {
+                    Text(entry.originalName)
                         .font(.body.weight(.medium))
-                    Text("ID: \(face.id)")
+                    Label(String(localized: "In library"), systemImage: "books.vertical.fill")
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(.secondary)
+                    Text("ID: \(entry.installID)")
                         .font(.caption.monospaced())
                         .foregroundStyle(.secondary)
-                }
-                Spacer()
-                if face.isActive {
-                    Label(String(localized: "Active"), systemImage: "checkmark.circle.fill")
-                        .font(.caption.weight(.medium))
-                        .foregroundStyle(.green)
+                    if entry.assignedID != nil {
+                        Text(String.localizedStringWithFormat(
+                            String(localized: "Source ID: %@"),
+                            entry.originalID
+                        ))
+                        .font(.caption2.monospaced())
+                        .foregroundStyle(.tertiary)
+                    }
+                    if let installedFace {
+                        Label(String(localized: "Installed on band"), systemImage: "checkmark.circle.fill")
+                            .font(.caption.weight(.medium))
+                            .foregroundStyle(.secondary)
+                        if installedFace.isActive {
+                            Label(String(localized: "Active"), systemImage: "checkmark.circle.fill")
+                                .font(.caption.weight(.medium))
+                                .foregroundStyle(.green)
+                        }
+                    } else {
+                        Label(String(localized: "Not linked to band"), systemImage: "minus.circle")
+                            .font(.caption.weight(.medium))
+                            .foregroundStyle(.secondary)
+                    }
+                    Text(String.localizedStringWithFormat(
+                        String(localized: "%lld bytes · %lld styles"),
+                        Int64(entry.byteCount), Int64(entry.faceCount)
+                    ))
+                    .font(.caption2)
+                    .foregroundStyle(.tertiary)
+                    libraryInstallControls(for: entry, installedFace: installedFace)
                 }
             }
 
-            if !face.isActive || face.canDelete {
-                HStack {
-                    if !face.isActive {
-                        Button(String(localized: "Set as active")) {
-                            model.start(band, .watchFaceSet(face.id))
-                        }
-                        .buttonStyle(.bordered)
-                        .disabled(isBusy)
-                    }
-                    if face.canDelete && !face.isActive {
-                        Spacer()
-                        Button(role: .destructive) {
-                            deleteCandidate = face
-                            showingDeleteConfirmation = true
-                        } label: {
-                            Image(systemName: "trash")
-                        }
-                        .buttonStyle(.bordered)
-                        .accessibilityLabel(Text(String(localized: "Delete watch face")))
-                        .disabled(isBusy)
-                    }
+            HStack {
+                Spacer()
+                Button {
+                    openLibraryEntry(entry)
+                } label: {
+                    Label(String(localized: "Preview"), systemImage: "eye")
                 }
+                .buttonStyle(.bordered)
+                Button(role: .destructive) {
+                    libraryDeleteCandidate = entry
+                    showingLibraryDeleteConfirmation = true
+                } label: {
+                    Image(systemName: "trash")
+                }
+                .buttonStyle(.bordered)
+                .accessibilityLabel(Text(String(localized: "Remove from library")))
             }
         }
-        .padding(.vertical, 4)
+        .padding(.vertical, 5)
     }
 
     @ViewBuilder
-    private func libraryInstallStatus(for entry: WatchFaceLibraryEntry) -> some View {
+    private func libraryInstallControls(
+        for entry: WatchFaceLibraryEntry,
+        installedFace: WatchFace?
+    ) -> some View {
         if let progress = link.watchFaceUploadProgress,
            progress.id == entry.installID,
            progress.stage == .failed {
             VStack(alignment: .leading, spacing: 6) {
                 Label(progress.label, systemImage: "xmark.octagon.fill")
-                    .font(.subheadline.weight(.medium))
+                    .font(.caption.weight(.medium))
                     .foregroundStyle(.red)
                 Button {
                     selectedLibraryRecordID = entry.recordID
@@ -463,22 +516,18 @@ struct WatchFaceManagementView: View {
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 8) {
                     if progress.stage == .uploading, let fraction = progress.fraction {
-                        Text(progress.label)
-                            .font(.caption.weight(.medium))
+                        Text(progress.label).font(.caption.weight(.medium))
                         Spacer()
                         Text("\(Int(fraction * 100))%")
                             .font(.caption.monospacedDigit())
                             .foregroundStyle(.secondary)
                     } else {
-                        ProgressView()
-                            .controlSize(.small)
-                        Text(progress.label)
-                            .font(.caption.weight(.medium))
+                        ProgressView().controlSize(.small)
+                        Text(progress.label).font(.caption.weight(.medium))
                     }
                 }
                 if progress.stage == .uploading, let fraction = progress.fraction {
-                    ProgressView(value: fraction)
-                        .progressViewStyle(.linear)
+                    ProgressView(value: fraction).progressViewStyle(.linear)
                     Text(String.localizedStringWithFormat(
                         String(localized: "%lld of %lld upload parts acknowledged"),
                         Int64(progress.completedParts), Int64(progress.totalParts)
@@ -487,46 +536,129 @@ struct WatchFaceManagementView: View {
                     .foregroundStyle(.secondary)
                 }
             }
-            .padding(.vertical, 4)
-        } else if link.watchFaces.contains(where: { $0.id == entry.installID }) {
-            if libraryStore.isConfirmedInstalled(entry, installedID: entry.installID) {
-                Label(String(localized: "Installed"), systemImage: "checkmark.circle.fill")
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.secondary)
-            } else {
-                VStack(alignment: .leading, spacing: 6) {
-                    Label(String(localized: "ID collision · face not verified"), systemImage: "exclamationmark.triangle.fill")
-                        .font(.subheadline.weight(.medium))
-                        .foregroundStyle(.orange)
-                    Text(String(localized: "The band returns the ID and name, not the BIN content. Freeband cannot confirm this is the same face."))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    Button {
-                        assignNewIDAndPrepareInstall(entry)
-                    } label: {
-                        Label(String(localized: "Install with a new ID"), systemImage: "arrow.triangle.2.circlepath")
+            .padding(.vertical, 3)
+        } else if let installedFace {
+            HStack(spacing: 8) {
+                if !installedFace.isActive {
+                    Button(String(localized: "Set active")) {
+                        model.start(band, .watchFaceSet(installedFace.id))
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.bordered)
+                    .disabled(isBusy)
+                }
+                if installedFace.canDelete && !installedFace.isActive {
+                    Button(role: .destructive) {
+                        deleteCandidate = installedFace
+                        showingDeleteConfirmation = true
+                    } label: {
+                        Image(systemName: "trash")
+                    }
+                    .buttonStyle(.bordered)
+                    .accessibilityLabel(Text(String(localized: "Delete from band")))
                     .disabled(isBusy)
                 }
             }
-        } else {
-            VStack(alignment: .leading, spacing: 6) {
-                if entry.installID != entry.originalID,
-                   link.watchFaces.contains(where: { $0.id == entry.originalID }) {
-                    Text(String(localized: "Another face uses the source ID. This BIN has a separate installation ID."))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
+        } else if link.watchFaces.contains(where: { $0.id == entry.installID }) {
+            VStack(alignment: .leading, spacing: 5) {
+                Label(String(localized: "Same ID, different or unknown face"), systemImage: "exclamationmark.triangle.fill")
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(.orange)
+                Text(String(localized: "This band item is not linked to this library file. Freeband will not treat matching IDs as proof."))
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
                 Button {
-                    selectedLibraryRecordID = entry.recordID
-                    showingInstallConfirmation = true
+                    assignNewIDAndPrepareInstall(entry)
                 } label: {
-                    Label(String(localized: "Install on band"), systemImage: "arrow.down.to.line")
+                    Label(String(localized: "Assign a new ID and install"), systemImage: "arrow.triangle.2.circlepath")
                 }
                 .buttonStyle(.borderedProminent)
                 .disabled(isBusy)
             }
+        } else {
+            Button {
+                selectedLibraryRecordID = entry.recordID
+                showingInstallConfirmation = true
+            } label: {
+                Label(String(localized: "Install on band"), systemImage: "arrow.down.to.line")
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(isBusy)
+        }
+    }
+
+    private func bandOnlyFaceRow(_ face: WatchFace) -> some View {
+        VStack(alignment: .leading, spacing: 9) {
+            HStack(alignment: .top, spacing: 12) {
+                RoundedRectangle(cornerRadius: 8)
+                    .fill(Color.secondary.opacity(0.10))
+                    .frame(width: 58, height: 120)
+                    .overlay {
+                        VStack(spacing: 5) {
+                            Image(systemName: "watchface.applewatch.case")
+                            Text(String(localized: "Preview unavailable"))
+                                .font(.system(size: 8))
+                                .multilineTextAlignment(.center)
+                        }
+                        .foregroundStyle(.secondary)
+                        .padding(3)
+                    }
+                VStack(alignment: .leading, spacing: 5) {
+                    Text(face.name).font(.body.weight(.medium))
+                    Label(String(localized: "On band only · unknown"), systemImage: "watchface.applewatch.case")
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(.secondary)
+                    Text("ID: \(face.id)")
+                        .font(.caption.monospaced())
+                        .foregroundStyle(.secondary)
+                    Text(String(localized: "This face is not linked to a BIN in the library. Its contents cannot be read back from the band."))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    if face.isActive {
+                        Label(String(localized: "Active"), systemImage: "checkmark.circle.fill")
+                            .font(.caption.weight(.medium))
+                            .foregroundStyle(.green)
+                    }
+                }
+            }
+            HStack {
+                if !face.isActive {
+                    Button(String(localized: "Set active")) {
+                        model.start(band, .watchFaceSet(face.id))
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(isBusy)
+                }
+                Spacer()
+                if face.canDelete && !face.isActive {
+                    Button(role: .destructive) {
+                        deleteCandidate = face
+                        showingDeleteConfirmation = true
+                    } label: {
+                        Image(systemName: "trash")
+                    }
+                    .buttonStyle(.bordered)
+                    .accessibilityLabel(Text(String(localized: "Delete from band")))
+                    .disabled(isBusy)
+                }
+            }
+        }
+        .padding(.vertical, 5)
+    }
+
+    private var didLoseWatchFaceConnection: Bool {
+        guard case .failed(let error) = link.lastOutcome else { return false }
+        switch error {
+        case .watchFaceResumeUnsupported,
+             .watchFaceInstallResultMalformed,
+             .watchFaceInstallVerificationFailed,
+             .watchFaceInstallFailed,
+             .watchFaceAlreadyInstalled,
+             .watchFaceInstallUnknownStatus:
+            return false
+        default:
+            // A failed transport/session is a new identity boundary. Do not carry old links
+            // forward even when the next inventory happens to report the same face IDs.
+            return true
         }
     }
 
@@ -536,7 +668,9 @@ struct WatchFaceManagementView: View {
                 for: entry,
                 excluding: Set(link.watchFaces.map(\.id))
             )
+            linkedLibraryRecords = linkedLibraryRecords.filter { $0.value != updated.recordID }
             selectedLibraryRecordID = updated.recordID
+            openLibraryEntry(updated)
             showingInstallConfirmation = true
             importError = nil
         } catch {
@@ -551,7 +685,7 @@ struct WatchFaceManagementView: View {
             }
             let data = try libraryStore.data(for: entry)
             let face = try profile.parseFile(data)
-            guard face.id == entry.originalID else {
+            guard face.id == entry.installID else {
                 throw WatchFaceLibraryStore.Failure.metadataMismatch
             }
             importedFace = face
