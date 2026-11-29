@@ -41,6 +41,11 @@ struct WatchFaceManagementView: View {
     }
 
     private var isBusy: Bool { link.phase.isBusy }
+    /// Do not reuse a cached inventory from a different selected band.
+    private var currentBandFaces: [WatchFace] {
+        link.bandID == band.id ? link.watchFaces : []
+    }
+
     private var watchFaceProfile: WatchFaceProfile? {
         WatchFaceProfile.resolve(
             isBand8: Band.family(name: band.name, model: band.model) == .band8
@@ -52,7 +57,7 @@ struct WatchFaceManagementView: View {
     /// equal IDs alone never create a relationship.
     private var combinedFaceRows: [WatchFaceListItem] {
         let facesByID = Dictionary(
-            link.watchFaces.map { ($0.id, $0) },
+            currentBandFaces.map { ($0.id, $0) },
             uniquingKeysWith: { first, _ in first }
         )
         var rows: [WatchFaceListItem] = []
@@ -70,7 +75,7 @@ struct WatchFaceManagementView: View {
             ))
         }
 
-        for face in link.watchFaces where !linkedIDs.contains(face.id) {
+        for face in currentBandFaces where !linkedIDs.contains(face.id) {
             rows.append(WatchFaceListItem(
                 id: "band-\(face.id)",
                 libraryEntry: nil,
@@ -221,7 +226,7 @@ struct WatchFaceManagementView: View {
                 case .watchFaceDelete(let deletedID):
                     linkedLibraryRecords.removeValue(forKey: deletedID)
                 case .watchFaces:
-                    let currentIDs = Set(link.watchFaces.map(\.id))
+                    let currentIDs = Set(currentBandFaces.map(\.id))
                     linkedLibraryRecords = linkedLibraryRecords.filter { currentIDs.contains($0.key) }
                 default:
                     break
@@ -284,7 +289,7 @@ struct WatchFaceManagementView: View {
                     previewOffset: previewOffset,
                     previewWidth: preview?.width,
                     previewHeight: preview?.height,
-                    occupiedIDs: Set(link.watchFaces.map(\.id))
+                    occupiedIDs: Set(currentBandFaces.map(\.id))
                 )
                 switch saved {
                 case .added(let entry):
@@ -556,7 +561,7 @@ struct WatchFaceManagementView: View {
                     .disabled(isBusy)
                 }
             }
-        } else if link.watchFaces.contains(where: { $0.id == entry.installID }) {
+        } else if currentBandFaces.contains(where: { $0.id == entry.installID }) {
             VStack(alignment: .leading, spacing: 5) {
                 Label(String(localized: "Same ID, different or unknown face"), systemImage: "exclamationmark.triangle.fill")
                     .font(.caption.weight(.medium))
@@ -662,7 +667,7 @@ struct WatchFaceManagementView: View {
         do {
             let updated = try libraryStore.assignUniqueInstallID(
                 for: entry,
-                excluding: Set(link.watchFaces.map(\.id))
+                excluding: Set(currentBandFaces.map(\.id))
             )
             linkedLibraryRecords = linkedLibraryRecords.filter { $0.value != updated.recordID }
             selectedLibraryRecordID = updated.recordID
