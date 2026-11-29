@@ -156,6 +156,38 @@ struct WatchFaceManagementView: View {
                         .padding(.vertical, 4)
                     }
                 }
+                if let importedFace {
+                    Divider()
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text(String(localized: "Selected watch-face preview"))
+                            .font(.headline)
+                        WatchFacePreviewPairView(
+                            normalPreview: compatibilityReport?.preview,
+                            aodPreview: compatibilityReport?.aodPreview,
+                            aodNote: compatibilityReport?.aodPreviewNote
+                        )
+                        Text(importedFace.name).font(.subheadline.weight(.medium))
+                        Text("ID: \(importedFace.id)").font(.caption.monospaced()).foregroundStyle(.secondary)
+                        if let previewSummary = compatibilityReport?.previewSummary {
+                            Text(previewSummary).font(.caption).foregroundStyle(.secondary)
+                        }
+                        if let report = compatibilityReport, report.hasWarnings {
+                            ForEach(report.warnings) { warning in
+                                Label(warning.message, systemImage: "exclamationmark.triangle")
+                                    .font(.footnote).foregroundStyle(.orange)
+                            }
+                        }
+                        if compatibilityReport?.inspection != nil {
+                            Button {
+                                showingInspector = true
+                            } label: {
+                                Label(String(localized: "Inspect BIN structure"), systemImage: "doc.text.magnifyingglass")
+                            }
+                            .buttonStyle(.bordered)
+                        }
+                    }
+                    .padding(.vertical, 8)
+                }
                 if let loadError = libraryStore.loadError {
                     Text(loadError)
                         .font(.footnote)
@@ -203,38 +235,6 @@ struct WatchFaceManagementView: View {
                 }
             }
 
-            if let importedFace {
-                Section {
-                    VStack(alignment: .leading, spacing: 10) {
-                        WatchFacePreviewPairView(
-                            normalPreview: compatibilityReport?.preview,
-                            aodPreview: compatibilityReport?.aodPreview,
-                            aodNote: compatibilityReport?.aodPreviewNote
-                        )
-                        Text(importedFace.name).font(.headline)
-                        Text("ID: \(importedFace.id)").font(.caption.monospaced()).foregroundStyle(.secondary)
-                        if let previewSummary = compatibilityReport?.previewSummary {
-                            Text(previewSummary).font(.caption).foregroundStyle(.secondary)
-                        }
-                        if let report = compatibilityReport, report.hasWarnings {
-                            ForEach(report.warnings) { warning in
-                                Label(warning.message, systemImage: "exclamationmark.triangle")
-                                    .font(.footnote).foregroundStyle(.orange)
-                            }
-                        }
-                        if compatibilityReport?.inspection != nil {
-                            Button {
-                                showingInspector = true
-                            } label: {
-                                Label(String(localized: "Inspect BIN structure"), systemImage: "doc.text.magnifyingglass")
-                            }
-                            .buttonStyle(.bordered)
-                        }
-                    }
-                } header: {
-                    Text(String(localized: "Selected watch-face preview"))
-                }
-            }
 
             }
             }
