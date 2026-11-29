@@ -236,7 +236,7 @@ final class WatchFaceLibraryStore: ObservableObject {
             throw Failure.metadataMismatch
         }
         let otherLibraryIDs = Set(entries.enumerated().filter { $0.offset != currentIndex }.map { $0.element.installID })
-        let usedIDs = otherLibraryIDs.union(occupiedIDs)
+        let usedIDs = otherLibraryIDs.union(occupiedIDs).union([current.originalID, current.installID])
         guard let newID = Self.uniqueNumericID(excluding: usedIDs) else { throw Failure.invalidAssignedID }
 
         let current = entries[currentIndex]
