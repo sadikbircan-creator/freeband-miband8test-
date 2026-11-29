@@ -512,8 +512,14 @@ final class BandLink: NSObject, ObservableObject {
     }
 
     /// Ends live or sync early; what was read so far is kept. A held session stays.
+    /// A watch-face installation is deliberately non-cancellable once it starts: stopping
+    /// between acknowledged upload parts could leave the band with a partial transfer.
     func stop() {
         guard active, purpose != .hold else { return }
+        guard !isInstallingWatchFace else {
+            note("user stop ignored during watch-face installation")
+            return
+        }
         note("stopped by user")
         finish()
     }
