@@ -440,7 +440,7 @@ struct WatchFaceManagementView: View {
                     Label(String(localized: "In library"), systemImage: "books.vertical.fill")
                         .font(.caption.weight(.medium))
                         .foregroundStyle(.secondary)
-                    Text("ID: \(entry.installID)")
+                    Text(String.localizedStringWithFormat(String(localized: "ID: %@"), entry.installID))
                         .font(.caption.monospaced())
                         .foregroundStyle(.secondary)
                     if entry.assignedID != nil {
@@ -588,8 +588,12 @@ struct WatchFaceManagementView: View {
                 showingInstallConfirmation = true
             } label: {
                 Label(String(localized: "Install on band"), systemImage: "arrow.down.to.line")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.white)
             }
             .buttonStyle(.borderedProminent)
+            .tint(Color(red: 0.00, green: 0.35, blue: 0.61))
+            .controlSize(.large)
             .disabled(isBusy)
         }
     }
@@ -615,7 +619,7 @@ struct WatchFaceManagementView: View {
                     Label(String(localized: "On band only · unknown"), systemImage: "watchface.applewatch.case")
                         .font(.caption.weight(.medium))
                         .foregroundStyle(.secondary)
-                    Text("ID: \(face.id)")
+                    Text(String.localizedStringWithFormat(String(localized: "ID: %@"), face.id))
                         .font(.caption.monospaced())
                         .foregroundStyle(.secondary)
                     Text(String(localized: "This face is not linked to a BIN in the library. Its contents cannot be read back from the band."))
