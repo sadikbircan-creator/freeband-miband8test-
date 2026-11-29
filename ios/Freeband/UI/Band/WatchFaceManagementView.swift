@@ -167,7 +167,13 @@ struct WatchFaceManagementView: View {
                             aodNote: compatibilityReport?.aodPreviewNote
                         )
                         Text(importedFace.name).font(.subheadline.weight(.medium))
-                        Text("ID: \(importedFace.id)").font(.caption.monospaced()).foregroundStyle(.secondary)
+                        Text("Source ID: \(importedFace.id)").font(.caption.monospaced()).foregroundStyle(.secondary)
+                        if let selectedEntry = libraryStore.entries.first(where: { $0.recordID == selectedLibraryRecordID }),
+                           selectedEntry.installID != selectedEntry.originalID {
+                            Text("Band ID: \(selectedEntry.installID)")
+                                .font(.caption.monospaced())
+                                .foregroundStyle(.secondary)
+                        }
                         if let previewSummary = compatibilityReport?.previewSummary {
                             Text(previewSummary).font(.caption).foregroundStyle(.secondary)
                         }
@@ -503,9 +509,19 @@ struct WatchFaceManagementView: View {
         if let progress = link.watchFaceUploadProgress,
            progress.id == entry.installID,
            progress.stage == .failed {
-            Label(progress.label, systemImage: "xmark.octagon.fill")
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(.red)
+            VStack(alignment: .leading, spacing: 6) {
+                Label(progress.label, systemImage: "xmark.octagon.fill")
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(.red)
+                Button {
+                    selectedLibraryRecordID = entry.recordID
+                    showingInstallConfirmation = true
+                } label: {
+                    Label(String(localized: "Try again"), systemImage: "arrow.clockwise")
+                }
+                .buttonStyle(.bordered)
+                .disabled(isBusy)
+            }
         } else if let progress = link.watchFaceUploadProgress,
                   progress.id == entry.installID,
                   link.phase.isBusy {
