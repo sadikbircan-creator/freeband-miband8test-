@@ -502,7 +502,13 @@ struct WatchFaceManagementView: View {
     private func libraryInstallStatus(for entry: WatchFaceLibraryEntry) -> some View {
         if let progress = link.watchFaceUploadProgress,
            progress.id == entry.installID,
-           link.phase.isBusy {
+           progress.stage == .failed {
+            Label(progress.label, systemImage: "xmark.octagon.fill")
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(.red)
+        } else if let progress = link.watchFaceUploadProgress,
+                  progress.id == entry.installID,
+                  link.phase.isBusy {
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 8) {
                     if progress.stage == .uploading, let fraction = progress.fraction {
