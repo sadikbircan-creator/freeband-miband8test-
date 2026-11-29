@@ -192,11 +192,9 @@ struct WatchFaceManagementView: View {
         }
         .task {
             guard watchFaceProfile != nil, !didAutoLoad else { return }
-            guard link.watchFaces.isEmpty else {
-                didAutoLoad = true
-                return
-            }
-            // Do not consume the one automatic load attempt while another BLE session owns the link.
+            // Read a fresh inventory whenever this screen instance starts. Its session-only
+            // library links are intentionally empty, even when a previous screen left cached IDs.
+            // Do not start while another BLE session owns the link.
             guard !isBusy else { return }
             didAutoLoad = true
             refresh()
@@ -646,7 +644,8 @@ struct WatchFaceManagementView: View {
     }
 
     private var didLoseWatchFaceConnection: Bool {
-        guard case .failed(let error) = link.lastOutcome else { return false }
+        guard let outcome = link.lastOutcome,
+              case .failed(let error) = outcome else { return false }
         switch error {
         case .watchFaceResumeUnsupported,
              .watchFaceInstallResultMalformed,
