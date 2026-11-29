@@ -2,42 +2,38 @@ import Combine
 import CryptoKit
 import Foundation
 
-/// One immutable source BIN in the on-device watch-face library.
+/// One BIN retained by the local library. When an ID collision is found, the stored BIN itself
+/// is rewritten once at import time, so installID is also the ID physically present in the file.
 struct WatchFaceLibraryEntry: Codable, Equatable, Identifiable {
     let recordID: UUID
     var id: UUID { recordID }
+
+    /// ID found in the file selected by the user, retained as provenance only.
     let originalID: String
-    /// A unique ID assigned only when the source ID collides with another library/watch entry.
-    /// The source BIN remains byte-for-byte unchanged; this ID is applied to an install copy.
+    /// Non-nil when the library had to assign a unique ID. The stored BIN already contains it.
     var assignedID: String?
     var installID: String { assignedID ?? originalID }
+
     let originalName: String
     let sourceFilename: String
     let storedFilename: String
     let modelProfile: String
-    let byteCount: Int
-    let sha256: String
+    var byteCount: Int
+    var sha256: String
     let faceCount: Int
     let previewOffset: Int?
     let previewWidth: Int?
     let previewHeight: Int?
     let importedAt: Date
-
-    /// Last BIN content (excluding the ID header) successfully installed by Freeband for this ID.
-    /// The band inventory does not expose a checksum; this is local install history, not a live
-    /// proof that another app has not subsequently replaced the face.
-    var confirmedInstalledID: String?
-    var confirmedInstalledFingerprint: String?
-    var confirmedInstalledAt: Date?
 }
 
-/// Local persistence for original BIN files. The index stores metadata only.
+/// Persistent storage for BIN files. Library-to-band associations intentionally do NOT live here:
+/// they belong to the current in-memory app session and are forgotten on disconnect or deletion.
 @MainActor
 final class WatchFaceLibraryStore: ObservableObject {
     enum ImportResult {
         case added(WatchFaceLibraryEntry)
         case duplicate(WatchFaceLibraryEntry)
-        /// Kept for source compatibility with older call sites; imports now resolve collisions.
         case idConflict(WatchFaceLibraryEntry)
     }
 
@@ -73,6 +69,8 @@ final class WatchFaceLibraryStore: ObservableObject {
     private let directoryURL: URL
     private let indexURL: URL
     private let profileIdentifier = "xiaomi-smart-band-8"
+    private static let binSignature: [UInt8] = [0x5A, 0xA5, 0x34, 0x12]
+    private static let idRange = 0x28..<0x68
 
     init(directoryURL: URL? = nil) {
         let support = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
@@ -92,7 +90,36 @@ final class WatchFaceLibraryStore: ObservableObject {
             }
             let decoded = try JSONDecoder().decode(Index.self, from: Data(contentsOf: indexURL))
             guard decoded.version == 1 else { throw CocoaError(.fileReadCorruptFile) }
-            entries = decoded.entries.sorted { $0.importedAt > $1.importedAt }
+            // Migrate entries created by the older implementation: it stored the original BIN and
+            // only patched an in-memory upload copy. The new contract stores the assigned ID in BIN.
+            var migrated = decoded.entries
+            var didMigrate = false
+            for index in migrated.indices {
+                guard let assignedID = migrated[index].assignedID else { continue }
+                let filename = migrated[index].storedFilename
+                guard Self.isSafeStoredFilename(filename) else { throw Failure.invalidStoredFilename }
+                let url = directoryURL.appendingPathComponent(filename, isDirectory: false)
+                guard fileManager.fileExists(atPath: url.path) else { throw Failure.missingFile }
+                let stored = try Data(contentsOf: url)
+                let storedID = Self.readHeaderID(stored)
+                if storedID == migrated[index].originalID {
+                    let rewritten = try Self.replacingID(in: stored, with: assignedID)
+                    try rewritten.write(to: url, options: .atomic)
+                    migrated[index].byteCount = rewritten.count
+                    migrated[index].sha256 = Self.sha256(rewritten)
+                    didMigrate = true
+                } else if storedID == assignedID {
+                    // Already migrated. Refresh stale metadata only after the header is verified.
+                    migrated[index].byteCount = stored.count
+                    migrated[index].sha256 = Self.sha256(stored)
+                } else {
+                    throw Failure.metadataMismatch
+                }
+            }
+            if didMigrate || migrated != decoded.entries {
+                try persist(migrated)
+            }
+            entries = migrated.sorted { $0.importedAt > $1.importedAt }
             loadError = nil
         } catch {
             entries = []
@@ -100,8 +127,9 @@ final class WatchFaceLibraryStore: ObservableObject {
         }
     }
 
-    /// Exact byte duplicates reuse the existing record. ID collisions receive a fresh numeric
-    /// ID that is checked against both the local library and the currently installed inventory.
+    /// Exact content duplicates reuse the existing library item. Otherwise any ID occupied by
+    /// either the current band inventory or another library entry is replaced in the stored BIN
+    /// before it is written to disk. The ID on disk and the ID sent to the band are always equal.
     func importFace(
         originalID: String,
         name: String,
@@ -114,33 +142,18 @@ final class WatchFaceLibraryStore: ObservableObject {
         occupiedIDs: Set<String> = []
     ) throws -> ImportResult {
         guard loadError == nil else { throw Failure.indexUnavailable }
-        guard !data.isEmpty else { throw CocoaError(.fileReadCorruptFile) }
+        guard !data.isEmpty, Self.readHeaderID(data) == originalID else { throw Failure.metadataMismatch }
         try fileManager.createDirectory(at: directoryURL, withIntermediateDirectories: true)
 
-        let digest = Self.sha256(data)
-        if let duplicate = entries.first(where: { $0.sha256 == digest }) { return .duplicate(duplicate) }
-
-        // A face already installed by Freeband can be compared with its locally retained BIN.
-        // The ID field is excluded from this fingerprint so a BIN whose only difference is its
-        // assigned ID still matches the known installed content. We cannot make this claim for
-        // faces installed by Mi Fitness or another app because the band does not return their BIN.
         let incomingFingerprint = Self.contentFingerprint(data)
-        if let sameKnownFace = entries.first(where: {
-            let sharesID = $0.originalID == originalID || $0.installID == originalID ||
-                $0.confirmedInstalledID == originalID
-            return sharesID && $0.confirmedInstalledFingerprint == incomingFingerprint
+        if let duplicate = entries.first(where: {
+            guard let existing = try? self.data(for: $0) else { return false }
+            return Self.contentFingerprint(existing) == incomingFingerprint
         }) {
-            return .duplicate(sameKnownFace)
-        }
-        if let sameLocalFace = entries.first(where: {
-            guard $0.originalID == originalID || $0.installID == originalID else { return false }
-            guard let existingData = try? self.data(for: $0) else { return false }
-            return Self.contentFingerprint(existingData) == incomingFingerprint
-        }) {
-            return .duplicate(sameLocalFace)
+            return .duplicate(duplicate)
         }
 
-        let usedIDs = Set(entries.flatMap { [$0.originalID, $0.installID] }).union(occupiedIDs)
+        let usedIDs = Set(entries.map(\.installID)).union(occupiedIDs)
         let assignedID: String?
         if usedIDs.contains(originalID) {
             guard let generated = Self.uniqueNumericID(excluding: usedIDs.union([originalID])) else {
@@ -151,21 +164,34 @@ final class WatchFaceLibraryStore: ObservableObject {
             assignedID = nil
         }
 
+        let finalID = assignedID ?? originalID
+        let storedData = assignedID == nil ? data : try Self.replacingID(in: data, with: finalID)
+        let digest = Self.sha256(storedData)
         let recordID = UUID()
         let storedFilename = "\(recordID.uuidString).bin"
         let fileURL = directoryURL.appendingPathComponent(storedFilename, isDirectory: false)
-        try data.write(to: fileURL, options: .atomic)
+        try storedData.write(to: fileURL, options: .atomic)
 
         do {
             let savedData = try Data(contentsOf: fileURL)
-            guard savedData.count == data.count, Self.sha256(savedData) == digest else { throw Failure.checksumMismatch }
+            guard savedData == storedData,
+                  Self.readHeaderID(savedData) == finalID,
+                  Self.sha256(savedData) == digest else { throw Failure.checksumMismatch }
             let entry = WatchFaceLibraryEntry(
-                recordID: recordID, originalID: originalID, assignedID: assignedID,
-                originalName: name, sourceFilename: sourceFilename, storedFilename: storedFilename,
-                modelProfile: profileIdentifier, byteCount: data.count, sha256: digest,
-                faceCount: faceCount, previewOffset: previewOffset, previewWidth: previewWidth,
-                previewHeight: previewHeight, importedAt: Date(),
-                confirmedInstalledID: nil, confirmedInstalledFingerprint: nil, confirmedInstalledAt: nil
+                recordID: recordID,
+                originalID: originalID,
+                assignedID: assignedID,
+                originalName: name,
+                sourceFilename: sourceFilename,
+                storedFilename: storedFilename,
+                modelProfile: profileIdentifier,
+                byteCount: storedData.count,
+                sha256: digest,
+                faceCount: faceCount,
+                previewOffset: previewOffset,
+                previewWidth: previewWidth,
+                previewHeight: previewHeight,
+                importedAt: Date()
             )
             var updated = entries
             updated.append(entry)
@@ -179,100 +205,69 @@ final class WatchFaceLibraryStore: ObservableObject {
         }
     }
 
-    /// Returns the verified, byte-for-byte original source BIN.
+    /// Returns the verified BIN exactly as it is stored in the library. Its header already has
+    /// installID; no ID patching happens during upload.
     func data(for entry: WatchFaceLibraryEntry) throws -> Data {
         guard entry.modelProfile == profileIdentifier else { throw Failure.metadataMismatch }
-        guard isSafeStoredFilename(entry.storedFilename) else { throw Failure.invalidStoredFilename }
+        guard Self.isSafeStoredFilename(entry.storedFilename) else { throw Failure.invalidStoredFilename }
         let url = directoryURL.appendingPathComponent(entry.storedFilename, isDirectory: false)
         guard fileManager.fileExists(atPath: url.path) else { throw Failure.missingFile }
         let data = try Data(contentsOf: url)
-        guard data.count == entry.byteCount, Self.sha256(data) == entry.sha256 else { throw Failure.checksumMismatch }
+        guard data.count == entry.byteCount,
+              Self.sha256(data) == entry.sha256,
+              Self.readHeaderID(data) == entry.installID else {
+            throw Failure.checksumMismatch
+        }
         return data
     }
 
-    /// Creates a temporary in-memory install copy when a collision-assigned ID is required.
-    /// Only the fixed-width ID header is changed; the library's original file is never rewritten.
     func installData(for entry: WatchFaceLibraryEntry) throws -> Data {
-        var data = try data(for: entry)
-        guard entry.installID == entry.originalID else {
-            let idBytes = Array(entry.installID.utf8)
-            guard !idBytes.isEmpty, idBytes.count < 0x40, idBytes.allSatisfy({ $0 >= 48 && $0 <= 57 }),
-                  data.count >= 0x68,
-                  Array(data[0..<4]) == [0x5A, 0xA5, 0x34, 0x12] else {
-                throw Failure.invalidAssignedID
-            }
-            data.replaceSubrange(0x28..<0x68, with: idBytes + Array(repeating: 0, count: 0x40 - idBytes.count))
-        }
-        return data
+        try data(for: entry)
     }
 
-    /// Records a successful installation only after the band confirms the uploaded ID is
-    /// active in a refreshed inventory. The fingerprint is calculated from the immutable source.
-    func markInstalled(_ entry: WatchFaceLibraryEntry, installedID: String) throws {
-        guard installedID == entry.installID,
-              let index = entries.firstIndex(where: { $0.recordID == entry.recordID }) else {
-            throw Failure.metadataMismatch
-        }
-        let original = try data(for: entry)
-        var updated = entries
-        updated[index].confirmedInstalledID = installedID
-        updated[index].confirmedInstalledFingerprint = Self.contentFingerprint(original)
-        updated[index].confirmedInstalledAt = Date()
-        try persist(updated)
-        entries = updated
-    }
-
-    /// True only when the currently listed ID matches a BIN previously installed successfully
-    /// through Freeband and the local source still has the same normalized content fingerprint.
-    func isConfirmedInstalled(_ entry: WatchFaceLibraryEntry, installedID: String) -> Bool {
-        guard entry.confirmedInstalledID == installedID,
-              let savedFingerprint = entry.confirmedInstalledFingerprint,
-              let source = try? data(for: entry) else { return false }
-        return savedFingerprint == Self.contentFingerprint(source)
-    }
-
-    /// Assigns another safe ID to an existing library entry when an older record collides
-    /// with a face already on the band. The stored BIN bytes and original ID stay unchanged.
+    /// Used only to repair legacy items or resolve an on-band collision found after import.
+    /// Rewrites the library file itself so the index ID, stored BIN ID and upload ID remain equal.
     @discardableResult
     func assignUniqueInstallID(
         for entry: WatchFaceLibraryEntry,
         excluding occupiedIDs: Set<String>
     ) throws -> WatchFaceLibraryEntry {
-        guard let index = entries.firstIndex(where: { $0.recordID == entry.recordID }) else {
+        guard let currentIndex = entries.firstIndex(where: { $0.recordID == entry.recordID }) else {
             throw Failure.metadataMismatch
         }
-        let usedByLibrary = Set(entries.flatMap { [$0.originalID, $0.installID] })
-        guard let newID = Self.uniqueNumericID(excluding: usedByLibrary.union(occupiedIDs)) else {
-            throw Failure.invalidAssignedID
-        }
-        var updated = entries
-        updated[index].assignedID = newID
-        updated[index].confirmedInstalledID = nil
-        updated[index].confirmedInstalledFingerprint = nil
-        updated[index].confirmedInstalledAt = nil
-        try persist(updated)
-        entries = updated
-        return updated[index]
-    }
+        let otherLibraryIDs = Set(entries.enumerated().filter { $0.offset != currentIndex }.map { $0.element.installID })
+        let usedIDs = otherLibraryIDs.union(occupiedIDs)
+        guard let newID = Self.uniqueNumericID(excluding: usedIDs) else { throw Failure.invalidAssignedID }
 
-    /// Normalizes only the fixed-width decimal face-ID header before hashing. All face resources,
-    /// image data, layouts and metadata remain part of the fingerprint.
-    static func contentFingerprint(_ data: Data) -> String {
-        var normalized = data
-        if data.count >= 0x68, Array(data.prefix(4)) == [0x5A, 0xA5, 0x34, 0x12] {
-            normalized.replaceSubrange(0x28..<0x68, with: repeatElement(UInt8(0), count: 0x40))
+        let current = entries[currentIndex]
+        let source = try data(for: current)
+        let rewritten = try Self.replacingID(in: source, with: newID)
+        let url = directoryURL.appendingPathComponent(current.storedFilename, isDirectory: false)
+        try rewritten.write(to: url, options: .atomic)
+
+        var updated = entries
+        updated[currentIndex].assignedID = newID == current.originalID ? nil : newID
+        updated[currentIndex].byteCount = rewritten.count
+        updated[currentIndex].sha256 = Self.sha256(rewritten)
+        do {
+            try persist(updated)
+            entries = updated
+            return updated[currentIndex]
+        } catch {
+            // Restore the previous verified file if the index could not be committed.
+            try? source.write(to: url, options: .atomic)
+            throw error
         }
-        return sha256(normalized)
     }
 
     func delete(_ entry: WatchFaceLibraryEntry) throws {
         guard let index = entries.firstIndex(where: { $0.recordID == entry.recordID }) else { return }
+        let url = directoryURL.appendingPathComponent(entry.storedFilename, isDirectory: false)
         var updated = entries
         updated.remove(at: index)
         try persist(updated)
         entries = updated
-        guard isSafeStoredFilename(entry.storedFilename) else { throw Failure.invalidStoredFilename }
-        let url = directoryURL.appendingPathComponent(entry.storedFilename, isDirectory: false)
+        guard Self.isSafeStoredFilename(entry.storedFilename) else { throw Failure.invalidStoredFilename }
         if fileManager.fileExists(atPath: url.path) { try fileManager.removeItem(at: url) }
     }
 
@@ -280,17 +275,51 @@ final class WatchFaceLibraryStore: ObservableObject {
         SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
     }
 
+    /// Content equality intentionally ignores only the fixed-width ID field. This is useful for
+    /// de-duplicating BINs that differ solely because a previous import assigned a new ID.
+    static func contentFingerprint(_ data: Data) -> String {
+        guard data.count >= idRange.upperBound,
+              Array(data.prefix(4)) == binSignature else { return sha256(data) }
+        var normalized = data
+        normalized.replaceSubrange(idRange, with: repeatElement(UInt8(0), count: idRange.count))
+        return sha256(normalized)
+    }
+
+    private static func replacingID(in data: Data, with id: String) throws -> Data {
+        let idBytes = Array(id.utf8)
+        guard data.count >= idRange.upperBound,
+              Array(data.prefix(4)) == binSignature,
+              !idBytes.isEmpty,
+              idBytes.count < idRange.count,
+              idBytes.allSatisfy({ $0 >= 48 && $0 <= 57 }) else {
+            throw Failure.invalidAssignedID
+        }
+        var rewritten = data
+        rewritten.replaceSubrange(
+            idRange,
+            with: idBytes + Array(repeating: 0, count: idRange.count - idBytes.count)
+        )
+        return rewritten
+    }
+
+    private static func readHeaderID(_ data: Data) -> String? {
+        guard data.count >= idRange.upperBound,
+              Array(data.prefix(4)) == binSignature else { return nil }
+        let field = data[idRange]
+        let end = field.firstIndex(of: 0) ?? field.endIndex
+        guard end > field.startIndex else { return nil }
+        return String(data: field[..<end], encoding: .utf8)
+    }
+
     private static func uniqueNumericID(excluding used: Set<String>) -> String? {
-        // Xiaomi's header accepts a decimal string; use a 10-digit value and check every
-        // candidate instead of assuming randomness alone prevents collisions.
-        for _ in 0..<256 {
+        for _ in 0..<512 {
             let candidate = String(format: "%010u", UInt32.random(in: 1_000_000_000...4_294_967_295))
             if !used.contains(candidate) { return candidate }
         }
         return nil
     }
 
-    private func isSafeStoredFilename(_ filename: String) -> Bool {
+    private static func isSafeStoredFilename(_ filename: String) -> Bool {
         URL(fileURLWithPath: filename).lastPathComponent == filename && filename.hasSuffix(".bin")
     }
 
