@@ -1,6 +1,35 @@
 import CoreBluetooth
 import Foundation
 
+/// Row-level state for one watch-face installation.
+struct WatchFaceUploadProgress: Equatable {
+    enum Stage: Equatable {
+        case checking, preparing, uploading, verifying, activating, completed, failed
+    }
+
+    let id: String
+    var stage: Stage
+    var completedParts: Int
+    var totalParts: Int
+
+    var fraction: Double? {
+        guard totalParts > 0 else { return nil }
+        return min(1, Double(completedParts) / Double(totalParts))
+    }
+
+    var label: String {
+        switch stage {
+        case .checking: return String(localized: "Checking watch…")
+        case .preparing: return String(localized: "Preparing upload…")
+        case .uploading: return String(localized: "Uploading watch face…")
+        case .verifying: return String(localized: "Verifying uploaded file…")
+        case .activating: return String(localized: "Activating watch face…")
+        case .completed: return String(localized: "Installed")
+        case .failed: return String(localized: "Installation failed")
+        }
+    }
+}
+
 /// What a session needs to find and unlock one band.
 struct BandTarget {
     let id: UUID
@@ -282,6 +311,8 @@ final class BandLink: NSObject, ObservableObject {
     @Published private(set) var fileProgress: (done: Int, total: Int)?
     /// The latest watch-face inventory returned by the band.
     @Published private(set) var watchFaces: [WatchFace] = []
+    /// Progress tied to the ID of the library row currently being installed.
+    @Published private(set) var watchFaceUploadProgress: WatchFaceUploadProgress?
 
     private var central: CBCentralManager!
     private var target: BandTarget?
@@ -479,6 +510,13 @@ final class BandLink: NSObject, ObservableObject {
         watchFaceActivationReconciliationPending = false
         watchFaceDeletionPending = false
         watchFacePreflightPending = false
+        if case .watchFaceInstall(let id, _, _) = purpose {
+            watchFaceUploadProgress = WatchFaceUploadProgress(
+                id: id, stage: .checking, completedParts: 0, totalParts: 0
+            )
+        } else {
+            watchFaceUploadProgress = nil
+        }
         if purpose == .watchFaces { watchFaces = [] }
         active = true
         note("— \(purpose.label): \(target.name), \(target.keys.count) key(s)")
@@ -833,6 +871,9 @@ final class BandLink: NSObject, ObservableObject {
         guard isInstallingWatchFace,
               case .watchFaceInstall(let id, let name, let data) = purpose else { return }
         watchFaceUploadID = id
+        watchFaceUploadProgress = WatchFaceUploadProgress(
+            id: id, stage: .preparing, completedParts: 0, totalParts: 0
+        )
         note("→ prepare watch face install: \(name), \(data.count) bytes")
         sendWatchFaceCommand(
             watchFaceProfile?.installCommand(faceID: id, size: data.count) ?? Data(),
@@ -1000,6 +1041,12 @@ final class BandLink: NSObject, ObservableObject {
             do {
                 watchFaceUploadParts = try watchFaceProfile?.parts(file: data, chunkSize: chunkSize, resumePosition: resume) ?? []
                 watchFaceUploadIndex = 0
+                watchFaceUploadProgress = WatchFaceUploadProgress(
+                    id: watchFaceUploadID ?? "",
+                    stage: .uploading,
+                    completedParts: 0,
+                    totalParts: watchFaceUploadParts.count
+                )
                 note("← upload accepted: \(watchFaceUploadParts.count) part(s), \(chunkSize)-byte part size, resume \(resume)")
                 sendNextWatchFaceUploadPart()
             } catch {
@@ -1029,12 +1076,25 @@ final class BandLink: NSObject, ObservableObject {
                 watchFacePreflightPending = false
                 guard let id = watchFaceUploadID else { fail(.notRead); return }
                 if faces.contains(where: { $0.id == id }) {
-                    note("matching watch face ID \(id) is already installed; refusing upload until the user deletes it manually")
+                    note("matching watch face ID \(id) is already installed; refusing upload until the ID conflict is resolved")
                     fail(.notRead)
                 } else {
                     beginWatchFaceUploadPreparation()
                 }
                 return
+            }
+            if isInstallingWatchFace && watchFaceListRefreshPending {
+                guard let id = watchFaceUploadID,
+                      faces.contains(where: { $0.id == id && $0.isActive }) else {
+                    note("watch-face install could not be confirmed by the refreshed inventory")
+                    fail(.watchFaceInstallVerificationFailed)
+                    return
+                }
+                watchFaceUploadProgress = WatchFaceUploadProgress(
+                    id: id, stage: .completed,
+                    completedParts: watchFaceUploadParts.count,
+                    totalParts: watchFaceUploadParts.count
+                )
             }
             if purpose == .watchFaces || watchFaceListRefreshPending {
                 watchFaceListRefreshPending = false
@@ -1112,6 +1172,11 @@ final class BandLink: NSObject, ObservableObject {
             switch code {
             case 2:
                 note("← watch face install result: success (\(resultID)); activating")
+                watchFaceUploadProgress = WatchFaceUploadProgress(
+                    id: resultID, stage: .activating,
+                    completedParts: watchFaceUploadParts.count,
+                    totalParts: watchFaceUploadParts.count
+                )
                 activateImportedWatchFace()
             case 0:
                 note("← watch face install result: verification failed")
@@ -1355,6 +1420,10 @@ final class BandLink: NSObject, ObservableObject {
 
     private func fail(_ error: LinkError) {
         guard active else { return }
+        if var progress = watchFaceUploadProgress, isInstallingWatchFace {
+            progress.stage = .failed
+            watchFaceUploadProgress = progress
+        }
         note("error: \(error.code)")
         if purpose == .hold {
             holdFailed(error)
@@ -1683,6 +1752,12 @@ final class BandLink: NSObject, ObservableObject {
                 }
                 watchFaceUploadTimerToken += 1
                 watchFaceUploadIndex += 1
+                watchFaceUploadProgress = WatchFaceUploadProgress(
+                    id: watchFaceUploadID ?? "",
+                    stage: watchFaceUploadIndex < watchFaceUploadParts.count ? .uploading : .verifying,
+                    completedParts: watchFaceUploadIndex,
+                    totalParts: watchFaceUploadParts.count
+                )
                 if watchFaceUploadIndex < watchFaceUploadParts.count {
                     sendNextWatchFaceUploadPart()
                 } else {
