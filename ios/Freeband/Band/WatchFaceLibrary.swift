@@ -22,6 +22,13 @@ struct WatchFaceLibraryEntry: Codable, Equatable, Identifiable {
     let previewWidth: Int?
     let previewHeight: Int?
     let importedAt: Date
+
+    /// Last BIN content (excluding the ID header) successfully installed by Freeband for this ID.
+    /// The band inventory does not expose a checksum; this is local install history, not a live
+    /// proof that another app has not subsequently replaced the face.
+    var confirmedInstalledID: String?
+    var confirmedInstalledFingerprint: String?
+    var confirmedInstalledAt: Date?
 }
 
 /// Local persistence for original BIN files. The index stores metadata only.
@@ -113,6 +120,26 @@ final class WatchFaceLibraryStore: ObservableObject {
         let digest = Self.sha256(data)
         if let duplicate = entries.first(where: { $0.sha256 == digest }) { return .duplicate(duplicate) }
 
+        // A face already installed by Freeband can be compared with its locally retained BIN.
+        // The ID field is excluded from this fingerprint so a BIN whose only difference is its
+        // assigned ID still matches the known installed content. We cannot make this claim for
+        // faces installed by Mi Fitness or another app because the band does not return their BIN.
+        let incomingFingerprint = Self.contentFingerprint(data)
+        if let sameKnownFace = entries.first(where: {
+            let sharesID = $0.originalID == originalID || $0.installID == originalID ||
+                $0.confirmedInstalledID == originalID
+            return sharesID && $0.confirmedInstalledFingerprint == incomingFingerprint
+        }) {
+            return .duplicate(sameKnownFace)
+        }
+        if let sameLocalFace = entries.first(where: {
+            guard $0.originalID == originalID || $0.installID == originalID else { return false }
+            guard let existingData = try? data(for: $0) else { return false }
+            return Self.contentFingerprint(existingData) == incomingFingerprint
+        }) {
+            return .duplicate(sameLocalFace)
+        }
+
         let usedIDs = Set(entries.flatMap { [$0.originalID, $0.installID] }).union(occupiedIDs)
         let assignedID: String?
         if usedIDs.contains(originalID) {
@@ -137,7 +164,8 @@ final class WatchFaceLibraryStore: ObservableObject {
                 originalName: name, sourceFilename: sourceFilename, storedFilename: storedFilename,
                 modelProfile: profileIdentifier, byteCount: data.count, sha256: digest,
                 faceCount: faceCount, previewOffset: previewOffset, previewWidth: previewWidth,
-                previewHeight: previewHeight, importedAt: Date()
+                previewHeight: previewHeight, importedAt: Date(),
+                confirmedInstalledID: nil, confirmedInstalledFingerprint: nil, confirmedInstalledAt: nil
             )
             var updated = entries
             updated.append(entry)
@@ -176,6 +204,41 @@ final class WatchFaceLibraryStore: ObservableObject {
             data.replaceSubrange(0x28..<0x68, with: idBytes + Array(repeating: 0, count: 0x40 - idBytes.count))
         }
         return data
+    }
+
+    /// Records a successful installation only after the band confirms the uploaded ID is
+    /// active in a refreshed inventory. The fingerprint is calculated from the immutable source.
+    func markInstalled(_ entry: WatchFaceLibraryEntry, installedID: String) throws {
+        guard installedID == entry.installID,
+              let index = entries.firstIndex(where: { $0.recordID == entry.recordID }) else {
+            throw Failure.metadataMismatch
+        }
+        let original = try data(for: entry)
+        var updated = entries
+        updated[index].confirmedInstalledID = installedID
+        updated[index].confirmedInstalledFingerprint = Self.contentFingerprint(original)
+        updated[index].confirmedInstalledAt = Date()
+        try persist(updated)
+        entries = updated
+    }
+
+    /// True only when the currently listed ID matches a BIN previously installed successfully
+    /// through Freeband and the local source still has the same normalized content fingerprint.
+    func isConfirmedInstalled(_ entry: WatchFaceLibraryEntry, installedID: String) -> Bool {
+        guard entry.confirmedInstalledID == installedID,
+              let savedFingerprint = entry.confirmedInstalledFingerprint,
+              let source = try? data(for: entry) else { return false }
+        return savedFingerprint == Self.contentFingerprint(source)
+    }
+
+    /// Normalizes only the fixed-width decimal face-ID header before hashing. All face resources,
+    /// image data, layouts and metadata remain part of the fingerprint.
+    static func contentFingerprint(_ data: Data) -> String {
+        var normalized = data
+        if data.count >= 0x68, Array(data.prefix(4)) == [0x5A, 0xA5, 0x34, 0x12] {
+            normalized.replaceSubrange(0x28..<0x68, with: repeatElement(UInt8(0), count: 0x40))
+        }
+        return sha256(normalized)
     }
 
     func delete(_ entry: WatchFaceLibraryEntry) throws {
