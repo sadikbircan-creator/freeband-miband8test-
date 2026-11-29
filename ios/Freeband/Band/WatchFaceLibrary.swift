@@ -134,7 +134,7 @@ final class WatchFaceLibraryStore: ObservableObject {
         }
         if let sameLocalFace = entries.first(where: {
             guard $0.originalID == originalID || $0.installID == originalID else { return false }
-            guard let existingData = try? data(for: $0) else { return false }
+            guard let existingData = try? self.data(for: $0) else { return false }
             return Self.contentFingerprint(existingData) == incomingFingerprint
         }) {
             return .duplicate(sameLocalFace)
