@@ -57,7 +57,7 @@ jobs:
 
       - name: Verify local watch-face library
         working-directory: ios/tests/watchface-library
-        run: swiftc ../../Freeband/Band/WatchFaceLibrary.swift main.swift -o /tmp/wflib && /tmp/wflib
+        run: swiftc -parse-as-library ../../Freeband/Band/WatchFaceLibrary.swift main.swift -o /tmp/wflib && /tmp/wflib
 
       - name: Build unsigned IPA
         working-directory: ios
