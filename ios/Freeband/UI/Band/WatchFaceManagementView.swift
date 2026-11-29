@@ -274,7 +274,6 @@ struct WatchFaceManagementView: View {
                     throw WatchFaceLibraryStore.Failure.metadataMismatch
                 }
                 let face = try profile.parseFile(data)
-                let report = profile.analyze(face)
                 let preview = MiWatchFacePreview.inspect(data)
                 let previewOffset = readPreviewOffset(data)
                 let filename = url.lastPathComponent
@@ -472,8 +471,9 @@ struct WatchFaceManagementView: View {
                 Spacer()
                 Button {
                     openLibraryEntry(entry)
+                    showingInspector = true
                 } label: {
-                    Label(String(localized: "Preview"), systemImage: "eye")
+                    Label(String(localized: "Inspect BIN"), systemImage: "doc.text.magnifyingglass")
                 }
                 .buttonStyle(.bordered)
                 Button(role: .destructive) {
