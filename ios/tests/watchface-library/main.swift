@@ -32,6 +32,8 @@ struct WatchFaceLibraryTests {
         precondition(added.byteCount == original.count)
         precondition(added.sha256 == WatchFaceLibraryStore.sha256(original))
         precondition(added.modelProfile == "xiaomi-smart-band-8")
+        try store.markInstalled(added, installedID: added.installID)
+        precondition(store.isConfirmedInstalled(added, installedID: added.installID))
 
         let duplicate = try store.importFace(
             originalID: "123456", name: "Example", data: original, faceCount: 2,
@@ -62,6 +64,27 @@ struct WatchFaceLibraryTests {
         precondition(installBytes[0xA7] == changed[0xA7], "Only the ID header may change in the install copy")
         let sourceAfterInstallCopy = try store.data(for: collisionEntry)
         precondition(sourceAfterInstallCopy == changed, "Creating an install copy must not mutate the saved original")
+
+        // After Freeband confirms installation, a BIN with the same face content and the assigned
+        // on-band ID must resolve to the existing library record, not create another random ID.
+        try store.markInstalled(collisionEntry, installedID: collisionEntry.installID)
+        let sameFaceWithInstalledID = makeBIN(id: collisionEntry.installID, marker: 0x31)
+        precondition(
+            WatchFaceLibraryStore.contentFingerprint(sameFaceWithInstalledID) ==
+                WatchFaceLibraryStore.contentFingerprint(changed),
+            "The content fingerprint must ignore the fixed-width ID field only"
+        )
+        let knownInstalled = try store.importFace(
+            originalID: collisionEntry.installID, name: "Different file name",
+            data: sameFaceWithInstalledID, faceCount: 2,
+            sourceFilename: "same-content-new-id.bin", previewOffset: nil, previewWidth: nil,
+            previewHeight: nil, occupiedIDs: [collisionEntry.installID]
+        )
+        guard case .duplicate(let knownEntry) = knownInstalled else {
+            fatalError("A known identical installed face should reuse its library record")
+        }
+        precondition(knownEntry.recordID == collisionEntry.recordID)
+        precondition(store.isConfirmedInstalled(knownEntry, installedID: collisionEntry.installID))
 
         // A collision with the watch's current inventory is also resolved.
         let third = makeBIN(id: "777", marker: 0x32)
