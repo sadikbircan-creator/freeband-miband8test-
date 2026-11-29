@@ -28,6 +28,7 @@ struct WatchFaceLibraryTests {
 
         let original = makeBIN(id: "123456", marker: 0x30)
         let store = WatchFaceLibraryStore(directoryURL: root)
+        precondition(!store.hasIDCollision(originalID: "123456", data: original))
 
         // A free source ID is retained in the BIN and in the library entry.
         let first = try store.importFace(
@@ -55,6 +56,7 @@ struct WatchFaceLibraryTests {
         // Different content with the same source ID receives a unique ID at import time.
         // The file on disk already contains that ID; installData is byte-identical.
         let changed = makeBIN(id: "123456", marker: 0x31)
+        precondition(store.hasIDCollision(originalID: "123456", data: changed))
         let collision = try store.importFace(
             originalID: "123456", name: "Different face", data: changed, faceCount: 2,
             sourceFilename: "different.bin", previewOffset: nil, previewWidth: nil, previewHeight: nil
@@ -73,6 +75,11 @@ struct WatchFaceLibraryTests {
 
         // Same content under its assigned ID resolves to the existing library file.
         let sameFaceWithAssignedID = makeBIN(id: collisionEntry.installID, marker: 0x31)
+        precondition(!store.hasIDCollision(
+            originalID: collisionEntry.installID,
+            data: sameFaceWithAssignedID,
+            occupiedIDs: [collisionEntry.installID]
+        ))
         let knownContent = try store.importFace(
             originalID: collisionEntry.installID, name: "Same face with new filename",
             data: sameFaceWithAssignedID, faceCount: 2,
@@ -86,6 +93,7 @@ struct WatchFaceLibraryTests {
 
         // A collision with a face already on the band is also rewritten before it is saved.
         let third = makeBIN(id: "777", marker: 0x32)
+        precondition(store.hasIDCollision(originalID: "777", data: third, occupiedIDs: ["777"]))
         let withInstalledCollision = try store.importFace(
             originalID: "777", name: "Installed ID collision", data: third, faceCount: 2,
             sourceFilename: "installed-collision.bin", previewOffset: nil, previewWidth: nil,
