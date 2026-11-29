@@ -11,6 +11,86 @@
         }
       }
     },
+    "–": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "–"
+          }
+        }
+      }
+    },
+    "“Find my band with Freeband”": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Freeband ile bandımı bul”"
+          }
+        }
+      }
+    },
+    "“Send a message to my band with Freeband”": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Freeband ile bandıma mesaj gönder”"
+          }
+        }
+      }
+    },
+    "“Sync my band with Freeband”": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Freeband ile bandımı senkronize et”"
+          }
+        }
+      }
+    },
+    "%@ · %lld": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$lld"
+          }
+        }
+      }
+    },
+    "%@ · %lld/%lld · %lld": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$lld/%3$lld · %4$lld"
+          }
+        }
+      }
+    },
+    "%@ /km": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ /km"
+          }
+        }
+      }
+    },
+    "%@ /mi": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ /mil"
+          }
+        }
+      }
+    },
     "%@ %@": {
       "localizations": {
         "tr": {
@@ -21,12 +101,52 @@
         }
       }
     },
+    "%@ a day on average, against a need of %@.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günde ortalama %1$@, ihtiyaç %2$@"
+          }
+        }
+      }
+    },
+    "%@ a day on average, was %@.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günde ortalama %1$@, önceki %2$@"
+          }
+        }
+      }
+    },
     "%@ above usual": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Normalden %@ yüksek"
+          }
+        }
+      }
+    },
+    "%@ against a need of %@.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, ihtiyaç %2$@"
+          }
+        }
+      }
+    },
+    "%@ awake in bed; %@ of the time in bed was sleep.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yatakta %1$@ uyanık; yatakta geçen sürenin %2$@ kadarı uyku."
           }
         }
       }
@@ -112,6 +232,16 @@
         }
       }
     },
+    "%@ less than you need over the last %lld nights.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son %2$lld gecede ihtiyacından %1$@ az uyudun."
+          }
+        }
+      }
+    },
     "%@ min awake": {
       "localizations": {
         "tr": {
@@ -142,6 +272,16 @@
         }
       }
     },
+    "%@ ms on average, was %@ ms.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ortalama %1$@ ms, önceki %2$@ ms."
+          }
+        }
+      }
+    },
     "%@ night, %@": {
       "comment": "Sleep night title: weekday, then date",
       "localizations": {
@@ -164,12 +304,42 @@
         }
       }
     },
+    "%@ on average, was %@.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ortalama %1$@, önceki %2$@."
+          }
+        }
+      }
+    },
+    "%@ over": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ fazla"
+          }
+        }
+      }
+    },
     "%@ readings on this phone. Parsing again rebuilds sleep, minutes and scores from the stored raw files.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Bu telefonda %@ ölçüm var. Yeniden çözmek; uykuyu, dakika verisini ve skorları saklanan ham dosyalardan baştan kurar."
+          }
+        }
+      }
+    },
+    "%@ short": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ eksik"
           }
         }
       }
@@ -184,22 +354,22 @@
         }
       }
     },
-    "%@ · %lld": {
+    "%@ together, %@ of the night.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ · %2$lld"
+            "value": "Birlikte %1$@, gecenin %2$@ kadarı."
           }
         }
       }
     },
-    "%@ · %lld/%lld · %lld": {
+    "%@ with the day's naps, against a need of %@.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ · %2$lld/%3$lld · %4$lld"
+            "value": "Günün şekerlemeleriyle %1$@, ihtiyaç %2$@"
           }
         }
       }
@@ -210,6 +380,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%@, your normal is %@.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, normalin %2$@."
+          }
+        }
+      }
+    },
+    "%@, your normal is %@. %lld days in a row.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, normalin %2$@. %3$lld gündür böyle."
           }
         }
       }
@@ -285,6 +475,16 @@
         }
       }
     },
+    "%lld bytes · %lld styles": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld bayt · %2$lld stil"
+          }
+        }
+      }
+    },
     "%lld keys found; Freeband picks the one that works": {
       "localizations": {
         "tr": {
@@ -306,6 +506,46 @@
         }
       }
     },
+    "%lld ms": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ms"
+          }
+        }
+      }
+    },
+    "%lld ms, your normal is %lld ms.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld ms, normalin %2$lld ms."
+          }
+        }
+      }
+    },
+    "%lld ms, your normal is %lld ms. %lld nights in a row.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld ms, normalin %2$lld ms. %3$lld gecedir böyle."
+          }
+        }
+      }
+    },
+    "%lld of %lld days": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$lld günün %1$lld'i"
+          }
+        }
+      }
+    },
     "%lld of %lld files received. The rest come with the next sync.": {
       "comment": "Partial sync",
       "localizations": {
@@ -317,12 +557,42 @@
         }
       }
     },
+    "%lld of %lld upload parts acknowledged": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld / %2$lld yükleme parçası onaylandı"
+          }
+        }
+      }
+    },
+    "%lld spm": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld adım/dk"
+          }
+        }
+      }
+    },
     "%lld to %lld beats per minute": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Dakikada %1$lld ile %2$lld atım"
+          }
+        }
+      }
+    },
+    "%lld–%lld bpm": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld–%2$lld bpm"
           }
         }
       }
@@ -358,12 +628,42 @@
         }
       }
     },
-    "%lld–%lld bpm": {
+    "± %@ min": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld–%2$lld bpm"
+            "value": "± %@ dk"
+          }
+        }
+      }
+    },
+    "±%@ min": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "±%@ dk"
+          }
+        }
+      }
+    },
+    "≈ %@ ms": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "≈ %@ ms"
+          }
+        }
+      }
+    },
+    "122 × 310 Band 8 editor reference": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Band 8 düzenleyicisinin 122 × 310 referansı"
           }
         }
       }
@@ -501,6 +801,16 @@
         }
       }
     },
+    "A different BIN with ID %@ is already saved. The existing library file was kept and this file was not imported. Assigning a new ID is disabled until a safe BIN rewrite is verified.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kimliğine sahip farklı bir BIN zaten kayıtlı. Mevcut kütüphane dosyası korundu ve yeni dosya içe aktarılmadı. Güvenli BIN yeniden yazımı doğrulanana kadar yeni kimlik atama kapalıdır."
+          }
+        }
+      }
+    },
     "A fair night": {
       "localizations": {
         "tr": {
@@ -521,6 +831,16 @@
         }
       }
     },
+    "A restless night": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huzursuz bir gece"
+          }
+        }
+      }
+    },
     "A rough night": {
       "localizations": {
         "tr": {
@@ -531,22 +851,22 @@
         }
       }
     },
-    "API key": {
+    "A tested watch-face profile is not available for this band yet.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "API anahtarı"
+            "value": "Bu bileklik için henüz doğrulanmış bir kadran profili bulunmuyor."
           }
         }
       }
     },
-    "API key saved.": {
+    "A watch face with this ID is already installed": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "API anahtarı kaydedildi."
+            "value": "Saatte bu kimliğe sahip bir kadran zaten yüklü."
           }
         }
       }
@@ -581,12 +901,42 @@
         }
       }
     },
+    "Above your range": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aralığının üstünde"
+          }
+        }
+      }
+    },
     "Action sheet": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Eylem sayfası"
+          }
+        }
+      }
+    },
+    "Active": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etkin"
+          }
+        }
+      }
+    },
+    "Active calories": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktif kalori"
           }
         }
       }
@@ -607,6 +957,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bant ekle"
+          }
+        }
+      }
+    },
+    "Add BIN to watch-face library": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BIN dosyasını kadran kütüphanesine ekle"
           }
         }
       }
@@ -647,6 +1007,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bandını, Mi Fitness'ın bu telefonda sakladığı anahtarla ekle."
+          }
+        }
+      }
+    },
+    "Add your birth year": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğum yılını ekle"
+          }
+        }
+      }
+    },
+    "Added to the library.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadran kütüphaneye eklendi."
+          }
+        }
+      }
+    },
+    "Aerobic effect": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aerobik etki"
+          }
+        }
+      }
+    },
+    "After a night is synced, Freeband writes its summary to the band, so the band's own sleep screen fills in.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir gece senkronlanınca Freeband özetini banda yazar; bandın kendi uyku ekranı böylece dolar."
           }
         }
       }
@@ -721,6 +1121,16 @@
         }
       }
     },
+    "All day": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm gün"
+          }
+        }
+      }
+    },
     "All out": {
       "comment": "Strain band word",
       "localizations": {
@@ -752,12 +1162,133 @@
         }
       }
     },
+    "Anaerobic effect": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anaerobik etki"
+          }
+        }
+      }
+    },
+    "API key": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API anahtarı"
+          }
+        }
+      }
+    },
+    "API key saved.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API anahtarı kaydedildi."
+          }
+        }
+      }
+    },
     "Appearance": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Görünüm"
+          }
+        }
+      }
+    },
+    "appearance.dark": {
+      "comment": "Appearance option",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dark"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koyu"
+          }
+        }
+      }
+    },
+    "appearance.light": {
+      "comment": "Appearance option",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık"
+          }
+        }
+      }
+    },
+    "appearance.system": {
+      "comment": "Appearance option",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem"
+          }
+        }
+      }
+    },
+    "Ask": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sor"
+          }
+        }
+      }
+    },
+    "Ask the band how it pairs": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banda nasıl eşleştiğini sor"
+          }
+        }
+      }
+    },
+    "Ask the band how it pairs?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banda nasıl eşleştiği sorulsun mu?"
+          }
+        }
+      }
+    },
+    "Assign a new ID and install": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni kimlik atayıp yükle"
           }
         }
       }
@@ -792,12 +1323,72 @@
         }
       }
     },
+    "Average cadence": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ortalama kadans"
+          }
+        }
+      }
+    },
+    "Average pace": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ortalama tempo"
+          }
+        }
+      }
+    },
+    "Average speed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ortalama hız"
+          }
+        }
+      }
+    },
+    "avg": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ort."
+          }
+        }
+      }
+    },
     "Avg": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Ort."
+          }
+        }
+      }
+    },
+    "avg · %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ort. · %@"
+          }
+        }
+      }
+    },
+    "avg %@ · min %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ort. %1$@ · min. %2$@"
           }
         }
       }
@@ -903,6 +1494,76 @@
         }
       }
     },
+    "Battery, about %@ left": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pil, yaklaşık %@ kaldı"
+          }
+        }
+      }
+    },
+    "Bed and wake time each night": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her gecenin yatış ve kalkış saati"
+          }
+        }
+      }
+    },
+    "Bed and wake times shift by about %@ min from night to night.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yatış ve kalkış saatleri geceden geceye yaklaşık %@ dk oynuyor."
+          }
+        }
+      }
+    },
+    "Bed and wake times stay within about %@ min.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yatış ve kalkış saatleri yaklaşık %@ dk içinde kalıyor."
+          }
+        }
+      }
+    },
+    "Below your range": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aralığının altında"
+          }
+        }
+      }
+    },
+    "Best pace": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En iyi tempo"
+          }
+        }
+      }
+    },
+    "BIN files are stored on this iPhone. Original file bytes are preserved; the library does not read face images back from the band.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BIN dosyaları bu iPhone'da saklanır. Orijinal dosya baytları değiştirilmez; kütüphane kadran görsellerini bileklikten geri okuyamaz."
+          }
+        }
+      }
+    },
     "Birth year": {
       "localizations": {
         "tr": {
@@ -929,16 +1590,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kan oksijeni, %"
-          }
-        }
-      }
-    },
-    "Bluetooth LE is unavailable": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bluetooth LE kullanılamıyor"
           }
         }
       }
@@ -983,6 +1634,36 @@
         }
       }
     },
+    "Bluetooth LE is unavailable": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth LE kullanılamıyor"
+          }
+        }
+      }
+    },
+    "bpm": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bpm"
+          }
+        }
+      }
+    },
+    "bpm · Live · 1:34 left": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bpm · Canlı · 1:34 kaldı"
+          }
+        }
+      }
+    },
     "Browse › On My iPhone › Mi Fitness.": {
       "localizations": {
         "tr": {
@@ -999,6 +1680,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saat saat"
+          }
+        }
+      }
+    },
+    "bytes": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bayt"
           }
         }
       }
@@ -1073,6 +1764,16 @@
         }
       }
     },
+    "Choose .bin watch-face file": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ".bin kadran dosyası seç"
+          }
+        }
+      }
+    },
     "Choose another folder": {
       "localizations": {
         "tr": {
@@ -1093,12 +1794,32 @@
         }
       }
     },
+    "Clear the band after sync": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senkrondan sonra bandı temizle"
+          }
+        }
+      }
+    },
     "Close": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Kapat"
+          }
+        }
+      }
+    },
+    "Close Mi Fitness before managing watch faces. Only faces the band marks as deletable can be deleted, and active faces cannot be deleted.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadranları yönetmeden önce Mi Fitness'ı kapatın. Yalnızca bilekliğin silinebilir olarak işaretlediği etkin olmayan kadranlar silinebilir."
           }
         }
       }
@@ -1193,6 +1914,26 @@
         }
       }
     },
+    "Connection": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı"
+          }
+        }
+      }
+    },
+    "Connection and data": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı ve veri"
+          }
+        }
+      }
+    },
     "Continue": {
       "localizations": {
         "tr": {
@@ -1264,6 +2005,16 @@
         }
       }
     },
+    "Couldn't open watch-face file": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadran dosyası açılamadı"
+          }
+        }
+      }
+    },
     "Couldn't read manifest.sqlite: %@": {
       "localizations": {
         "tr": {
@@ -1284,6 +2035,16 @@
         }
       }
     },
+    "Couldn't read the settings. Close Mi Fitness, keep the band close and try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar okunamadı. Mi Fitness'ı kapat, bandı yakın tut ve tekrar dene."
+          }
+        }
+      }
+    },
     "Couldn't understand the server's answer.": {
       "localizations": {
         "tr": {
@@ -1300,6 +2061,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rapor yazılamadı: %@"
+          }
+        }
+      }
+    },
+    "Daily averages, against the %lld days before": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günlük ortalamalar, önceki %lld güne göre"
           }
         }
       }
@@ -1356,6 +2127,26 @@
         }
       }
     },
+    "Days were easier": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günler daha hafifti"
+          }
+        }
+      }
+    },
+    "Days were harder": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günler daha yoğundu"
+          }
+        }
+      }
+    },
     "Deep": {
       "comment": "Sleep stage",
       "localizations": {
@@ -1373,6 +2164,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Derin uyku"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sil"
           }
         }
       }
@@ -1397,12 +2198,102 @@
         }
       }
     },
+    "Delete from band": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bileklikten sil"
+          }
+        }
+      }
+    },
+    "Delete matching face to continue": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devam etmek için aynı kimlikli kadranı silin"
+          }
+        }
+      }
+    },
+    "Delete saved file": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedilmiş dosyayı sil"
+          }
+        }
+      }
+    },
+    "Delete the matching watch face from the band before installing this file. If it is active, activate another face first. Freeband will not delete it automatically.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dosyayı yüklemeden önce aynı kimliğe sahip kadranı saatten silin. Kadran etkinse önce başka bir kadranı etkinleştirin. Freeband mevcut kadranı otomatik olarak silmez."
+          }
+        }
+      }
+    },
+    "Delete this saved watch-face file?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kayıtlı kadran dosyası silinsin mi?"
+          }
+        }
+      }
+    },
+    "Delete this watch face?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kadran silinsin mi?"
+          }
+        }
+      }
+    },
+    "Delete watch face": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadranı sil"
+          }
+        }
+      }
+    },
     "Delete webhook": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Webhook'u sil"
+          }
+        }
+      }
+    },
+    "Demo data": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo veri"
+          }
+        }
+      }
+    },
+    "Demo data. Nothing here comes from a band.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo veri. Buradakilerin hiçbiri banttan gelmiyor."
           }
         }
       }
@@ -1427,12 +2318,33 @@
         }
       }
     },
+    "Distance": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesafe"
+          }
+        }
+      }
+    },
     "Don't reset the band or remove it from Mi Fitness. Its key would change and Freeband couldn't connect.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Bandı sıfırlama ve Mi Fitness'tan kaldırma. Anahtarı değişir ve Freeband bağlanamaz."
+          }
+        }
+      }
+    },
+    "down %@": {
+      "comment": "Metric delta, e.g. down 2",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ düştü"
           }
         }
       }
@@ -1457,6 +2369,16 @@
         }
       }
     },
+    "During sleep": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uykuda"
+          }
+        }
+      }
+    },
     "Each input is measured in standard deviations from that normal. Your normal scores 60; each step better adds 20 and each step worse takes 20, from 0 to 100.": {
       "localizations": {
         "tr": {
@@ -1477,12 +2399,42 @@
         }
       }
     },
+    "Each point is five minutes. The night's value is the middle one of the shaded second half, when the body is most settled.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her nokta beş dakikadır. Gecenin değeri, vücudun en sakin olduğu gölgeli ikinci yarının ortanca değeridir."
+          }
+        }
+      }
+    },
     "Efficiency": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Verimlilik"
+          }
+        }
+      }
+    },
+    "Elliptical": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliptik"
+          }
+        }
+      }
+    },
+    "Embedded preview size": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gömülü önizleme boyutu"
           }
         }
       }
@@ -1513,6 +2465,56 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bütün girdiler mevcuttu."
+          }
+        }
+      }
+    },
+    "Every metric": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm ölçümler"
+          }
+        }
+      }
+    },
+    "Every minute gives Strain and resting heart rate the most to work with, and uses the most battery.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dakikada bir ölçüm, Yük ve dinlenik nabız için en çok veriyi sağlar ve en çok pili harcar."
+          }
+        }
+      }
+    },
+    "everything is close to your normal": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "her şey normaline yakın"
+          }
+        }
+      }
+    },
+    "Exit demo": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demodan çık"
+          }
+        }
+      }
+    },
+    "Experimental. After a night is synced, Freeband sends its summary to the band, as Mi Fitness does to fill the band's own sleep screen. Not tried on a band yet.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deneysel. Bir gece senkronlanınca Freeband özetini banda gönderir; Mi Fitness bandın uyku ekranını böyle dolduruyor. Bantta henüz denenmedi."
           }
         }
       }
@@ -1568,6 +2570,16 @@
         }
       }
     },
+    "Files with a recognized Xiaomi watch-face signature and ID can be imported. Compatibility warnings are advisory and do not block installation. Keep the band charged and close Mi Fitness during installation.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xiaomi kadran imzası ve kimliği tanınan dosyalar içe aktarılabilir. Uyumluluk uyarıları bilgilendirme amaçlıdır ve yüklemeyi engellemez. Yükleme sırasında bandın şarjlı olduğundan emin olun ve Mi Fitness'ı kapatın."
+          }
+        }
+      }
+    },
     "Find": {
       "localizations": {
         "tr": {
@@ -1578,22 +2590,22 @@
         }
       }
     },
-    "Find Phone": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Telefonu bul"
-          }
-        }
-      }
-    },
     "Find band": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Bandı bul"
+          }
+        }
+      }
+    },
+    "Find Phone": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefonu bul"
           }
         }
       }
@@ -1658,12 +2670,32 @@
         }
       }
     },
+    "Free training": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serbest antrenman"
+          }
+        }
+      }
+    },
     "Freeband can't use Bluetooth. Allow it in Settings › Freeband.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Freeband Bluetooth'u kullanamıyor. Ayarlar › Freeband'den izin ver."
+          }
+        }
+      }
+    },
+    "Freeband could not decode the embedded preview. The BIN may still be usable.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freeband gömülü önizlemeyi çözemedi. BIN dosyası yine de kullanılabilir olabilir."
           }
         }
       }
@@ -1684,6 +2716,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Freeband bağımsız bir projedir ve Xiaomi ile bağlantılı değildir. Xiaomi, Mi Band ve Mi Fitness, Xiaomi Inc.'in markalarıdır."
+          }
+        }
+      }
+    },
+    "Freeband sends the first step of pairing and stops. The answer shows in the log. On a band that is already paired this has not been tried: it should only be refused, but the band may show a pairing screen.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freeband eşleşmenin ilk adımını gönderir ve durur. Cevap günlükte görünür. Zaten eşli bir bantta bu denenmedi: yalnızca reddedilmesi beklenir, ama bant bir eşleşme ekranı gösterebilir."
           }
         }
       }
@@ -1789,6 +2831,16 @@
         }
       }
     },
+    "Hard days, low recovery": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yoğun günler, düşük toparlanma"
+          }
+        }
+      }
+    },
     "Hardest hour: %@": {
       "localizations": {
         "tr": {
@@ -1805,6 +2857,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Donanım"
+          }
+        }
+      }
+    },
+    "Health monitor": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağlık monitörü"
           }
         }
       }
@@ -1839,6 +2901,26 @@
         }
       }
     },
+    "Heart rate during sleep": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uykuda nabız"
+          }
+        }
+      }
+    },
+    "Heart rate stayed up": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nabız yüksek kaldı"
+          }
+        }
+      }
+    },
     "Heart rate variability": {
       "localizations": {
         "tr": {
@@ -1855,6 +2937,66 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nabız değişkenliği yaklaşıktır: bant atımları 10 ms hassasiyetle bildiriyor."
+          }
+        }
+      }
+    },
+    "heart rate variability is down": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nabız değişkenliği düşmüş"
+          }
+        }
+      }
+    },
+    "Heart rate variability is down": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nabız değişkenliği azaldı"
+          }
+        }
+      }
+    },
+    "heart rate variability is up": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nabız değişkenliği yükselmiş"
+          }
+        }
+      }
+    },
+    "Heart rate variability is up": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nabız değişkenliği arttı"
+          }
+        }
+      }
+    },
+    "Heart rate variability through the night": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gece boyunca nabız değişkenliği"
+          }
+        }
+      }
+    },
+    "Heart rate variability, ms": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nabız değişkenliği, ms"
           }
         }
       }
@@ -1990,12 +3132,62 @@
         }
       }
     },
+    "Highest cadence": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En yüksek kadans"
+          }
+        }
+      }
+    },
+    "HIIT": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HIIT"
+          }
+        }
+      }
+    },
+    "Hike": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğa yürüyüşü"
+          }
+        }
+      }
+    },
     "Hour": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Saat"
+          }
+        }
+      }
+    },
+    "hours": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "saat"
+          }
+        }
+      }
+    },
+    "Hours slept each night, against the need": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her gece uyunan saat, ihtiyaca göre"
           }
         }
       }
@@ -2016,6 +3208,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nasıl hesaplanır"
+          }
+        }
+      }
+    },
+    "HRV": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HRV"
+          }
+        }
+      }
+    },
+    "HRV is low": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HRV düşük"
+          }
+        }
+      }
+    },
+    "https://": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "https://"
           }
         }
       }
@@ -2050,6 +3272,26 @@
         }
       }
     },
+    "ID collision resolved. The library BIN was saved with its new ID.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kimlik çakışması giderildi. BIN dosyası yeni kimliğiyle kütüphaneye kaydedildi."
+          }
+        }
+      }
+    },
+    "ID: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kimlik: %@"
+          }
+        }
+      }
+    },
     "Idle": {
       "localizations": {
         "tr": {
@@ -2080,12 +3322,162 @@
         }
       }
     },
+    "Import a watch face": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadran içe aktar"
+          }
+        }
+      }
+    },
+    "Imported watch face": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İçe aktarılan kadran"
+          }
+        }
+      }
+    },
+    "In library": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kütüphanede"
+          }
+        }
+      }
+    },
     "In progress": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Sürüyor"
+          }
+        }
+      }
+    },
+    "In your range": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aralığında"
+          }
+        }
+      }
+    },
+    "Indoor fitness": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapalı alan fitness"
+          }
+        }
+      }
+    },
+    "Indoor ride": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapalı alan bisikleti"
+          }
+        }
+      }
+    },
+    "Indoor walk": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapalı alan yürüyüşü"
+          }
+        }
+      }
+    },
+    "Inspect BIN": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BIN dosyasını incele"
+          }
+        }
+      }
+    },
+    "Install": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yükle"
+          }
+        }
+      }
+    },
+    "Install and activate": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yükle ve etkinleştir"
+          }
+        }
+      }
+    },
+    "Install on band": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilekliğe yükle"
+          }
+        }
+      }
+    },
+    "Install this watch face?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kadran yüklensin mi?"
+          }
+        }
+      }
+    },
+    "Installed on band": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bileklikte yüklü"
+          }
+        }
+      }
+    },
+    "Installed on the band": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saatte yüklü kadranlar"
+          }
+        }
+      }
+    },
+    "Installing watch face…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadran yükleniyor…"
           }
         }
       }
@@ -2120,6 +3512,76 @@
         }
       }
     },
+    "It did not fall from the evening before bed; a fall of 10% or more is usual.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yatmadan önceki akşama göre düşmedi; %10 ve üstü düşüş olağandır."
+          }
+        }
+      }
+    },
+    "It fell %@ from the evening before bed; a fall of 10%% or more is usual.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yatmadan önceki akşama göre %@ düştü; %%10 ve üstü düşüş olağandır."
+          }
+        }
+      }
+    },
+    "it kept your usual schedule": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "her zamanki saatine uydu"
+          }
+        }
+      }
+    },
+    "it started off your usual schedule": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "her zamanki saatinden kaydı"
+          }
+        }
+      }
+    },
+    "it was long enough": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yeterince uzundu"
+          }
+        }
+      }
+    },
+    "it was restful": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dinlendiriciydi"
+          }
+        }
+      }
+    },
+    "it was short": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kısa sürdü"
+          }
+        }
+      }
+    },
     "Join": {
       "localizations": {
         "tr": {
@@ -2136,6 +3598,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Web erişimine katıl"
+          }
+        }
+      }
+    },
+    "kcal": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kcal"
           }
         }
       }
@@ -2176,6 +3648,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dil"
+          }
+        }
+      }
+    },
+    "Last %lld days": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son %lld gün"
+          }
+        }
+      }
+    },
+    "Last %lld nights": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son %lld gece"
           }
         }
       }
@@ -2230,6 +3722,46 @@
         }
       }
     },
+    "Learning your range: %lld of %lld days": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aralığın öğreniliyor: %2$lld günün %1$lld'i"
+          }
+        }
+      }
+    },
+    "Less sleep than before": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öncekinden daha az uyku"
+          }
+        }
+      }
+    },
+    "Lets %@ find this phone and sync on its own. Mi Fitness can't connect while it's on.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ bu telefonu bulabilir ve kendiliğinden senkron olur. Açıkken Mi Fitness bağlanamaz."
+          }
+        }
+      }
+    },
+    "Library faces show a preview. Band-only faces are unknown and have no preview. A face is linked only after Freeband installs that exact library item in the current app session; equal IDs alone do not count.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kütüphanedeki kadranlar önizlemeleriyle gösterilir. Yalnızca bileklikte bulunan kadranlar bilinmeyen olarak listelenir ve önizlemeleri yoktur. Bir kadran, Freeband aynı kütüphane kaydını bu uygulama oturumunda yükledikten sonra eşleştirilir; kimliklerin aynı olması tek başına eşleşme kanıtı değildir."
+          }
+        }
+      }
+    },
     "Light": {
       "comment": "Sleep stage / Strain band word",
       "localizations": {
@@ -2251,6 +3783,16 @@
         }
       }
     },
+    "Little deep and REM sleep": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az derin ve REM uykusu"
+          }
+        }
+      }
+    },
     "Live": {
       "localizations": {
         "tr": {
@@ -2261,12 +3803,13 @@
         }
       }
     },
-    "Live HR": {
+    "Live · %@ left": {
+      "comment": "Live HR status with time left",
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Canlı nabız"
+            "value": "Canlı · %@ kaldı"
           }
         }
       }
@@ -2291,23 +3834,22 @@
         }
       }
     },
+    "Live HR": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canlı nabız"
+          }
+        }
+      }
+    },
     "Live sheet": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Canlı sayfa"
-          }
-        }
-      }
-    },
-    "Live · %@ left": {
-      "comment": "Live HR status with time left",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Canlı · %@ kaldı"
           }
         }
       }
@@ -2338,6 +3880,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saatlik yük; uzun çubuk daha yoğun efor demek."
+          }
+        }
+      }
+    },
+    "Loading watch faces…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadranlar yükleniyor…"
           }
         }
       }
@@ -2389,6 +3941,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "En düşük nabız"
+          }
+        }
+      }
+    },
+    "Lowest resting heart rate in two weeks": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İki haftanın en düşük dinlenik nabzı"
           }
         }
       }
@@ -2484,12 +4046,52 @@
         }
       }
     },
+    "min": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dk"
+          }
+        }
+      }
+    },
     "Min": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Min."
+          }
+        }
+      }
+    },
+    "min %@ · avg %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "min. %1$@ · ort. %2$@"
+          }
+        }
+      }
+    },
+    "Minutes a day": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günde dakika"
+          }
+        }
+      }
+    },
+    "Minutes in each heart-rate zone by day": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günlere göre her nabız bölgesindeki dakika"
           }
         }
       }
@@ -2555,12 +4157,72 @@
         }
       }
     },
+    "More sleep than before": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öncekinden daha çok uyku"
+          }
+        }
+      }
+    },
+    "Moving": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hareket"
+          }
+        }
+      }
+    },
+    "Nap": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şekerleme"
+          }
+        }
+      }
+    },
+    "Napped": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şekerleme"
+          }
+        }
+      }
+    },
     "Naps": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Şekerlemeler"
+          }
+        }
+      }
+    },
+    "Need %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İhtiyaç %@"
+          }
+        }
+      }
+    },
+    "Needed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İhtiyaç"
           }
         }
       }
@@ -2575,22 +4237,22 @@
         }
       }
     },
-    "New API key created. The old one no longer works.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yeni API anahtarı oluşturuldu. Eskisi artık çalışmıyor."
-          }
-        }
-      }
-    },
     "New address": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Yeni adres"
+          }
+        }
+      }
+    },
+    "New API key created. The old one no longer works.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni API anahtarı oluşturuldu. Eskisi artık çalışmıyor."
           }
         }
       }
@@ -2615,12 +4277,12 @@
         }
       }
     },
-    "No VirtualDevice_registerList/manifest.sqlite in the chosen folder.": {
+    "No band at hand? See every screen with 30 days of made-up data. Your real data isn't touched.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seçilen klasörde VirtualDevice_registerList/manifest.sqlite yok."
+            "value": "Bant yanında değil mi? Uydurma 30 günlük veriyle bütün ekranları gör. Gerçek verine dokunulmaz."
           }
         }
       }
@@ -2631,6 +4293,27 @@
           "stringUnit": {
             "state": "translated",
             "value": "Henüz bant yok"
+          }
+        }
+      }
+    },
+    "no change": {
+      "comment": "Metric delta",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "değişiklik yok"
+          }
+        }
+      }
+    },
+    "No change": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değişim yok"
           }
         }
       }
@@ -2755,6 +4438,16 @@
         }
       }
     },
+    "No nights in these days yet.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu günlerde henüz gece yok."
+          }
+        }
+      }
+    },
     "No nights yet": {
       "localizations": {
         "tr": {
@@ -2765,12 +4458,32 @@
         }
       }
     },
+    "No reading today": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün ölçüm yok"
+          }
+        }
+      }
+    },
     "No report yet. After a sync, every file and its sanity checks show up here.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Henüz rapor yok. Senkrondan sonra her dosya ve makullük kontrolleri burada görünür."
+          }
+        }
+      }
+    },
+    "No saved watch faces yet.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz kaydedilmiş kadran yok."
           }
         }
       }
@@ -2815,6 +4528,56 @@
         }
       }
     },
+    "No strain or recovery in these days yet.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu günlerde henüz yük ya da toparlanma yok."
+          }
+        }
+      }
+    },
+    "No time in heart-rate zones in these days yet.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu günlerde henüz nabız bölgesinde geçen süre yok."
+          }
+        }
+      }
+    },
+    "No VirtualDevice_registerList/manifest.sqlite in the chosen folder.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçilen klasörde VirtualDevice_registerList/manifest.sqlite yok."
+          }
+        }
+      }
+    },
+    "No watch faces found": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadran bulunamadı"
+          }
+        }
+      }
+    },
+    "No watch faces installed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüklü kadran bulunamadı"
+          }
+        }
+      }
+    },
     "None": {
       "localizations": {
         "tr": {
@@ -2825,12 +4588,42 @@
         }
       }
     },
+    "normal and AOD styles": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "normal ve AOD stilleri"
+          }
+        }
+      }
+    },
+    "Not available with demo data.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo veriyle kullanılamaz."
+          }
+        }
+      }
+    },
     "Not counted": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Hesaba katılmadı"
+          }
+        }
+      }
+    },
+    "Not linked to band": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bileklikle eşleştirilmedi"
           }
         }
       }
@@ -2885,6 +4678,16 @@
         }
       }
     },
+    "Nothing recorded in these days yet.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu günlerde henüz kayıt yok."
+          }
+        }
+      }
+    },
     "Notify": {
       "localizations": {
         "tr": {
@@ -2895,12 +4698,42 @@
         }
       }
     },
+    "of awake minutes": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "uyanık dakikaların"
+          }
+        }
+      }
+    },
+    "of your need": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ihtiyacın karşılandı"
+          }
+        }
+      }
+    },
     "Off": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Kapalı"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamam"
           }
         }
       }
@@ -2921,6 +4754,37 @@
           "stringUnit": {
             "state": "translated",
             "value": "Açık · %@"
+          }
+        }
+      }
+    },
+    "On band only · unknown": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca bileklikte · bilinmiyor"
+          }
+        }
+      }
+    },
+    "On target": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefte"
+          }
+        }
+      }
+    },
+    "on your 7-day average": {
+      "comment": "Metric delta baseline",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 günlük ortalamana göre"
           }
         }
       }
@@ -2975,6 +4839,46 @@
         }
       }
     },
+    "Outdoor ride": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık hava bisikleti"
+          }
+        }
+      }
+    },
+    "Outdoor run": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık hava koşusu"
+          }
+        }
+      }
+    },
+    "Outdoor walk": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık hava yürüyüşü"
+          }
+        }
+      }
+    },
+    "Pace and cadence": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo ve kadans"
+          }
+        }
+      }
+    },
     "Parse all files again": {
       "localizations": {
         "tr": {
@@ -3001,6 +4905,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "En yüksek nabız"
+          }
+        }
+      }
+    },
+    "Phone": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefon"
+          }
+        }
+      }
+    },
+    "Plenty of deep and REM sleep": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bol derin ve REM uykusu"
+          }
+        }
+      }
+    },
+    "Potential compatibility issue": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olası uyumluluk sorunu"
+          }
+        }
+      }
+    },
+    "Preview unavailable": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önizleme yok"
           }
         }
       }
@@ -3045,33 +4989,22 @@
         }
       }
     },
+    "Probe the band": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bandı yokla"
+          }
+        }
+      }
+    },
     "Profile": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Profil"
-          }
-        }
-      }
-    },
-    "REM": {
-      "comment": "Sleep stage",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "REM"
-          }
-        }
-      }
-    },
-    "REM sleep": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "REM uykusu"
           }
         }
       }
@@ -3116,12 +5049,22 @@
         }
       }
     },
-    "Readings, the band's raw files, sleep and scores are deleted. Bands and their keys stay. Data on the server isn't affected.": {
+    "Reading from the band…": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ölçümler, bandın ham dosyaları, uyku ve skorlar silinir. Bantlar ve anahtarları kalır. Sunucudaki veri etkilenmez."
+            "value": "Banttan okunuyor…"
+          }
+        }
+      }
+    },
+    "Reading watch-face list…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadran listesi okunuyor…"
           }
         }
       }
@@ -3132,6 +5075,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Okunuyor…"
+          }
+        }
+      }
+    },
+    "Readings, the band's raw files, sleep and scores are deleted. Bands and their keys stay. Data on the server isn't affected.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ölçümler, bandın ham dosyaları, uyku ve skorlar silinir. Bantlar ve anahtarları kalır. Sunucudaki veri etkilenmez."
           }
         }
       }
@@ -3153,6 +5106,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hazır"
+          }
+        }
+      }
+    },
+    "Records": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlar"
           }
         }
       }
@@ -3198,6 +5161,76 @@
         }
       }
     },
+    "Recovery is %lld after %lld days of strain above your normal.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normalinin üstünde yükle geçen %2$lld günün ardından toparlanma %1$lld."
+          }
+        }
+      }
+    },
+    "Recovery is down": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toparlanma düştü"
+          }
+        }
+      }
+    },
+    "Recovery is up": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toparlanma yükseldi"
+          }
+        }
+      }
+    },
+    "Recovery time": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toparlanma süresi"
+          }
+        }
+      }
+    },
+    "Recovery, right": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toparlanma, sağ"
+          }
+        }
+      }
+    },
+    "Refresh the list or add a BIN file to the library.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listeyi yenileyin veya kütüphaneye bir BIN dosyası ekleyin."
+          }
+        }
+      }
+    },
+    "Refresh watch faces": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadranları yenile"
+          }
+        }
+      }
+    },
     "Regularity": {
       "localizations": {
         "tr": {
@@ -3208,12 +5241,43 @@
         }
       }
     },
+    "REM": {
+      "comment": "Sleep stage",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "REM"
+          }
+        }
+      }
+    },
+    "REM sleep": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "REM uykusu"
+          }
+        }
+      }
+    },
     "Remove band": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Bandı kaldır"
+          }
+        }
+      }
+    },
+    "Remove from library": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kütüphaneden kaldır"
           }
         }
       }
@@ -3279,16 +5343,6 @@
         }
       }
     },
-    "Resting HR": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dinlenik nabız"
-          }
-        }
-      }
-    },
     "Resting heart rate": {
       "localizations": {
         "tr": {
@@ -3329,12 +5383,82 @@
         }
       }
     },
+    "Resting heart rate is down": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dinlenik nabız düştü"
+          }
+        }
+      }
+    },
+    "Resting heart rate is high": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dinlenik nabız yüksek"
+          }
+        }
+      }
+    },
+    "resting heart rate is lower": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dinlenik nabız daha düşük"
+          }
+        }
+      }
+    },
     "Resting heart rate is the lowest 5-minute average while asleep; failing that, the band's own value; failing that, still daytime minutes.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Dinlenik nabız, uykudaki en düşük 5 dakikalık ortalamadır; o yoksa bandın kendi değeri, o da yoksa gündüzün hareketsiz dakikaları kullanılır."
+          }
+        }
+      }
+    },
+    "resting heart rate is up": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dinlenik nabız yükselmiş"
+          }
+        }
+      }
+    },
+    "Resting heart rate is up": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dinlenik nabız yükseldi"
+          }
+        }
+      }
+    },
+    "Resting HR": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dinlenik nabız"
+          }
+        }
+      }
+    },
+    "Rowing": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kürek"
           }
         }
       }
@@ -3349,12 +5473,42 @@
         }
       }
     },
+    "Same ID, different or unknown face": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aynı kimlik, farklı veya bilinmeyen kadran"
+          }
+        }
+      }
+    },
     "Save": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Kaydet"
+          }
+        }
+      }
+    },
+    "Saved original BIN will be installed unchanged. The watch will be checked again before installation; any matching face must be deleted manually first.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedilmiş orijinal BIN değiştirilmeden yüklenecek. Yükleme öncesinde bileklik yeniden kontrol edilir; aynı kimlikteki kadranı önce elle silmelisiniz."
+          }
+        }
+      }
+    },
+    "Saved to the watch-face library. The original BIN is unchanged.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadran kütüphanesine kaydedildi. Orijinal BIN değiştirilmedi."
           }
         }
       }
@@ -3489,6 +5643,26 @@
         }
       }
     },
+    "Set active": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etkinleştir"
+          }
+        }
+      }
+    },
+    "Set as active": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etkin kadran yap"
+          }
+        }
+      }
+    },
     "Settings": {
       "localizations": {
         "tr": {
@@ -3505,6 +5679,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cinsiyet"
+          }
+        }
+      }
+    },
+    "Share location with the band": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konumu bantla paylaş"
           }
         }
       }
@@ -3555,6 +5739,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kestirmeler Freeband'i kısa bir süre açar: bant yalnızca uygulama çalışırken onunla konuşur."
+          }
+        }
+      }
+    },
+    "Show sleep on the band": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uykuyu bantta göster"
           }
         }
       }
@@ -3610,6 +5804,26 @@
         }
       }
     },
+    "Sleep against need": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İhtiyaca göre uyku"
+          }
+        }
+      }
+    },
+    "Sleep is running short": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyku eksik gidiyor"
+          }
+        }
+      }
+    },
     "Sleep need": {
       "localizations": {
         "tr": {
@@ -3630,6 +5844,26 @@
         }
       }
     },
+    "sleep scored above usual": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "uyku skoru normalin üstünde"
+          }
+        }
+      }
+    },
+    "sleep scored below usual": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "uyku skoru normalin altında"
+          }
+        }
+      }
+    },
     "Sleep stages": {
       "comment": "Activity file kind",
       "localizations": {
@@ -3637,6 +5871,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uyku evreleri"
+          }
+        }
+      }
+    },
+    "Sleep times are steady": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyku saatleri düzenli"
+          }
+        }
+      }
+    },
+    "Sleep times move around": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyku saatleri oynuyor"
+          }
+        }
+      }
+    },
+    "Sleep timing": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyku saatleri"
+          }
+        }
+      }
+    },
+    "Slept": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyunan"
           }
         }
       }
@@ -3651,12 +5925,32 @@
         }
       }
     },
+    "Smart": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akıllı"
+          }
+        }
+      }
+    },
     "Smart wake wakes you in light sleep, up to 30 minutes early.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Akıllı uyandırma seni hafif uykudayken, en fazla 30 dakika erken uyandırır."
+          }
+        }
+      }
+    },
+    "Source ID: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaynak kimlik: %@"
           }
         }
       }
@@ -3717,6 +6011,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bağlı kal"
+          }
+        }
+      }
+    },
+    "Stays connected": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlı kalıyor"
           }
         }
       }
@@ -3813,6 +6117,36 @@
         }
       }
     },
+    "Strain %@ on average, was %@.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yük ortalama %1$@, önceki %2$@."
+          }
+        }
+      }
+    },
+    "Strain and recovery": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yük ve toparlanma"
+          }
+        }
+      }
+    },
+    "Strain and recovery by day": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günlere göre yük ve toparlanma"
+          }
+        }
+      }
+    },
     "Strain counts how hard your heart worked while you were awake, from 0 to 21.": {
       "localizations": {
         "tr": {
@@ -3833,12 +6167,42 @@
         }
       }
     },
+    "Strain is worked out from your maximum heart rate, which depends on your age. Until you add it, Freeband assumes one.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yük, yaşına bağlı olan en yüksek nabzından hesaplanır. Sen ekleyene kadar Freeband bir yaş varsayar."
+          }
+        }
+      }
+    },
+    "Strain, left": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yük, sol"
+          }
+        }
+      }
+    },
     "Stress": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Stres"
+          }
+        }
+      }
+    },
+    "Stress, all day": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stres, tüm gün"
           }
         }
       }
@@ -3977,6 +6341,16 @@
         }
       }
     },
+    "Tap refresh to read the watch faces installed on your band.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saatte yüklü kadranları okumak için yenile düğmesine dokunun."
+          }
+        }
+      }
+    },
     "Tesla language: one focal object, two weights, blue only to commit.": {
       "localizations": {
         "tr": {
@@ -3997,12 +6371,42 @@
         }
       }
     },
+    "the band": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bandın"
+          }
+        }
+      }
+    },
     "The band answered.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Bant cevap verdi."
+          }
+        }
+      }
+    },
+    "The band asks where this phone is at every sync. Freeband answers only while this is on.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bant her senkronda bu telefonun konumunu soruyor. Freeband yalnız bu açıkken cevap verir."
+          }
+        }
+      }
+    },
+    "The band deletes records Freeband has stored. Mi Fitness won't get them.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bant, Freeband'in sakladığı kayıtları siler. Mi Fitness onları alamaz."
           }
         }
       }
@@ -4067,6 +6471,66 @@
         }
       }
     },
+    "The band rejected the watch-face file during verification.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bileklik kadran dosyasını doğrulama aşamasında reddetti."
+          }
+        }
+      }
+    },
+    "The band reported a partial upload. Freeband won't resume it. Start a new installation attempt from the beginning.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bileklik kısmi bir yükleme bildirdi. Freeband bu yüklemeyi kaldığı yerden sürdürmeyecek. Baştan başlamak için yüklemeyi yeniden deneyin."
+          }
+        }
+      }
+    },
+    "The band reported that watch-face installation failed.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bileklik kadran yüklemesinin başarısız olduğunu bildirdi."
+          }
+        }
+      }
+    },
+    "The band reports that this watch face is already installed or in use.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bileklik bu kadranın zaten yüklü veya kullanımda olduğunu bildiriyor."
+          }
+        }
+      }
+    },
+    "The band returned an invalid or mismatched watch-face install result.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bileklik geçersiz veya kimliği eşleşmeyen bir kadran yükleme sonucu döndürdü."
+          }
+        }
+      }
+    },
+    "The band returned an unknown watch-face install result. See Diagnostics for details.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bileklik tanınmayan bir kadran yükleme sonucu döndürdü. Ayrıntılar için Tanılama bölümüne bakın."
+          }
+        }
+      }
+    },
     "The band vibrates until you stop it or tap it.": {
       "localizations": {
         "tr": {
@@ -4087,12 +6551,72 @@
         }
       }
     },
+    "The BIN in the library already contains the ID shown in the list. Freeband sends this exact stored file to the band; the watch inventory is checked before upload.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kütüphanedeki BIN dosyası listede gösterilen kimliği zaten içeriyor. Freeband bu kayıtlı dosyanın aynısını bilekliğe gönderir; yüklemeden önce bileklik envanteri yeniden kontrol edilir."
+          }
+        }
+      }
+    },
     "The connection dropped. Bring the band closer and try again.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Bağlantı koptu. Bandı yaklaştırıp tekrar dene."
+          }
+        }
+      }
+    },
+    "The day, hour by hour": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gün, saat saat"
+          }
+        }
+      }
+    },
+    "The embedded preview dimensions differ from %@. The file may have been created for another display.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gömülü önizleme boyutları %@ değerinden farklı. Dosya başka bir ekran için hazırlanmış olabilir."
+          }
+        }
+      }
+    },
+    "The embedded preview information could not be read. Compatibility cannot be confirmed.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gömülü önizleme bilgileri okunamadı. Uyumluluk doğrulanamıyor."
+          }
+        }
+      }
+    },
+    "The failed operation will not be repeated. After you acknowledge this message, Freeband will read the installed watch-face list again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başarısız işlem tekrarlanmayacak. Bu mesajı onayladığınızda Freeband yüklü kadran listesini yeniden okuyacak."
+          }
+        }
+      }
+    },
+    "The file is shorter than a Mi Band 8 watch-face header.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya, Mi Band 8 kadran başlığından daha kısa."
           }
         }
       }
@@ -4127,6 +6651,16 @@
         }
       }
     },
+    "The middle of your night moved by %@.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gecenin ortası %@ kaydı."
+          }
+        }
+      }
+    },
     "The night": {
       "localizations": {
         "tr": {
@@ -4143,6 +6677,56 @@
           "stringUnit": {
             "state": "translated",
             "value": "Diğer bantlar ilk senkronlarında bağlanır."
+          }
+        }
+      }
+    },
+    "The saved BIN no longer matches its library metadata.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı BIN dosyası artık kütüphane üst verileriyle eşleşmiyor."
+          }
+        }
+      }
+    },
+    "The saved original BIN will be installed unchanged. The watch will be checked again before installation; any matching face must be deleted manually first.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedilmiş orijinal BIN değiştirilmeden yüklenecek. Yükleme öncesinde bileklik yeniden kontrol edilir; aynı kimlikteki kadranı önce elle silmelisiniz."
+          }
+        }
+      }
+    },
+    "The saved watch-face BIN does not match its SHA-256 checksum.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı kadran BIN dosyasının SHA-256 özeti eşleşmiyor."
+          }
+        }
+      }
+    },
+    "The saved watch-face BIN file is missing.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı kadran BIN dosyası bulunamadı."
+          }
+        }
+      }
+    },
+    "The saved watch-face file reference is invalid.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı kadran dosyası başvurusu geçersiz."
           }
         }
       }
@@ -4207,12 +6791,102 @@
         }
       }
     },
+    "The watch will be checked again before installation. Any matching face must be deleted manually first.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yükleme öncesinde saat yeniden kontrol edilir. Aynı kimlikli bir kadran varsa önce elle silinmelidir."
+          }
+        }
+      }
+    },
+    "The watch-face file is larger than the 16 MB safety limit.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadran dosyası 16 MB güvenlik sınırını aşıyor."
+          }
+        }
+      }
+    },
+    "The watch-face ID in the file is missing or invalid.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyadaki kadran kimliği eksik veya geçersiz."
+          }
+        }
+      }
+    },
+    "The watch-face library index could not be read. No new files were imported.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadran kütüphanesi dizini okunamadı. Yeni dosya içe aktarılmadı."
+          }
+        }
+      }
+    },
+    "there was little deep sleep": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "derin uyku azdı"
+          }
+        }
+      }
+    },
+    "there was little REM sleep": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "REM uykusu azdı"
+          }
+        }
+      }
+    },
+    "there was plenty of deep sleep": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "derin uyku boldu"
+          }
+        }
+      }
+    },
+    "there was plenty of REM sleep": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "REM uykusu boldu"
+          }
+        }
+      }
+    },
     "There's no band in Freeband yet.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Freeband'de henüz bant yok."
+          }
+        }
+      }
+    },
+    "These checks cover preview metadata and style count only. They do not verify widget layout, data sources or AOD rendering on the band.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kontroller yalnızca önizleme bilgilerini ve stil sayısını inceler. Bileşen yerleşimini, veri kaynaklarını veya bandın AOD görüntüsünü doğrulamaz."
           }
         }
       }
@@ -4227,12 +6901,42 @@
         }
       }
     },
+    "This band item is not linked to this library file. Freeband will not treat matching IDs as proof.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bileklik öğesi kütüphanedeki bir BIN dosyasıyla eşleştirilmedi. Freeband aynı kimliği tek başına eşleşme kanıtı olarak kabul etmez."
+          }
+        }
+      }
+    },
     "This band's records, raw files, scores and key are deleted from this phone.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Bu bandın kayıtları, ham dosyaları, skorları ve anahtarı bu telefondan silinir."
+          }
+        }
+      }
+    },
+    "This BIN content is already in the library; the existing item was selected.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu BIN içeriği zaten kütüphanede; mevcut kayıt seçildi."
+          }
+        }
+      }
+    },
+    "This check is advisory only. You can still continue with installation.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kontrol yalnızca bilgilendirme amaçlıdır. Yüklemeye devam edebilirsiniz."
           }
         }
       }
@@ -4257,12 +6961,72 @@
         }
       }
     },
+    "This exact BIN is already in the library; its saved copy is selected.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu BIN dosyası zaten kütüphanede. Kayıtlı kopyası seçildi."
+          }
+        }
+      }
+    },
+    "This face is not linked to a BIN in the library. Its contents cannot be read back from the band.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kadran kütüphanedeki bir BIN dosyasıyla eşleştirilmedi. İçeriği bileklikten geri okunamaz."
+          }
+        }
+      }
+    },
+    "This file does not contain the expected %@. Its always-on screen may be missing or different.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dosyada beklenen %@ bulunmuyor. Sürekli açık ekran eksik olabilir veya farklı görünebilir."
+          }
+        }
+      }
+    },
+    "This file does not declare any watch-face styles.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kadran dosyasında herhangi bir stil tanımlanmamış."
+          }
+        }
+      }
+    },
+    "This file does not have a recognized Xiaomi watch-face signature.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dosyada tanınan bir Xiaomi kadran imzası bulunmuyor."
+          }
+        }
+      }
+    },
     "This isn't Freeband's default server. Your health data will go there; join only if the invite came from someone you trust.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Bu, Freeband'in varsayılan sunucusu değil. Sağlık verin oraya gidecek; yalnızca davet güvendiğin birinden geldiyse katıl."
+          }
+        }
+      }
+    },
+    "This removes the saved BIN from this iPhone only. It does not delete a face from the band.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu işlem yalnızca BIN dosyasını bu iPhone'daki kütüphaneden siler. Bileklik üzerindeki kadranı silmez."
           }
         }
       }
@@ -4297,12 +7061,82 @@
         }
       }
     },
+    "Top speed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En yüksek hız"
+          }
+        }
+      }
+    },
+    "Total calories": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplam kalori"
+          }
+        }
+      }
+    },
+    "Trail run": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Patika koşusu"
+          }
+        }
+      }
+    },
+    "Training": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antrenman"
+          }
+        }
+      }
+    },
+    "Training load": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antrenman yükü"
+          }
+        }
+      }
+    },
+    "Treadmill": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koşu bandı"
+          }
+        }
+      }
+    },
     "Treat the API key like a password. If it leaked, renew it.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "API anahtarını bir parola gibi sakla. Sızdıysa yenile."
+          }
+        }
+      }
+    },
+    "Trek": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trekking"
           }
         }
       }
@@ -4323,6 +7157,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tekrar dene"
+          }
+        }
+      }
+    },
+    "Try with demo data": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo veriyle dene"
           }
         }
       }
@@ -4367,6 +7211,77 @@
         }
       }
     },
+    "Under your sleep need": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyku ihtiyacının altında"
+          }
+        }
+      }
+    },
+    "Units": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birimler"
+          }
+        }
+      }
+    },
+    "units.imperial": {
+      "comment": "Units option",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imperial"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmperial"
+          }
+        }
+      }
+    },
+    "units.metric": {
+      "comment": "Units option",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metric"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metrik"
+          }
+        }
+      }
+    },
+    "units.system": {
+      "comment": "Units option",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem"
+          }
+        }
+      }
+    },
     "Unknown %lld/%lld/%lld": {
       "comment": "Activity file kind",
       "localizations": {
@@ -4378,12 +7293,33 @@
         }
       }
     },
+    "up %@": {
+      "comment": "Metric delta, e.g. up 8%",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ arttı"
+          }
+        }
+      }
+    },
     "Up to 5 addresses, https:// only. The signature format is in the API docs (Web access › Open API docs).": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "En fazla 5 adres, yalnızca https://. İmza biçimi API belgesinde (Web erişimi › API belgesini aç)."
+          }
+        }
+      }
+    },
+    "Use this face": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kadranı seç"
           }
         }
       }
@@ -4418,6 +7354,36 @@
         }
       }
     },
+    "Usual %@–%@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olağan %1$@–%2$@"
+          }
+        }
+      }
+    },
+    "Usual bedtime": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olağan yatış"
+          }
+        }
+      }
+    },
+    "Usual wake time": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olağan kalkış"
+          }
+        }
+      }
+    },
     "Verifying…": {
       "localizations": {
         "tr": {
@@ -4434,6 +7400,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sürüm"
+          }
+        }
+      }
+    },
+    "VO₂ max": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VO₂ maks"
           }
         }
       }
@@ -4464,6 +7440,66 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uyanmalar"
+          }
+        }
+      }
+    },
+    "Walk": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yürüyüş"
+          }
+        }
+      }
+    },
+    "Watch face": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadran"
+          }
+        }
+      }
+    },
+    "Watch faces": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadranlar"
+          }
+        }
+      }
+    },
+    "Watch-face library": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadran kütüphanesi"
+          }
+        }
+      }
+    },
+    "Watch-face management is not yet supported for this device.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu cihazda kadran yönetimi henüz desteklenmiyor."
+          }
+        }
+      }
+    },
+    "Watch-face operation failed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadran işlemi başarısız oldu."
           }
         }
       }
@@ -4538,6 +7574,27 @@
         }
       }
     },
+    "week of %@": {
+      "comment": "Selected weekly mean",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ haftası"
+          }
+        }
+      }
+    },
+    "weekly avg": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "haftalık ort."
+          }
+        }
+      }
+    },
     "Weight": {
       "localizations": {
         "tr": {
@@ -4598,6 +7655,16 @@
         }
       }
     },
+    "Work in progress": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geliştirme aşamasında"
+          }
+        }
+      }
+    },
     "Working…": {
       "localizations": {
         "tr": {
@@ -4641,12 +7708,132 @@
         }
       }
     },
+    "Workouts": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antrenmanlar"
+          }
+        }
+      }
+    },
+    "Worth noticing": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dikkat çekenler"
+          }
+        }
+      }
+    },
+    "Xiaomi watch-face file": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xiaomi kadran dosyası"
+          }
+        }
+      }
+    },
+    "yesterday was easier than usual": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dün normalden hafifti"
+          }
+        }
+      }
+    },
+    "yesterday was harder than usual": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dün normalden yorucuydu"
+          }
+        }
+      }
+    },
     "You joined": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Katıldın"
+          }
+        }
+      }
+    },
+    "you lay awake a while": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bir süre uyanık yattın"
+          }
+        }
+      }
+    },
+    "You met your sleep need": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyku ihtiyacını karşıladın"
+          }
+        }
+      }
+    },
+    "You slept earlier than usual": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her zamankinden erken uyudun"
+          }
+        }
+      }
+    },
+    "You slept later than usual": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her zamankinden geç uyudun"
+          }
+        }
+      }
+    },
+    "you slept most of the time in bed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yatakta geçen sürenin çoğunu uyudun"
+          }
+        }
+      }
+    },
+    "you woke often": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sık uyandın"
+          }
+        }
+      }
+    },
+    "You're short on sleep": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyku açığın var"
           }
         }
       }
@@ -4691,463 +7878,6 @@
         }
       }
     },
-    "Your normal comes from %@ of %@ days.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Normalin %2$@ günün %1$@ gününden geliyor."
-          }
-        }
-      }
-    },
-    "Zone %lld": {
-      "comment": "Heart-rate zone name",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld. bölge"
-          }
-        }
-      }
-    },
-    "appearance.dark": {
-      "comment": "Appearance option",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dark"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Koyu"
-          }
-        }
-      }
-    },
-    "appearance.light": {
-      "comment": "Appearance option",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Light"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Açık"
-          }
-        }
-      }
-    },
-    "appearance.system": {
-      "comment": "Appearance option",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "System"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sistem"
-          }
-        }
-      }
-    },
-    "avg": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ort."
-          }
-        }
-      }
-    },
-    "avg %@ · min %@": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ort. %1$@ · min. %2$@"
-          }
-        }
-      }
-    },
-    "avg · %@": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ort. · %@"
-          }
-        }
-      }
-    },
-    "bpm": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "bpm"
-          }
-        }
-      }
-    },
-    "bpm · Live · 1:34 left": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "bpm · Canlı · 1:34 kaldı"
-          }
-        }
-      }
-    },
-    "down %@": {
-      "comment": "Metric delta, e.g. down 2",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ düştü"
-          }
-        }
-      }
-    },
-    "everything is close to your normal": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "her şey normaline yakın"
-          }
-        }
-      }
-    },
-    "heart rate variability is down": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "nabız değişkenliği düşmüş"
-          }
-        }
-      }
-    },
-    "heart rate variability is up": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "nabız değişkenliği yükselmiş"
-          }
-        }
-      }
-    },
-    "hours": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "saat"
-          }
-        }
-      }
-    },
-    "https://": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "https://"
-          }
-        }
-      }
-    },
-    "it kept your usual schedule": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "her zamanki saatine uydu"
-          }
-        }
-      }
-    },
-    "it started off your usual schedule": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "her zamanki saatinden kaydı"
-          }
-        }
-      }
-    },
-    "it was long enough": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "yeterince uzundu"
-          }
-        }
-      }
-    },
-    "it was restful": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dinlendiriciydi"
-          }
-        }
-      }
-    },
-    "it was short": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "kısa sürdü"
-          }
-        }
-      }
-    },
-    "min": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dk"
-          }
-        }
-      }
-    },
-    "min %@ · avg %@": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "min. %1$@ · ort. %2$@"
-          }
-        }
-      }
-    },
-    "no change": {
-      "comment": "Metric delta",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "değişiklik yok"
-          }
-        }
-      }
-    },
-    "of awake minutes": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "uyanık dakikaların"
-          }
-        }
-      }
-    },
-    "on your 7-day average": {
-      "comment": "Metric delta baseline",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "7 günlük ortalamana göre"
-          }
-        }
-      }
-    },
-    "resting heart rate is lower": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dinlenik nabız daha düşük"
-          }
-        }
-      }
-    },
-    "resting heart rate is up": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dinlenik nabız yükselmiş"
-          }
-        }
-      }
-    },
-    "sleep scored above usual": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "uyku skoru normalin üstünde"
-          }
-        }
-      }
-    },
-    "sleep scored below usual": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "uyku skoru normalin altında"
-          }
-        }
-      }
-    },
-    "the band": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "bandın"
-          }
-        }
-      }
-    },
-    "there was little REM sleep": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "REM uykusu azdı"
-          }
-        }
-      }
-    },
-    "there was little deep sleep": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "derin uyku azdı"
-          }
-        }
-      }
-    },
-    "there was plenty of REM sleep": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "REM uykusu boldu"
-          }
-        }
-      }
-    },
-    "there was plenty of deep sleep": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "derin uyku boldu"
-          }
-        }
-      }
-    },
-    "up %@": {
-      "comment": "Metric delta, e.g. up 8%",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ arttı"
-          }
-        }
-      }
-    },
-    "week of %@": {
-      "comment": "Selected weekly mean",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ haftası"
-          }
-        }
-      }
-    },
-    "weekly avg": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "haftalık ort."
-          }
-        }
-      }
-    },
-    "yesterday was easier than usual": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dün normalden hafifti"
-          }
-        }
-      }
-    },
-    "yesterday was harder than usual": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dün normalden yorucuydu"
-          }
-        }
-      }
-    },
-    "you lay awake a while": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "bir süre uyanık yattın"
-          }
-        }
-      }
-    },
-    "you slept most of the time in bed": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "yatakta geçen sürenin çoğunu uyudun"
-          }
-        }
-      }
-    },
-    "you woke often": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "sık uyandın"
-          }
-        }
-      }
-    },
     "your heart rate barely dipped": {
       "localizations": {
         "tr": {
@@ -5168,2493 +7898,23 @@
         }
       }
     },
-    "±%@ min": {
+    "Your normal comes from %@ of %@ days.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "±%@ dk"
+            "value": "Normalin %2$@ günün %1$@ gününden geliyor."
           }
         }
       }
     },
-    "–": {
+    "Zone %lld": {
+      "comment": "Heart-rate zone name",
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "–"
-          }
-        }
-      }
-    },
-    "“Find my band with Freeband”": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“Freeband ile bandımı bul”"
-          }
-        }
-      }
-    },
-    "“Send a message to my band with Freeband”": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“Freeband ile bandıma mesaj gönder”"
-          }
-        }
-      }
-    },
-    "“Sync my band with Freeband”": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“Freeband ile bandımı senkronize et”"
-          }
-        }
-      }
-    },
-    "≈ %@ ms": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "≈ %@ ms"
-          }
-        }
-      }
-    },
-    "Try with demo data": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Demo veriyle dene"
-          }
-        }
-      }
-    },
-    "No band at hand? See every screen with 30 days of made-up data. Your real data isn't touched.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bant yanında değil mi? Uydurma 30 günlük veriyle bütün ekranları gör. Gerçek verine dokunulmaz."
-          }
-        }
-      }
-    },
-    "Demo data": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Demo veri"
-          }
-        }
-      }
-    },
-    "Demo data. Nothing here comes from a band.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Demo veri. Buradakilerin hiçbiri banttan gelmiyor."
-          }
-        }
-      }
-    },
-    "Exit demo": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Demodan çık"
-          }
-        }
-      }
-    },
-    "Not available with demo data.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Demo veriyle kullanılamaz."
-          }
-        }
-      }
-    },
-    "Reading from the band…": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Banttan okunuyor…"
-          }
-        }
-      }
-    },
-    "Couldn't read the settings. Close Mi Fitness, keep the band close and try again.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ayarlar okunamadı. Mi Fitness'ı kapat, bandı yakın tut ve tekrar dene."
-          }
-        }
-      }
-    },
-    "Smart": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Akıllı"
-          }
-        }
-      }
-    },
-    "Heart rate during sleep": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uykuda nabız"
-          }
-        }
-      }
-    },
-    "Every minute gives Strain and resting heart rate the most to work with, and uses the most battery.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dakikada bir ölçüm, Yük ve dinlenik nabız için en çok veriyi sağlar ve en çok pili harcar."
-          }
-        }
-      }
-    },
-    "During sleep": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uykuda"
-          }
-        }
-      }
-    },
-    "All day": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tüm gün"
-          }
-        }
-      }
-    },
-    "Stress, all day": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stres, tüm gün"
-          }
-        }
-      }
-    },
-    "Worth noticing": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dikkat çekenler"
-          }
-        }
-      }
-    },
-    "Resting heart rate is high": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dinlenik nabız yüksek"
-          }
-        }
-      }
-    },
-    "Lowest resting heart rate in two weeks": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "İki haftanın en düşük dinlenik nabzı"
-          }
-        }
-      }
-    },
-    "HRV is low": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HRV düşük"
-          }
-        }
-      }
-    },
-    "You're short on sleep": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uyku açığın var"
-          }
-        }
-      }
-    },
-    "You slept later than usual": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Her zamankinden geç uyudun"
-          }
-        }
-      }
-    },
-    "You slept earlier than usual": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Her zamankinden erken uyudun"
-          }
-        }
-      }
-    },
-    "Hard days, low recovery": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yoğun günler, düşük toparlanma"
-          }
-        }
-      }
-    },
-    "%@, your normal is %@.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, normalin %2$@."
-          }
-        }
-      }
-    },
-    "%@, your normal is %@. %lld days in a row.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, normalin %2$@. %3$lld gündür böyle."
-          }
-        }
-      }
-    },
-    "%lld ms, your normal is %lld ms.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld ms, normalin %2$lld ms."
-          }
-        }
-      }
-    },
-    "%lld ms, your normal is %lld ms. %lld nights in a row.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld ms, normalin %2$lld ms. %3$lld gecedir böyle."
-          }
-        }
-      }
-    },
-    "%@ less than you need over the last %lld nights.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Son %2$lld gecede ihtiyacından %1$@ az uyudun."
-          }
-        }
-      }
-    },
-    "The middle of your night moved by %@.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gecenin ortası %@ kaydı."
-          }
-        }
-      }
-    },
-    "Recovery is %lld after %lld days of strain above your normal.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Normalinin üstünde yükle geçen %2$lld günün ardından toparlanma %1$lld."
-          }
-        }
-      }
-    },
-    "Lets %@ find this phone and sync on its own. Mi Fitness can't connect while it's on.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ bu telefonu bulabilir ve kendiliğinden senkron olur. Açıkken Mi Fitness bağlanamaz."
-          }
-        }
-      }
-    },
-    "The day, hour by hour": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gün, saat saat"
-          }
-        }
-      }
-    },
-    "%lld ms": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld ms"
-          }
-        }
-      }
-    },
-    "HRV": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HRV"
-          }
-        }
-      }
-    },
-    "Clear the band after sync": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Senkrondan sonra bandı temizle"
-          }
-        }
-      }
-    },
-    "The band deletes records Freeband has stored. Mi Fitness won't get them.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bant, Freeband'in sakladığı kayıtları siler. Mi Fitness onları alamaz."
-          }
-        }
-      }
-    },
-    "Active calories": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aktif kalori"
-          }
-        }
-      }
-    },
-    "kcal": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "kcal"
-          }
-        }
-      }
-    },
-    "Probe the band": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bandı yokla"
-          }
-        }
-      }
-    },
-    "Moving": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hareket"
-          }
-        }
-      }
-    },
-    "Share location with the band": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Konumu bantla paylaş"
-          }
-        }
-      }
-    },
-    "The band asks where this phone is at every sync. Freeband answers only while this is on.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bant her senkronda bu telefonun konumunu soruyor. Freeband yalnız bu açıkken cevap verir."
-          }
-        }
-      }
-    },
-    "Connection and data": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bağlantı ve veri"
-          }
-        }
-      }
-    },
-    "Stays connected": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bağlı kalıyor"
-          }
-        }
-      }
-    },
-    "Connection": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bağlantı"
-          }
-        }
-      }
-    },
-    "Records": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kayıtlar"
-          }
-        }
-      }
-    },
-    "Phone": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Telefon"
-          }
-        }
-      }
-    },
-    "Show sleep on the band": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uykuyu bantta göster"
-          }
-        }
-      }
-    },
-    "After a night is synced, Freeband writes its summary to the band, so the band's own sleep screen fills in.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bir gece senkronlanınca Freeband özetini banda yazar; bandın kendi uyku ekranı böylece dolar."
-          }
-        }
-      }
-    },
-    "Ask the band how it pairs": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Banda nasıl eşleştiğini sor"
-          }
-        }
-      }
-    },
-    "Ask the band how it pairs?": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Banda nasıl eşleştiği sorulsun mu?"
-          }
-        }
-      }
-    },
-    "Ask": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sor"
-          }
-        }
-      }
-    },
-    "Freeband sends the first step of pairing and stops. The answer shows in the log. On a band that is already paired this has not been tried: it should only be refused, but the band may show a pairing screen.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Freeband eşleşmenin ilk adımını gönderir ve durur. Cevap günlükte görünür. Zaten eşli bir bantta bu denenmedi: yalnızca reddedilmesi beklenir, ama bant bir eşleşme ekranı gösterebilir."
-          }
-        }
-      }
-    },
-    "Workouts": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Antrenmanlar"
-          }
-        }
-      }
-    },
-    "Pace and cadence": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tempo ve kadans"
-          }
-        }
-      }
-    },
-    "Training": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Antrenman"
-          }
-        }
-      }
-    },
-    "Outdoor run": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Açık hava koşusu"
-          }
-        }
-      }
-    },
-    "Trail run": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Patika koşusu"
-          }
-        }
-      }
-    },
-    "Treadmill": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Koşu bandı"
-          }
-        }
-      }
-    },
-    "Walk": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yürüyüş"
-          }
-        }
-      }
-    },
-    "Outdoor walk": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Açık hava yürüyüşü"
-          }
-        }
-      }
-    },
-    "Indoor walk": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kapalı alan yürüyüşü"
-          }
-        }
-      }
-    },
-    "Hike": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Doğa yürüyüşü"
-          }
-        }
-      }
-    },
-    "Trek": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trekking"
-          }
-        }
-      }
-    },
-    "Outdoor ride": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Açık hava bisikleti"
-          }
-        }
-      }
-    },
-    "Indoor ride": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kapalı alan bisikleti"
-          }
-        }
-      }
-    },
-    "Free training": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Serbest antrenman"
-          }
-        }
-      }
-    },
-    "Indoor fitness": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kapalı alan fitness"
-          }
-        }
-      }
-    },
-    "HIIT": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HIIT"
-          }
-        }
-      }
-    },
-    "Rowing": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kürek"
-          }
-        }
-      }
-    },
-    "Elliptical": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eliptik"
-          }
-        }
-      }
-    },
-    "Distance": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mesafe"
-          }
-        }
-      }
-    },
-    "Total calories": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toplam kalori"
-          }
-        }
-      }
-    },
-    "Average pace": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ortalama tempo"
-          }
-        }
-      }
-    },
-    "Best pace": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En iyi tempo"
-          }
-        }
-      }
-    },
-    "Average speed": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ortalama hız"
-          }
-        }
-      }
-    },
-    "Top speed": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En yüksek hız"
-          }
-        }
-      }
-    },
-    "Average cadence": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ortalama kadans"
-          }
-        }
-      }
-    },
-    "Highest cadence": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En yüksek kadans"
-          }
-        }
-      }
-    },
-    "Aerobic effect": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aerobik etki"
-          }
-        }
-      }
-    },
-    "Anaerobic effect": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Anaerobik etki"
-          }
-        }
-      }
-    },
-    "Training load": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Antrenman yükü"
-          }
-        }
-      }
-    },
-    "VO₂ max": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VO₂ maks"
-          }
-        }
-      }
-    },
-    "Recovery time": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toparlanma süresi"
-          }
-        }
-      }
-    },
-    "%@ /km": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ /km"
-          }
-        }
-      }
-    },
-    "%lld spm": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld adım/dk"
-          }
-        }
-      }
-    },
-    "Experimental. After a night is synced, Freeband sends its summary to the band, as Mi Fitness does to fill the band's own sleep screen. Not tried on a band yet.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deneysel. Bir gece senkronlanınca Freeband özetini banda gönderir; Mi Fitness bandın uyku ekranını böyle dolduruyor. Bantta henüz denenmedi."
-          }
-        }
-      }
-    },
-    "Battery, about %@ left": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pil, yaklaşık %@ kaldı"
-          }
-        }
-      }
-    },
-    "Add your birth year": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Doğum yılını ekle"
-          }
-        }
-      }
-    },
-    "Strain is worked out from your maximum heart rate, which depends on your age. Until you add it, Freeband assumes one.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yük, yaşına bağlı olan en yüksek nabzından hesaplanır. Sen ekleyene kadar Freeband bir yaş varsayar."
-          }
-        }
-      }
-    },
-    "Units": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birimler"
-          }
-        }
-      }
-    },
-    "%@ /mi": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ /mil"
-          }
-        }
-      }
-    },
-    "units.system": {
-      "comment": "Units option",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "System"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sistem"
-          }
-        }
-      }
-    },
-    "units.metric": {
-      "comment": "Units option",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Metric"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Metrik"
-          }
-        }
-      }
-    },
-    "units.imperial": {
-      "comment": "Units option",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Imperial"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "İmperial"
-          }
-        }
-      }
-    },
-    "Last %lld days": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Son %lld gün"
-          }
-        }
-      }
-    },
-    "Daily averages, against the %lld days before": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Günlük ortalamalar, önceki %lld güne göre"
-          }
-        }
-      }
-    },
-    "Nothing recorded in these days yet.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu günlerde henüz kayıt yok."
-          }
-        }
-      }
-    },
-    "No change": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Değişim yok"
-          }
-        }
-      }
-    },
-    "%lld of %lld days": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%2$lld günün %1$lld'i"
-          }
-        }
-      }
-    },
-    "Sleep is running short": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uyku eksik gidiyor"
-          }
-        }
-      }
-    },
-    "More sleep than before": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Öncekinden daha çok uyku"
-          }
-        }
-      }
-    },
-    "Less sleep than before": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Öncekinden daha az uyku"
-          }
-        }
-      }
-    },
-    "Resting heart rate is up": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dinlenik nabız yükseldi"
-          }
-        }
-      }
-    },
-    "Resting heart rate is down": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dinlenik nabız düştü"
-          }
-        }
-      }
-    },
-    "Heart rate variability is up": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nabız değişkenliği arttı"
-          }
-        }
-      }
-    },
-    "Heart rate variability is down": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nabız değişkenliği azaldı"
-          }
-        }
-      }
-    },
-    "Recovery is up": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toparlanma yükseldi"
-          }
-        }
-      }
-    },
-    "Recovery is down": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toparlanma düştü"
-          }
-        }
-      }
-    },
-    "Days were harder": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Günler daha yoğundu"
-          }
-        }
-      }
-    },
-    "Days were easier": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Günler daha hafifti"
-          }
-        }
-      }
-    },
-    "Sleep times move around": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uyku saatleri oynuyor"
-          }
-        }
-      }
-    },
-    "Sleep times are steady": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uyku saatleri düzenli"
-          }
-        }
-      }
-    },
-    "%@ a day on average, against a need of %@.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Günde ortalama %1$@, ihtiyaç %2$@"
-          }
-        }
-      }
-    },
-    "%@ a day on average, was %@.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Günde ortalama %1$@, önceki %2$@"
-          }
-        }
-      }
-    },
-    "%@ on average, was %@.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ortalama %1$@, önceki %2$@."
-          }
-        }
-      }
-    },
-    "%@ ms on average, was %@ ms.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ortalama %1$@ ms, önceki %2$@ ms."
-          }
-        }
-      }
-    },
-    "Strain %@ on average, was %@.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yük ortalama %1$@, önceki %2$@."
-          }
-        }
-      }
-    },
-    "Bed and wake times shift by about %@ min from night to night.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yatış ve kalkış saatleri geceden geceye yaklaşık %@ dk oynuyor."
-          }
-        }
-      }
-    },
-    "Bed and wake times stay within about %@ min.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yatış ve kalkış saatleri yaklaşık %@ dk içinde kalıyor."
-          }
-        }
-      }
-    },
-    "Strain and recovery by day": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Günlere göre yük ve toparlanma"
-          }
-        }
-      }
-    },
-    "Strain, left": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yük, sol"
-          }
-        }
-      }
-    },
-    "Recovery, right": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toparlanma, sağ"
-          }
-        }
-      }
-    },
-    "No strain or recovery in these days yet.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu günlerde henüz yük ya da toparlanma yok."
-          }
-        }
-      }
-    },
-    "Hours slept each night, against the need": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Her gece uyunan saat, ihtiyaca göre"
-          }
-        }
-      }
-    },
-    "Nap": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Şekerleme"
-          }
-        }
-      }
-    },
-    "No nights in these days yet.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu günlerde henüz gece yok."
-          }
-        }
-      }
-    },
-    "Bed and wake time each night": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Her gecenin yatış ve kalkış saati"
-          }
-        }
-      }
-    },
-    "Usual bedtime": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Olağan yatış"
-          }
-        }
-      }
-    },
-    "Usual wake time": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Olağan kalkış"
-          }
-        }
-      }
-    },
-    "± %@ min": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "± %@ dk"
-          }
-        }
-      }
-    },
-    "Usual %@–%@": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Olağan %1$@–%2$@"
-          }
-        }
-      }
-    },
-    "No reading today": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bugün ölçüm yok"
-          }
-        }
-      }
-    },
-    "Learning your range: %lld of %lld days": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aralığın öğreniliyor: %2$lld günün %1$lld'i"
-          }
-        }
-      }
-    },
-    "In your range": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aralığında"
-          }
-        }
-      }
-    },
-    "Above your range": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aralığının üstünde"
-          }
-        }
-      }
-    },
-    "Below your range": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aralığının altında"
-          }
-        }
-      }
-    },
-    "Minutes in each heart-rate zone by day": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Günlere göre her nabız bölgesindeki dakika"
-          }
-        }
-      }
-    },
-    "No time in heart-rate zones in these days yet.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu günlerde henüz nabız bölgesinde geçen süre yok."
-          }
-        }
-      }
-    },
-    "of your need": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ihtiyacın karşılandı"
-          }
-        }
-      }
-    },
-    "Needed": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "İhtiyaç"
-          }
-        }
-      }
-    },
-    "Slept": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uyunan"
-          }
-        }
-      }
-    },
-    "Napped": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Şekerleme"
-          }
-        }
-      }
-    },
-    "Last %lld nights": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Son %lld gece"
-          }
-        }
-      }
-    },
-    "%@ short": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ eksik"
-          }
-        }
-      }
-    },
-    "%@ over": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ fazla"
-          }
-        }
-      }
-    },
-    "On target": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hedefte"
-          }
-        }
-      }
-    },
-    "Heart rate variability, ms": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nabız değişkenliği, ms"
-          }
-        }
-      }
-    },
-    "Heart rate variability through the night": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gece boyunca nabız değişkenliği"
-          }
-        }
-      }
-    },
-    "Each point is five minutes. The night's value is the middle one of the shaded second half, when the body is most settled.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Her nokta beş dakikadır. Gecenin değeri, vücudun en sakin olduğu gölgeli ikinci yarının ortanca değeridir."
-          }
-        }
-      }
-    },
-    "You met your sleep need": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uyku ihtiyacını karşıladın"
-          }
-        }
-      }
-    },
-    "Under your sleep need": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uyku ihtiyacının altında"
-          }
-        }
-      }
-    },
-    "Plenty of deep and REM sleep": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bol derin ve REM uykusu"
-          }
-        }
-      }
-    },
-    "Little deep and REM sleep": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Az derin ve REM uykusu"
-          }
-        }
-      }
-    },
-    "A restless night": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Huzursuz bir gece"
-          }
-        }
-      }
-    },
-    "Heart rate stayed up": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nabız yüksek kaldı"
-          }
-        }
-      }
-    },
-    "%@ with the day's naps, against a need of %@.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Günün şekerlemeleriyle %1$@, ihtiyaç %2$@"
-          }
-        }
-      }
-    },
-    "%@ against a need of %@.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, ihtiyaç %2$@"
-          }
-        }
-      }
-    },
-    "%@ together, %@ of the night.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birlikte %1$@, gecenin %2$@ kadarı."
-          }
-        }
-      }
-    },
-    "%@ awake in bed; %@ of the time in bed was sleep.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yatakta %1$@ uyanık; yatakta geçen sürenin %2$@ kadarı uyku."
-          }
-        }
-      }
-    },
-    "Every metric": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tüm ölçümler"
-          }
-        }
-      }
-    },
-    "Strain and recovery": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yük ve toparlanma"
-          }
-        }
-      }
-    },
-    "Sleep against need": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "İhtiyaca göre uyku"
-          }
-        }
-      }
-    },
-    "Need %@": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "İhtiyaç %@"
-          }
-        }
-      }
-    },
-    "Sleep timing": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uyku saatleri"
-          }
-        }
-      }
-    },
-    "Health monitor": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sağlık monitörü"
-          }
-        }
-      }
-    },
-    "Minutes a day": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Günde dakika"
-          }
-        }
-      }
-    },
-    "It fell %@ from the evening before bed; a fall of 10%% or more is usual.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yatmadan önceki akşama göre %@ düştü; %%10 ve üstü düşüş olağandır."
-          }
-        }
-      }
-    },
-    "It did not fall from the evening before bed; a fall of 10% or more is usual.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yatmadan önceki akşama göre düşmedi; %10 ve üstü düşüş olağandır."
-          }
-        }
-      }
-    },
-    "Watch faces": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kadranlar"
-          }
-        }
-      }
-    },
-    "Loading watch faces…": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kadranlar yükleniyor…"
-          }
-        }
-      }
-    },
-    "Tap refresh to read the watch faces installed on your band.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saatte yüklü kadranları okumak için yenile düğmesine dokunun."
-          }
-        }
-      }
-    },
-    "Installed on the band": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saatte yüklü kadranlar"
-          }
-        }
-      }
-    },
-    "Refresh watch faces": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kadranları yenile"
-          }
-        }
-      }
-    },
-    "Delete this watch face?": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu kadran silinsin mi?"
-          }
-        }
-      }
-    },
-    "Delete": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sil"
-          }
-        }
-      }
-    },
-    "Active": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Etkin"
-          }
-        }
-      }
-    },
-    "Set as active": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Etkin kadran yap"
-          }
-        }
-      }
-    },
-    "Delete watch face": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kadranı sil"
-          }
-        }
-      }
-    },
-    "Installing watch face…": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kadran yükleniyor…"
-          }
-        }
-      }
-    },
-    "Choose .bin watch-face file": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": ".bin kadran dosyası seç"
-          }
-        }
-      }
-    },
-    "Preview unavailable": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Önizleme yok"
-          }
-        }
-      }
-    },
-    "Install and activate": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yükle ve etkinleştir"
-          }
-        }
-      }
-    },
-    "Install": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yükle"
-          }
-        }
-      }
-    },
-    "Couldn't open watch-face file": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kadran dosyası açılamadı"
-          }
-        }
-      }
-    },
-    "OK": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tamam"
-          }
-        }
-      }
-    },
-    "Import a watch face": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kadran içe aktar"
-          }
-        }
-      }
-    },
-    "Watch face": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kadran"
-          }
-        }
-      }
-    },
-    "A watch face with this ID is already installed": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saatte bu kimliğe sahip bir kadran zaten yüklü."
-          }
-        }
-      }
-    },
-    "Delete the matching watch face from the band before installing this file. If it is active, activate another face first. Freeband will not delete it automatically.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu dosyayı yüklemeden önce aynı kimliğe sahip kadranı saatten silin. Kadran etkinse önce başka bir kadranı etkinleştirin. Freeband mevcut kadranı otomatik olarak silmez."
-          }
-        }
-      }
-    },
-    "Delete matching face to continue": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Devam etmek için aynı kimlikli kadranı silin"
-          }
-        }
-      }
-    },
-    "Install this watch face?": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu kadran yüklensin mi?"
-          }
-        }
-      }
-    },
-    "The watch will be checked again before installation. Any matching face must be deleted manually first.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yükleme öncesinde saat yeniden kontrol edilir. Aynı kimlikli bir kadran varsa önce elle silinmelidir."
-          }
-        }
-      }
-    },
-    "Potential compatibility issue": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Olası uyumluluk sorunu"
-          }
-        }
-      }
-    },
-    "The embedded preview information could not be read. Compatibility cannot be confirmed.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gömülü önizleme bilgileri okunamadı. Uyumluluk doğrulanamıyor."
-          }
-        }
-      }
-    },
-    "Freeband could not decode the embedded preview. The BIN may still be usable.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Freeband gömülü önizlemeyi çözemedi. BIN dosyası yine de kullanılabilir olabilir."
-          }
-        }
-      }
-    },
-    "Embedded preview size": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gömülü önizleme boyutu"
-          }
-        }
-      }
-    },
-    "This check is advisory only. You can still continue with installation.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu kontrol yalnızca bilgilendirme amaçlıdır. Yüklemeye devam edebilirsiniz."
-          }
-        }
-      }
-    },
-    "Files with a recognized Xiaomi watch-face signature and ID can be imported. Compatibility warnings are advisory and do not block installation. Keep the band charged and close Mi Fitness during installation.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Xiaomi kadran imzası ve kimliği tanınan dosyalar içe aktarılabilir. Uyumluluk uyarıları bilgilendirme amaçlıdır ve yüklemeyi engellemez. Yükleme sırasında bandın şarjlı olduğundan emin olun ve Mi Fitness'ı kapatın."
-          }
-        }
-      }
-    },
-    "This file does not declare any watch-face styles.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu kadran dosyasında herhangi bir stil tanımlanmamış."
-          }
-        }
-      }
-    },
-    "bytes": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "bayt"
-          }
-        }
-      }
-    },
-    "The embedded preview dimensions differ from %@. The file may have been created for another display.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gömülü önizleme boyutları %@ değerinden farklı. Dosya başka bir ekran için hazırlanmış olabilir."
-          }
-        }
-      }
-    },
-    "This file does not contain the expected %@. Its always-on screen may be missing or different.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu dosyada beklenen %@ bulunmuyor. Sürekli açık ekran eksik olabilir veya farklı görünebilir."
-          }
-        }
-      }
-    },
-    "122 × 310 Band 8 editor reference": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Band 8 düzenleyicisinin 122 × 310 referansı"
-          }
-        }
-      }
-    },
-    "normal and AOD styles": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "normal ve AOD stilleri"
-          }
-        }
-      }
-    },
-    "These checks cover preview metadata and style count only. They do not verify widget layout, data sources or AOD rendering on the band.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu kontroller yalnızca önizleme bilgilerini ve stil sayısını inceler. Bileşen yerleşimini, veri kaynaklarını veya bandın AOD görüntüsünü doğrulamaz."
-          }
-        }
-      }
-    },
-    "Xiaomi watch-face file": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Xiaomi kadran dosyası"
-          }
-        }
-      }
-    },
-    "Watch-face management is not yet supported for this device.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu cihazda kadran yönetimi henüz desteklenmiyor."
-          }
-        }
-      }
-    },
-    "A tested watch-face profile is not available for this band yet.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu bileklik için henüz doğrulanmış bir kadran profili bulunmuyor."
-          }
-        }
-      }
-    },
-    "Work in progress": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Geliştirme aşamasında"
-          }
-        }
-      }
-    },
-    "The band reported a partial upload. Freeband won't resume it. Start a new installation attempt from the beginning.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bileklik kısmi bir yükleme bildirdi. Freeband bu yüklemeyi kaldığı yerden sürdürmeyecek. Baştan başlamak için yüklemeyi yeniden deneyin."
-          }
-        }
-      }
-    },
-    "Watch-face operation failed": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kadran işlemi başarısız oldu."
-          }
-        }
-      }
-    },
-    "The band returned an invalid or mismatched watch-face install result.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bileklik geçersiz veya kimliği eşleşmeyen bir kadran yükleme sonucu döndürdü."
-          }
-        }
-      }
-    },
-    "The band rejected the watch-face file during verification.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bileklik kadran dosyasını doğrulama aşamasında reddetti."
-          }
-        }
-      }
-    },
-    "The band reported that watch-face installation failed.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bileklik kadran yüklemesinin başarısız olduğunu bildirdi."
-          }
-        }
-      }
-    },
-    "The band reports that this watch face is already installed or in use.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bileklik bu kadranın zaten yüklü veya kullanımda olduğunu bildiriyor."
-          }
-        }
-      }
-    },
-    "The band returned an unknown watch-face install result. See Diagnostics for details.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bileklik tanınmayan bir kadran yükleme sonucu döndürdü. Ayrıntılar için Tanılama bölümüne bakın."
-          }
-        }
-      }
-    },
-    "Imported watch face": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "İçe aktarılan kadran"
-          }
-        }
-      }
-    },
-    "The file is shorter than a Mi Band 8 watch-face header.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dosya, Mi Band 8 kadran başlığından daha kısa."
-          }
-        }
-      }
-    },
-    "The watch-face file is larger than the 16 MB safety limit.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kadran dosyası 16 MB güvenlik sınırını aşıyor."
-          }
-        }
-      }
-    },
-    "This file does not have a recognized Xiaomi watch-face signature.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu dosyada tanınan bir Xiaomi kadran imzası bulunmuyor."
-          }
-        }
-      }
-    },
-    "The watch-face ID in the file is missing or invalid.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dosyadaki kadran kimliği eksik veya geçersiz."
-          }
-        }
-      }
-    },
-    "No watch faces installed": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yüklü kadran bulunamadı"
-          }
-        }
-      }
-    },
-    "Close Mi Fitness before managing watch faces. Only faces the band marks as deletable can be deleted, and active faces cannot be deleted.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kadranları yönetmeden önce Mi Fitness'ı kapatın. Yalnızca bilekliğin silinebilir olarak işaretlediği etkin olmayan kadranlar silinebilir."
-          }
-        }
-      }
-    },
-    "Watch-face library": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kadran kütüphanesi"
-          }
-        }
-      }
-    },
-    "No saved watch faces yet.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Henüz kaydedilmiş kadran yok."
-          }
-        }
-      }
-    },
-    "BIN files are stored on this iPhone. Original file bytes are preserved; the library does not read face images back from the band.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "BIN dosyaları bu iPhone'da saklanır. Orijinal dosya baytları değiştirilmez; kütüphane kadran görsellerini bileklikten geri okuyamaz."
-          }
-        }
-      }
-    },
-    "Use this face": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu kadranı seç"
-          }
-        }
-      }
-    },
-    "Delete saved file": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kaydedilmiş dosyayı sil"
-          }
-        }
-      }
-    },
-    "Saved to the watch-face library. The original BIN is unchanged.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kadran kütüphanesine kaydedildi. Orijinal BIN değiştirilmedi."
-          }
-        }
-      }
-    },
-    "This exact BIN is already in the library; its saved copy is selected.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu BIN dosyası zaten kütüphanede. Kayıtlı kopyası seçildi."
-          }
-        }
-      }
-    },
-    "A different BIN with ID %@ is already saved. The existing library file was kept and this file was not imported. Assigning a new ID is disabled until a safe BIN rewrite is verified.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ kimliğine sahip farklı bir BIN zaten kayıtlı. Mevcut kütüphane dosyası korundu ve yeni dosya içe aktarılmadı. Güvenli BIN yeniden yazımı doğrulanana kadar yeni kimlik atama kapalıdır."
-          }
-        }
-      }
-    },
-    "Saved original BIN will be installed unchanged. The watch will be checked again before installation; any matching face must be deleted manually first.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kaydedilmiş orijinal BIN değiştirilmeden yüklenecek. Yükleme öncesinde bileklik yeniden kontrol edilir; aynı kimlikteki kadranı önce elle silmelisiniz."
-          }
-        }
-      }
-    },
-    "The saved original BIN will be installed unchanged. The watch will be checked again before installation; any matching face must be deleted manually first.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kaydedilmiş orijinal BIN değiştirilmeden yüklenecek. Yükleme öncesinde bileklik yeniden kontrol edilir; aynı kimlikteki kadranı önce elle silmelisiniz."
-          }
-        }
-      }
-    },
-    "Delete this saved watch-face file?": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu kayıtlı kadran dosyası silinsin mi?"
-          }
-        }
-      }
-    },
-    "This removes the saved BIN from this iPhone only. It does not delete a face from the band.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu işlem yalnızca BIN dosyasını bu iPhone'daki kütüphaneden siler. Bileklik üzerindeki kadranı silmez."
-          }
-        }
-      }
-    },
-    "%lld bytes · %lld styles": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld bayt · %2$lld stil"
-          }
-        }
-      }
-    },
-    "The saved watch-face file reference is invalid.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kayıtlı kadran dosyası başvurusu geçersiz."
-          }
-        }
-      }
-    },
-    "The saved watch-face BIN file is missing.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kayıtlı kadran BIN dosyası bulunamadı."
-          }
-        }
-      }
-    },
-    "The saved watch-face BIN does not match its SHA-256 checksum.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kayıtlı kadran BIN dosyasının SHA-256 özeti eşleşmiyor."
-          }
-        }
-      }
-    },
-    "The saved BIN no longer matches its library metadata.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kayıtlı BIN dosyası artık kütüphane üst verileriyle eşleşmiyor."
-          }
-        }
-      }
-    },
-    "The watch-face library index could not be read. No new files were imported.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kadran kütüphanesi dizini okunamadı. Yeni dosya içe aktarılmadı."
+            "value": "%lld. bölge"
           }
         }
       }
