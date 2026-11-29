@@ -15,6 +15,7 @@ struct WatchFaceManagementView: View {
 
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var link: BandLink
+    @Environment(\.scenePhase) private var scenePhase
     @StateObject private var libraryStore = WatchFaceLibraryStore()
     @State private var selectedLibraryRecordID: UUID?
     @State private var libraryDeleteCandidate: WatchFaceLibraryEntry?
@@ -214,6 +215,11 @@ struct WatchFaceManagementView: View {
         }
         .onChange(of: band.id) { _, _ in
             linkedLibraryRecords.removeAll()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background {
+                linkedLibraryRecords.removeAll()
+            }
         }
         .onChange(of: link.phase) { _, phase in
             if case .done = phase {
