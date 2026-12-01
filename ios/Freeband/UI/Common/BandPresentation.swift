@@ -42,7 +42,7 @@ enum BandPresentation {
 
     static func model(_ band: Band) -> BandRender.Model {
         // By name, like Band.shortName: the watches and the Band 8 share the band10 model code.
-        switch Band.family(name: band.name, model: band.model) {
+        switch Band.family(name: band.name, model: band.model, hardwareModel: band.hardwareModel) {
         case .band10: .band10
         case .band10Pro: .band10Pro
         case .band11: .band11
