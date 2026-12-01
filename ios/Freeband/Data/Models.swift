@@ -41,12 +41,13 @@ final class Band {
 
     /// What the band is, for its name and drawing.
     enum Family: Sendable, CaseIterable {
-        case band10, band10Pro, band8, redmiWatch5Active, watchS1Active
+        case band10, band10Pro, band11, band8, redmiWatch5Active, watchS1Active
 
         var shortName: String {
             switch self {
             case .band10: "Band 10"
             case .band10Pro: "Band 10 Pro"
+            case .band11: "Band 11"
             case .band8: "Band 8"
             case .redmiWatch5Active: "Redmi Watch 5 Active"
             case .watchS1Active: "Watch S1 Active"
@@ -61,13 +62,14 @@ final class Band {
     var supportsFind: Bool { Self.family(name: name, model: model).supportsFind }
 
     /// From Mi Fitness's name or the Bluetooth one: "Redmi Watch 5 Active D3DD", "Xiaomi Watch S1
-    /// Active" or "XiaomiWatchS1Active 5E6F", "Xiaomi Smart Band 8 A1B2" (not the 8 Pro, which
-    /// speaks only Bluetooth Classic, nor the 8 Active). Anything else is a Band 10 or 10 Pro by
-    /// its model code.
+    /// Active" or "XiaomiWatchS1Active 5E6F", "Xiaomi Smart Band 8 A1B2", or
+    /// "Xiaomi Smart Band 11 2D38". Band 11 keeps the legacy `band10` storage/API code for
+    /// compatibility, but its family is identified from the device name.
     static func family(name: String, model: String? = nil) -> Family {
         let compact = name.lowercased().filter { !$0.isWhitespace }
         if compact.contains("redmiwatch5active") { return .redmiWatch5Active }
         if compact.contains("watchs1active") { return .watchS1Active }
+        if compact.contains("band11") { return .band11 }
         if name.range(of: "band ?8(?![0-9])", options: [.regularExpression, .caseInsensitive]) != nil,
            !compact.contains("pro"), !compact.contains("active") {
             return .band8
