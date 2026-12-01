@@ -2,7 +2,7 @@ name: Build unsigned iOS IPA
 
 on:
   push:
-    branches: [main, beta/development]
+    branches: [main, beta/development, feature/band11-device-identification-beta]
     paths:
       - "ios/**"
       - ".github/workflows/build-ipa.yml"
