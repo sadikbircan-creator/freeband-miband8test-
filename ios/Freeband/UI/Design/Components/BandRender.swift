@@ -8,7 +8,7 @@ import SwiftUI
 /// The screen is AMOLED black in both themes; the strap and frame follow the theme.
 struct BandRender: View {
     enum Model: String, CaseIterable, Identifiable, Sendable {
-        case band10, band10Pro, band8, redmiWatch5Active, watchS1Active
+        case band10, band10Pro, band11, band8, redmiWatch5Active, watchS1Active
 
         var id: String { rawValue }
 
@@ -16,6 +16,7 @@ struct BandRender: View {
             switch self {
             case .band10: "Band 10"
             case .band10Pro: "Band 10 Pro"
+            case .band11: "Band 11"
             case .band8: "Band 8"
             case .redmiWatch5Active: "Redmi Watch 5 Active"
             case .watchS1Active: "Watch S1 Active"
