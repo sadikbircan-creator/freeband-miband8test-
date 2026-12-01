@@ -45,6 +45,7 @@ enum BandPresentation {
         switch Band.family(name: band.name, model: band.model) {
         case .band10: .band10
         case .band10Pro: .band10Pro
+        case .band11: .band11
         case .band8: .band8
         case .redmiWatch5Active: .redmiWatch5Active
         case .watchS1Active: .watchS1Active
