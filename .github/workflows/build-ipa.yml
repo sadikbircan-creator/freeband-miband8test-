@@ -2,7 +2,7 @@ name: Build unsigned iOS IPA
 
 on:
   push:
-    branches: [main, safety/no-user-cancel-watchface-upload]
+    branches: [main, safety/no-user-cancel-watchface-upload, feature/band11-device-identification]
     paths:
       - "ios/**"
       - ".github/workflows/build-ipa.yml"
