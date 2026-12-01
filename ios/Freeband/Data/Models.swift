@@ -30,8 +30,8 @@ final class Band {
         return hex.count >= 4 ? String(hex.suffix(4)) : nil
     }
 
-    var shortName: String { Self.shortName(name: name, model: model) }
-    var displayName: String { Self.displayName(name: name, mac: mac) }
+    var shortName: String { Self.shortName(name: name, model: model, hardwareModel: hardwareModel) }
+    var displayName: String { Self.displayName(name: name, mac: mac, hardwareModel: hardwareModel) }
 
     /// The watches and the Band 8 get band10 too: the hub accepts only band10 and band10pro
     /// (hub/src/lib/validate.ts), so its pages call them Band 10. `family` tells them apart.
@@ -65,11 +65,11 @@ final class Band {
     /// Active" or "XiaomiWatchS1Active 5E6F", "Xiaomi Smart Band 8 A1B2", or
     /// "Xiaomi Smart Band 11 2D38". Band 11 keeps the legacy `band10` storage/API code for
     /// compatibility, but its family is identified from the device name.
-    static func family(name: String, model: String? = nil) -> Family {
+    static func family(name: String, model: String? = nil, hardwareModel: String? = nil) -> Family {
         let compact = name.lowercased().filter { !$0.isWhitespace }
         if compact.contains("redmiwatch5active") { return .redmiWatch5Active }
         if compact.contains("watchs1active") { return .watchS1Active }
-        if compact.contains("band11") { return .band11 }
+        if compact.contains("band11") || hardwareModel?.uppercased() == "M2616B1" { return .band11 }
         if name.range(of: "band ?8(?![0-9])", options: [.regularExpression, .caseInsensitive]) != nil,
            !compact.contains("pro"), !compact.contains("active") {
             return .band8
@@ -77,13 +77,13 @@ final class Band {
         return (model ?? modelCode(for: name)) == "band10pro" ? .band10Pro : .band10
     }
 
-    static func shortName(name: String, model: String) -> String {
-        family(name: name, model: model).shortName
+    static func shortName(name: String, model: String, hardwareModel: String? = nil) -> String {
+        family(name: name, model: model, hardwareModel: hardwareModel).shortName
     }
 
     /// "Band 10 Pro (D9B9)": the suffix is what the band shows in its own Bluetooth name.
-    static func displayName(name: String, mac: String?) -> String {
-        let short = shortName(name: name, model: modelCode(for: name))
+    static func displayName(name: String, mac: String?, hardwareModel: String? = nil) -> String {
+        let short = shortName(name: name, model: modelCode(for: name), hardwareModel: hardwareModel)
         let hex = (mac ?? "").uppercased().filter(\.isHexDigit)
         return hex.count >= 4 ? "\(short) (\(hex.suffix(4)))" : short
     }
